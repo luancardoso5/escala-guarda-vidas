@@ -1,0 +1,2139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Escala Guarda-Vidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ee;
+        --surface: #ffffff;
+        --text: #0b2a3c;
+        --dim: #5a6b73;
+        --border: #e3ddd0;
+        --accent: #c8102e;
+        --accent-soft: #fbe9ec;
+        --worked: #1e7d32;
+        --worked-strong: #14591f;
+        --worked-soft: #e2f3e5;
+        --flag: #f5b921;
+        --flag-soft: #fdf3d3;
+        --navy: #0b2a3c;
+        --navy-2: #14394f;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #071c29;
+          --surface: #0e2c3f;
+          --text: #f2ede1;
+          --dim: #9db2bc;
+          --border: #1d4359;
+          --accent: #ff4d5e;
+          --accent-soft: #3d1420;
+          --worked: #43a95c;
+          --worked-strong: #2e7d43;
+          --worked-soft: #12351f;
+          --flag-soft: #3a2f0e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Barlow", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+        font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+        letter-spacing: 0.02em;
+      }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      input, select { font: inherit; }
+      main { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0 1rem 3rem; }
+      .hidden { display: none !important; }
+
+      /* ---------- auth ---------- */
+      .auth-wrap { max-width: 26rem; margin: 0 auto; padding-top: 2rem; }
+      .auth-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        overflow: hidden;
+        position: relative;
+      }
+      .auth-card::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+        background: var(--accent);
+      }
+      .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+      .auth-tabs button {
+        flex: 1; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--bg); color: var(--text); font-weight: 600; padding: 0.5rem;
+      }
+      .auth-tabs button[aria-pressed="true"] {
+        background: var(--navy); color: #faf6ee; border-color: var(--navy);
+      }
+      @media (prefers-color-scheme: dark) {
+        .auth-tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      }
+      label.field { display: block; margin-top: 1rem; }
+      label.field > span { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+      label.field .hint { font-size: 0.75rem; color: var(--dim); font-weight: 400; margin-top: 0.25rem; }
+      .input {
+        width: 100%; border: 1px solid var(--border); border-radius: 8px;
+        background: var(--bg); color: var(--text); padding: 0.55rem 0.75rem;
+      }
+      .btn-primary {
+        width: 100%; margin-top: 1.25rem; border: none; border-radius: 8px;
+        background: var(--accent); color: #fff; padding: 0.7rem 1rem;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.35rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .btn-primary:disabled { opacity: 0.6; }
+      .form-error { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+      .form-note { margin-top: 0.75rem; font-size: 0.85rem; color: var(--dim); }
+      .auth-note {
+        border: 2px solid var(--flag); background: var(--flag-soft);
+        border-radius: 8px; padding: 0.75rem 0.9rem; font-size: 0.95rem;
+        margin-bottom: 1rem; line-height: 1.5;
+      }
+      .auth-note strong { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+      .storage-warn {
+        margin-top: 1rem; border: 2px solid var(--accent); background: var(--accent-soft);
+        border-radius: 8px; padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.5;
+      }
+      .storage-warn strong { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+      .auth-title {
+        font-family: "Barlow Condensed", sans-serif; font-size: 2rem; font-weight: 700;
+        text-transform: uppercase; margin: 0.5rem 0 0.75rem; line-height: 1.05;
+      }
+      .auth-sub { margin: 0 0 1rem; color: var(--dim); font-size: 0.95rem; }
+
+      /* ---------- app header ---------- */
+      .topbar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+        padding-top: 1rem;
+      }
+      .topbar .who { flex: 1; min-width: 10rem; }
+      .topbar .who .name { font-weight: 700; font-size: 1.05rem; }
+      .topbar .who .sub { font-size: 0.85rem; color: var(--dim); }
+      .btn-ghost {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.9rem; font-weight: 600;
+      }
+
+      /* ---------- total card ---------- */
+      .total-card {
+        margin-top: 1rem; border-radius: var(--radius); overflow: hidden;
+        background: var(--navy); color: #faf6ee;
+      }
+      .total-card .stripe { height: 6px; background: var(--accent); }
+      .total-card .inner { padding: 1rem 1.25rem 1.25rem; }
+      .total-card .head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .total-card .month-name {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; font-weight: 600;
+        text-transform: uppercase; color: var(--flag); margin: 0;
+      }
+      .month-nav { display: flex; gap: 0.25rem; flex-shrink: 0; }
+      .month-nav button {
+        border: none; border-radius: 6px; background: var(--navy-2); color: #faf6ee;
+        font-size: 1.3rem; font-weight: 700; padding: 0.1rem 0.8rem; min-width: 2.75rem;
+      }
+      .total-value {
+        font-family: "Barlow Condensed", sans-serif; font-size: 3.8rem; font-weight: 700;
+        line-height: 1; margin: 0.35rem 0 0;
+      }
+      .total-sub { margin-top: 0.5rem; font-size: 0.9rem; color: #c8d6dd; }
+      .total-sub strong { color: #faf6ee; }
+      .total-sub button { background: none; border: none; color: var(--flag); text-decoration: underline; text-underline-offset: 2px; padding: 0; min-height: 0; font-size: 0.9rem; }
+
+      /* ---------- alert banners ---------- */
+      .alert-banner {
+        margin-top: 1rem; border-radius: var(--radius); padding: 0.8rem 1rem;
+        border: 2px solid var(--flag); background: var(--flag-soft);
+      }
+      .alert-banner.today { border-color: var(--worked); background: var(--worked-soft); }
+      .alert-banner .kicker {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.3rem; font-weight: 700;
+        text-transform: uppercase; margin: 0;
+      }
+      .alert-banner p { margin: 0.15rem 0 0; }
+      .next-shift { margin-top: 1rem; font-size: 0.9rem; color: var(--dim); }
+
+      /* ---------- cards & sections ---------- */
+      .card {
+        margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 1rem;
+      }
+      .card h2, .section-title {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.6rem; font-weight: 700;
+        text-transform: uppercase; margin: 0;
+      }
+      .card p.desc { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--dim); }
+      .card p.desc strong { color: var(--text); }
+      section.list-section { margin-top: 1.5rem; }
+      .btn-upload {
+        width: 100%; margin-top: 0.75rem; border: none; border-radius: 8px;
+        background: var(--accent); color: #fff; padding: 0.7rem 1rem;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.35rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .btn-upload:disabled { opacity: 0.6; }
+      .upload-ok { margin-top: 0.75rem; background: var(--accent-soft); border-radius: 8px; padding: 0.75rem; }
+      .upload-ok p { margin: 0; font-weight: 600; }
+      .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0 0; padding: 0; }
+      .chips li { background: var(--surface); border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; }
+      .upload-warn {
+        margin-top: 0.75rem; background: var(--flag-soft); border-radius: 8px;
+        padding: 0.75rem; font-size: 0.9rem; font-weight: 600;
+      }
+      .upload-err { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+
+      /* ---------- avisos ---------- */
+      .avisos-status { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap; }
+      .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+      .dot.on { background: var(--worked); }
+      .btn-notify {
+        border: none; border-radius: 8px; background: var(--navy); color: #faf6ee;
+        padding: 0.55rem 1rem; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .btn-notify { background: var(--text); color: var(--bg); }
+      }
+      .btn-notify.active { background: var(--worked); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .btn-notify.active { background: var(--worked-strong); color: #fff; }
+      }
+      .avisos-list { margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--dim); }
+      .avisos-list li { margin-top: 0.2rem; }
+      .avisos-list strong { color: var(--text); }
+
+      /* ---------- shift rows ---------- */
+      .shifts { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      .month-sep {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.03em; color: var(--dim);
+        padding: 0.6rem 0.1rem 0; list-style: none;
+      }
+      .month-sep:first-child { padding-top: 0; }
+      .shift {
+        display: flex; align-items: stretch; gap: 0.6rem;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 0.5rem 0.6rem;
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+      .shift.worked { background: var(--worked-soft); border-color: var(--worked); }
+      .shift .main {
+        flex: 1; display: flex; align-items: center; gap: 0.75rem;
+        background: none; border: none; text-align: left; padding: 0.25rem; color: var(--text);
+      }
+      .daybox {
+        width: 3rem; height: 3rem; flex-shrink: 0; border-radius: 8px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: var(--accent-soft); color: var(--accent); line-height: 1;
+        font-family: "Barlow Condensed", sans-serif;
+      }
+      .shift.worked .daybox { background: var(--worked); color: #fff; }
+      .daybox .d { font-size: 1.6rem; font-weight: 700; }
+      .daybox .w { font-size: 0.62rem; font-weight: 600; text-transform: uppercase; }
+      .shift .info { flex: 1; min-width: 0; }
+      .shift .posto {
+        display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.45rem;
+        font-weight: 600; text-transform: uppercase; line-height: 1.1;
+      }
+      .shift .weekday { display: block; font-size: 0.85rem; color: var(--dim); text-transform: capitalize; }
+      .worked-pill {
+        flex-shrink: 0; align-self: center; border-radius: 999px; padding: 0.45rem 0.85rem;
+        font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border);
+        background: var(--surface); color: var(--dim); pointer-events: none;
+      }
+      .shift.worked .worked-pill { background: var(--worked); border-color: var(--worked); color: #fff; }
+      .badge {
+        display: inline-block; margin-top: 0.3rem; border-radius: 999px; padding: 0.14rem 0.55rem;
+        font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      .badge.gv { background: var(--accent-soft); color: var(--accent); }
+      .badge.bc { background: var(--flag-soft); color: var(--text); }
+      .btn-del {
+        flex-shrink: 0; align-self: center; border: none; background: none;
+        color: var(--dim); font-size: 1.1rem; padding: 0.4rem 0.5rem; border-radius: 8px;
+      }
+      .btn-del.confirm { background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 700; padding: 0.5rem 0.7rem; }
+      .empty-box {
+        margin-top: 0.75rem; border: 1px dashed var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 1.25rem 1rem; color: var(--dim); font-size: 0.95rem;
+      }
+
+      .btn-dashed {
+        width: 100%; margin-top: 1rem; border: 1px dashed var(--dim); background: none;
+        border-radius: var(--radius); padding: 0.7rem 1rem; font-weight: 600; color: var(--dim);
+      }
+      .manual-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .row-btns { display: flex; gap: 0.5rem; margin-top: 1rem; }
+      .btn-solid {
+        flex: 1; border: none; border-radius: 8px; background: var(--accent); color: #fff;
+        padding: 0.6rem 1rem; font-weight: 600;
+      }
+      .btn-outline {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 8px; padding: 0.6rem 1rem; font-weight: 600;
+      }
+      .uploads-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      .uploads-list li {
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 0.6rem 0.8rem; font-size: 0.9rem;
+      }
+      .uploads-list .fname { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .uploads-list .fmeta { color: var(--dim); }
+      .danger-zone { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+      .btn-danger {
+        width: 100%; border: none; border-radius: 8px; background: var(--accent); color: #fff;
+        padding: 0.6rem 1rem; font-weight: 600;
+      }
+      .btn-danger-link {
+        width: 100%; border: none; background: none; color: var(--accent);
+        padding: 0.6rem 1rem; font-size: 0.9rem; font-weight: 600;
+      }
+      .toast {
+        position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(1rem);
+        background: var(--navy); color: #faf6ee; border-radius: 999px; padding: 0.6rem 1.1rem;
+        font-size: 0.9rem; font-weight: 600; opacity: 0; pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease; z-index: 50; max-width: 92vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .shift, .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="storageWarn" class="storage-warn hidden" role="alert">
+        <strong>Este navegador não está guardando os dados do aplicativo.</strong>
+        Isso acontece ao abrir o link dentro de outro aplicativo (como Instagram ou WhatsApp) ou em aba anônima: a conta funciona enquanto o aplicativo ficar aberto aqui, mas pode sumir ao fechar — e aí o app diz que o e-mail não existe ou que a senha está errada. Para a conta ficar salva neste aparelho, copie o link e abra direto no navegador do aparelho (Chrome ou Safari).
+      </div>
+      <!-- ===================== LOGIN DO APLICATIVO ===================== -->
+      <div id="authView" class="hidden">
+        <div class="auth-wrap">
+          <div class="auth-card">
+            <h1 class="auth-title">Entrar no aplicativo</h1>
+            <div class="auth-note" role="note">
+              <strong>Esta conta é só deste aplicativo.</strong>
+              Ela é criada neste aparelho, neste navegador. Não é conta do Muse, não pede cadastro em nenhum outro lugar e não precisa baixar nenhum outro aplicativo. Seus plantões ficam guardados só aqui, neste aparelho — cada pessoa, no aparelho dela, só vê a escala dela.
+            </div>
+            <div class="auth-tabs" role="group" aria-label="Entrar ou criar conta">
+              <button type="button" id="tabLogin" aria-pressed="true">Entrar</button>
+              <button type="button" id="tabRegister" aria-pressed="false">Criar conta</button>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <label class="field">
+                <span>E-mail</span>
+                <input class="input" id="loginEmail" type="email" autocomplete="email" placeholder="seu@email.com" />
+              </label>
+              <label class="field">
+                <span>Senha</span>
+                <input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha do aplicativo" />
+              </label>
+              <p class="form-error hidden" id="loginError"></p>
+              <button class="btn-primary" type="submit">Entrar</button>
+              <p class="form-note">Use o e-mail e a senha que você criou aqui, neste aplicativo, neste aparelho. Se ainda não tem conta, toque em “Criar conta”.</p>
+            </form>
+
+            <form id="registerForm" class="hidden" novalidate>
+              <label class="field">
+                <span>Seu nome</span>
+                <input class="input" id="registerName" type="text" autocomplete="name" placeholder="Ex.: Luan" />
+              </label>
+              <label class="field">
+                <span>Nome como está na escala</span>
+                <input class="input" id="registerScheduleName" type="text" autocomplete="off" placeholder="Ex.: LUAN ADRIANO CARDOSO" />
+                <span class="hint">Copie igualzinho ao PDF, com todos os sobrenomes. É esse nome que o app procura na escala.</span>
+              </label>
+              <label class="field">
+                <span>E-mail</span>
+                <input class="input" id="registerEmail" type="email" autocomplete="email" placeholder="seu@email.com" />
+              </label>
+              <label class="field">
+                <span>Senha do aplicativo</span>
+                <input class="input" id="registerPassword" type="password" autocomplete="new-password" placeholder="Crie uma senha (mínimo 4 letras)" />
+                <span class="hint">É uma senha só deste aplicativo, guardada neste aparelho.</span>
+              </label>
+              <label class="field">
+                <span>Valor por dia de plantão (R$)</span>
+                <input class="input" id="registerRate" type="text" inputmode="decimal" value="250,00" />
+              </label>
+              <p class="form-error hidden" id="registerError"></p>
+              <button class="btn-primary" type="submit">Criar conta do aplicativo</button>
+              <p class="form-note">Ao criar, você entra direto no aplicativo. Cada conta fica separada neste aparelho: outra pessoa, com a conta dela, não vê os seus plantões.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== APP (com login do aplicativo) ===================== -->
+      <div id="appView" class="hidden">
+        <div class="topbar">
+          <div class="who">
+            <div class="name" id="whoName"></div>
+            <div class="sub" id="whoSub"></div>
+          </div>
+          <button type="button" class="btn-ghost" id="logoutBtn">Sair</button>
+        </div>
+        <section class="card" style="margin-top:1rem;" aria-label="Seus dados">
+          <h2>Seu nome na escala</h2>
+          <p class="desc">Escreva seu nome <strong>exatamente como está na escala</strong>. É esse nome que o app procura dentro do PDF para achar seus plantões e postos. Fica guardado na sua conta, só neste aparelho.</p>
+          <form id="profileForm" novalidate>
+            <label class="field">
+              <span>Nome como está na escala</span>
+              <input class="input" id="profileScheduleName" type="text" placeholder="Ex.: LUAN ADRIANO CARDOSO" autocomplete="off" />
+              <span class="hint">Copie igualzinho ao PDF, com todos os sobrenomes.</span>
+            </label>
+            <label class="field">
+              <span>Seu nome (opcional)</span>
+              <input class="input" id="profileDisplayName" type="text" autocomplete="name" placeholder="Ex.: Luan" />
+            </label>
+            <label class="field">
+              <span>Valor por dia de plantão (R$)</span>
+              <input class="input" id="profileRate" type="text" inputmode="decimal" value="250,00" />
+            </label>
+            <p class="form-error hidden" id="profileError"></p>
+            <div class="row-btns">
+              <button class="btn-solid" type="submit" id="profileSaveBtn">Salvar</button>
+            </div>
+            <p class="form-note">Guardado na sua conta, só neste navegador/aparelho — cada pessoa usa a conta dela, sem misturar com a de outra.</p>
+          </form>
+          <div class="danger-zone">
+            <button type="button" class="btn-danger-link" id="clearDataBtn">Apagar minha conta e meus plantões deste aparelho</button>
+            <button type="button" class="btn-danger hidden" id="clearDataConfirm">Confirmar: apagar minha conta deste aparelho</button>
+          </div>
+        </section>
+
+        <div id="todayBanner" class="alert-banner today hidden" role="status"></div>
+        <div id="tomorrowBanner" class="alert-banner hidden" role="status"></div>
+        <p id="nextShiftLine" class="next-shift hidden"></p>
+
+        <section class="total-card" aria-label="Total do mês">
+          <div class="stripe"></div>
+          <div class="inner">
+            <div class="head">
+              <p class="month-name" id="totalMonthName"></p>
+              <div class="month-nav">
+                <button type="button" id="prevMonthBtn" aria-label="Mês anterior">‹</button>
+                <button type="button" id="nextMonthBtn" aria-label="Próximo mês">›</button>
+              </div>
+            </div>
+            <p class="total-value" id="totalValue">R$ 0,00</p>
+            <p class="total-sub" id="totalSub"></p>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Avisos de plantão">
+          <h2>Avisos de plantão</h2>
+          <ul class="avisos-list">
+            <li><strong>Um dia antes, no fim da tarde (17h):</strong> “Amanhã você trabalha no Posto …” — ou, no plantão de bombeiro, “Amanhã você trabalha como bombeiro comunitário, turno …”</li>
+            <li><strong>No dia do plantão, às 6h da manhã:</strong> “Hoje você trabalha no Posto …” — ou, no plantão de bombeiro, “Hoje você trabalha como bombeiro comunitário, turno …”</li>
+          </ul>
+          <div class="avisos-status">
+            <span class="dot" id="notifyDot"></span>
+            <span id="notifyStatus" style="font-size:0.9rem;">Notificações do navegador: verificando…</span>
+            <button type="button" class="btn-notify hidden" id="notifyBtn">Ativar avisos</button>
+          </div>
+          <p class="form-note hidden" id="notifyHelp" style="margin-top:0.6rem;"></p>
+          <p class="form-note">Ao abrir o app, os plantões de hoje e de amanhã aparecem sempre no topo. Com os avisos ativados, o navegador também te notifica nos horários acima enquanto o app estiver aberto ou em segundo plano.</p>
+        </section>
+
+        <section class="card" aria-label="Carregar escala em PDF">
+          <h2>Carregar escala</h2>
+          <p class="desc" id="uploadDesc"></p>
+          <input type="file" id="pdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala" />
+          <button type="button" class="btn-upload" id="uploadBtn">Enviar PDF da escala</button>
+          <div id="uploadResult"></div>
+        </section>
+
+        <section class="card" aria-label="Bombeiro Comunitário">
+          <h2>Bombeiro Comunitário</h2>
+          <p class="desc" id="bcUploadDesc"></p>
+          <input type="file" id="bcPdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala de bombeiro comunitário" />
+          <button type="button" class="btn-upload" id="bcUploadBtn">Enviar PDF da escala de bombeiro</button>
+          <div id="bcUploadResult"></div>
+        </section>
+
+        <section class="list-section" aria-label="Todos os plantões">
+          <h2 class="section-title" id="shiftsTitle"></h2>
+          <p class="desc" style="margin:0.25rem 0 0;font-size:0.9rem;color:var(--dim);">Todos os plantões carregados, de todos os meses, em ordem de data — guarda-vidas e bombeiro juntos. Só o total a receber é separado por mês, no cartão aqui em cima.</p>
+          <div id="shiftsContainer"></div>
+          <button type="button" class="btn-dashed" id="manualToggleBtn">+ Adicionar um dia manualmente</button>
+          <form id="manualForm" class="card manual-form hidden" style="margin-top:1rem;" novalidate>
+            <h2>Adicionar plantão</h2>
+            <div class="grid2" style="margin-top:0.75rem;">
+              <label class="field" style="margin-top:0;">
+                <span>Data</span>
+                <input class="input" id="manualDate" type="date" />
+              </label>
+              <label class="field" style="margin-top:0;">
+                <span>Posto</span>
+                <input class="input" id="manualPosto" type="text" placeholder="Ex.: P14" />
+              </label>
+            </div>
+            <p class="form-error hidden" id="manualError"></p>
+            <p class="form-note hidden" id="manualNote"></p>
+            <div class="row-btns">
+              <button class="btn-solid" type="submit">Adicionar</button>
+              <button class="btn-outline" type="button" id="manualCloseBtn">Fechar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="list-section hidden" id="uploadsSection" aria-label="Escalas carregadas">
+          <h2 class="section-title">Escalas carregadas</h2>
+          <ul class="uploads-list" id="uploadsList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      // escala.ts
+var MONTH_ABBR = {
+  JAN: 1,
+  FEV: 2,
+  MAR: 3,
+  ABR: 4,
+  MAI: 5,
+  JUN: 6,
+  JUL: 7,
+  AGO: 8,
+  SET: 9,
+  OUT: 10,
+  NOV: 11,
+  DEZ: 12
+};
+var MONTH_FULL = {
+  JANEIRO: 1,
+  FEVEREIRO: 2,
+  MARCO: 3,
+  ABRIL: 4,
+  MAIO: 5,
+  JUNHO: 6,
+  JULHO: 7,
+  AGOSTO: 8,
+  SETEMBRO: 9,
+  OUTUBRO: 10,
+  NOVEMBRO: 11,
+  DEZEMBRO: 12
+};
+function plainNorm(raw) {
+  return raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+}
+function nameTokens(raw) {
+  return plainNorm(raw).split(/[^A-Z0-9]+/).filter((t) => t.length > 0);
+}
+function parseHeaderDate(raw) {
+  const t = raw.trim();
+  const num = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?$/.exec(t);
+  if (num) {
+    const day = Number(num[1]);
+    const month = Number(num[2]);
+    let year = num[3] ? Number(num[3]) : null;
+    if (year != null && year < 100)
+      year += 2000;
+    if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
+      return { day, month, year };
+    }
+    return null;
+  }
+  const named = /^(\d{1,2})\s*(?:DE\s*)?([A-Z]{3})\.?(?:\s*(?:DE\s*)?(\d{4}))?$/.exec(plainNorm(t));
+  if (named) {
+    const day = Number(named[1]);
+    const month = named[2] ? MONTH_ABBR[named[2]] : undefined;
+    if (month != null && day >= 1 && day <= 31) {
+      return { day, month, year: named[3] ? Number(named[3]) : null };
+    }
+  }
+  return null;
+}
+function findDocMonthYear(corpus) {
+  const text = plainNorm(corpus);
+  const names = Object.keys(MONTH_FULL).join("|");
+  const before = new RegExp(`\\b(${names})\\b[^0-9]{0,16}?(20\\d{2})\\b`).exec(text);
+  if (before?.[1] && before[2]) {
+    const month = MONTH_FULL[before[1]];
+    if (month != null)
+      return { month, year: Number(before[2]) };
+  }
+  const after = new RegExp(`\\b(20\\d{2})\\b[^0-9]{0,16}?\\b(${names})\\b`).exec(text);
+  if (after?.[1] && after[2]) {
+    const month = MONTH_FULL[after[2]];
+    if (month != null)
+      return { month, year: Number(after[1]) };
+  }
+  const bare = /\b(20\d{2})\b/.exec(text);
+  if (bare?.[1])
+    return { year: Number(bare[1]) };
+  return null;
+}
+function resolveYear(month, headerYear, doc, today) {
+  if (headerYear != null)
+    return headerYear;
+  if (doc && "month" in doc) {
+    let year = doc.year;
+    if (doc.month - month > 6)
+      year += 1;
+    else if (month - doc.month > 6)
+      year -= 1;
+    return year;
+  }
+  if (doc)
+    return doc.year;
+  let best = today.year;
+  let bestDist = Infinity;
+  for (const y of [today.year - 1, today.year, today.year + 1]) {
+    const dist = Math.abs(y * 12 + month - (today.year * 12 + today.month));
+    if (dist < bestDist || dist === bestDist && y > best) {
+      best = y;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+function isRealDate(year, month, day) {
+  const dt = new Date(year, month - 1, day);
+  return dt.getFullYear() === year && dt.getMonth() === month - 1 && dt.getDate() === day;
+}
+function buildGrid(items, doc, today) {
+  const headerItems = items.map((it) => ({ it, hd: parseHeaderDate(it.str) })).filter((e) => e.hd != null).sort((a, b) => b.it.y - a.it.y);
+  if (headerItems.length < 2)
+    return null;
+  let cluster = [headerItems[0]];
+  let bestCluster = cluster;
+  for (let i = 1;i < headerItems.length; i++) {
+    const prev = cluster[cluster.length - 1];
+    const cur = headerItems[i];
+    if (prev.it.y - cur.it.y <= 3) {
+      cluster.push(cur);
+    } else {
+      if (cluster.length > bestCluster.length)
+        bestCluster = cluster;
+      cluster = [cur];
+    }
+  }
+  if (cluster.length > bestCluster.length)
+    bestCluster = cluster;
+  if (bestCluster.length < 2)
+    return null;
+  const headerY = Math.max(...bestCluster.map((e) => e.it.y));
+  const rawCols = bestCluster.map((e) => ({ hd: e.hd, centerX: e.it.x + e.it.w / 2 })).sort((a, b) => a.centerX - b.centerX).filter((c, i, arr) => i === 0 || c.centerX - arr[i - 1].centerX > 2);
+  if (rawCols.length < 2)
+    return null;
+  const columns = rawCols.map((c, i) => {
+    const prevC = rawCols[i - 1];
+    const nextC = rawCols[i + 1];
+    const left = prevC ? (prevC.centerX + c.centerX) / 2 : c.centerX - (nextC ? (nextC.centerX - c.centerX) / 2 : 50);
+    const right = nextC ? (c.centerX + nextC.centerX) / 2 : c.centerX + (prevC ? (c.centerX - prevC.centerX) / 2 : 50);
+    const year = resolveYear(c.hd.month, c.hd.year, doc, today);
+    return {
+      iso: `${year}-${pad(c.hd.month)}-${pad(c.hd.day)}`,
+      month: c.hd.month,
+      year,
+      centerX: c.centerX,
+      left,
+      right
+    };
+  });
+  for (let i = 1;i < columns.length; i++) {
+    const prev = columns[i - 1];
+    const cur = columns[i];
+    if (cur.month < prev.month && cur.year < prev.year + 1) {
+      cur.year = prev.year + 1;
+      cur.iso = `${cur.year}-${cur.iso.slice(5)}`;
+    }
+  }
+  for (const col of columns) {
+    const [y = 0, m = 0, d = 0] = col.iso.split("-").map(Number);
+    if (!isRealDate(y, m, d))
+      return null;
+  }
+  const firstLeft = columns[0].left;
+  const labelItems = items.filter((it) => it.x + it.w / 2 < firstLeft && it.y < headerY - 2 && nameTokens(it.str).length > 0 && plainNorm(it.str).trim() !== "POSTO").sort((a, b) => b.y - a.y);
+  if (labelItems.length === 0)
+    return null;
+  const labels = [];
+  for (const it of labelItems) {
+    const last = labels[labels.length - 1];
+    if (last && last.y - it.y <= 4) {
+      last.text = `${last.text} ${it.str.trim()}`;
+      last.y = it.y;
+    } else {
+      labels.push({ text: it.str.trim(), y: it.y });
+    }
+  }
+  const dataItems = items.filter((it) => it.y < headerY - 2 && it.x + it.w / 2 >= firstLeft && nameTokens(it.str).length > 0);
+  const startXs = dataItems.map((it) => it.x).sort((a, b) => a - b);
+  const clusters = [];
+  for (const x of startXs) {
+    const last = clusters[clusters.length - 1];
+    if (last && x - last[last.length - 1] <= 4)
+      last.push(x);
+    else
+      clusters.push([x]);
+  }
+  const starts = clusters.length === columns.length ? clusters.map((c) => c.reduce((a, b) => a + b, 0) / c.length) : null;
+  return { headerY, columns, labels, starts, dataItems };
+}
+function pitchFor(grid, item) {
+  if (grid.starts) {
+    let idx = 0;
+    for (let i = 0;i < grid.starts.length; i++) {
+      if (grid.starts[i] <= item.x + 4)
+        idx = i;
+    }
+    const cur = grid.starts[idx];
+    const next = grid.starts[idx + 1];
+    const prev = grid.starts[idx - 1];
+    if (next)
+      return next - cur;
+    if (prev)
+      return cur - prev;
+    return 100;
+  }
+  let idx = 0;
+  for (let i = 0;i < grid.columns.length; i++) {
+    if (grid.columns[i].centerX <= item.x + item.w / 2)
+      idx = i;
+  }
+  const col = grid.columns[idx];
+  return col.right - col.left;
+}
+function itemTokens(item) {
+  const toks = [];
+  let s = "";
+  for (const m of item.str.matchAll(/\S+/g)) {
+    const rawStart = m.index ?? 0;
+    const parts = nameTokens(m[0]);
+    parts.forEach((part, j) => {
+      if (s.length > 0)
+        s += " ";
+      const sStart = s.length;
+      s += part;
+      toks.push({
+        text: part,
+        sStart,
+        rawStart: rawStart + j * m[0].length / parts.length,
+        rawLen: m[0].length / parts.length
+      });
+    });
+  }
+  return { s, toks };
+}
+function xForPos(item, toks, pos) {
+  if (toks.length === 0 || item.str.length === 0)
+    return item.x;
+  let tok = toks[toks.length - 1];
+  for (const t of toks) {
+    if (pos < t.sStart)
+      break;
+    tok = t;
+    if (pos <= t.sStart + t.text.length)
+      break;
+  }
+  const frac = tok.text.length > 0 ? Math.min(1, Math.max(0, (pos - tok.sStart) / tok.text.length)) : 0;
+  const rawPos = tok.rawStart + frac * tok.rawLen;
+  return item.x + rawPos / item.str.length * item.w;
+}
+function segmentItem(item, dict) {
+  const { s, toks } = itemTokens(item);
+  if (toks.length === 0)
+    return [];
+  const segments = [];
+  let pos = 0;
+  let allowDict = true;
+  let open = null;
+  const close = () => {
+    if (open && open.tokens.length > 0) {
+      segments.push({
+        tokens: open.tokens,
+        startX: xForPos(item, toks, open.startPos)
+      });
+    }
+    open = null;
+  };
+  while (pos < s.length) {
+    if (s[pos] === " ") {
+      pos++;
+      continue;
+    }
+    let matched = null;
+    if (allowDict) {
+      for (const d of dict) {
+        if (s.startsWith(d, pos)) {
+          matched = d;
+          break;
+        }
+      }
+    }
+    if (matched) {
+      close();
+      segments.push({
+        tokens: matched.split(" "),
+        startX: xForPos(item, toks, pos)
+      });
+      pos += matched.length;
+      allowDict = true;
+      continue;
+    }
+    let end = s.indexOf(" ", pos);
+    if (end < 0)
+      end = s.length;
+    if (!open)
+      open = { tokens: [], startPos: pos };
+    open.tokens.push(s.slice(pos, end));
+    allowDict = false;
+    pos = end;
+  }
+  close();
+  return segments;
+}
+function geometricSegments(item, colFor) {
+  const { toks } = itemTokens(item);
+  const groups = new Map;
+  for (const t of toks) {
+    const x = xForPos(item, toks, t.sStart);
+    const col = colFor(x);
+    if (col < 0)
+      continue;
+    const g = groups.get(col);
+    if (g)
+      g.tokens.push(t.text);
+    else
+      groups.set(col, { tokens: [t.text], startX: x });
+  }
+  return [...groups.values()];
+}
+function readPage(grid, dict, target) {
+  const rowFor = (y) => {
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    for (let i = 0;i < grid.labels.length; i++) {
+      const ly = grid.labels[i].y;
+      const dist = ly > y ? ly - y : (y - ly) * 0.5;
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    return bestDist <= 30 ? bestIdx : -1;
+  };
+  const colFor = (x) => {
+    if (grid.starts) {
+      let idx = -1;
+      for (let i = 0;i < grid.starts.length; i++) {
+        if (grid.starts[i] <= x + 2)
+          idx = i;
+      }
+      if (idx < 0 && x + 2 >= grid.starts[0] - 6)
+        idx = 0;
+      return idx;
+    }
+    for (let i = 0;i < grid.columns.length; i++) {
+      const col = grid.columns[i];
+      const right = i === grid.columns.length - 1 ? Infinity : col.right;
+      if (x >= col.left && x < right)
+        return i;
+    }
+    return -1;
+  };
+  const cells = new Map;
+  let seq = 0;
+  for (const item of grid.dataItems) {
+    const row = rowFor(item.y);
+    if (row < 0)
+      continue;
+    let segments = segmentItem(item, dict);
+    if (segments.length === 1 && item.w > 1.9 * pitchFor(grid, item) && segments[0].tokens.length >= 4) {
+      const geo = geometricSegments(item, colFor);
+      if (geo.length > 1)
+        segments = geo;
+    }
+    for (const seg of segments) {
+      const col = colFor(seg.startX);
+      if (col < 0)
+        continue;
+      const key = `${row}|${col}`;
+      const arr = cells.get(key) ?? [];
+      for (const token of seg.tokens) {
+        arr.push({ y: item.y, x: seg.startX, seq: seq++, token });
+      }
+      cells.set(key, arr);
+    }
+  }
+  const shifts = [];
+  if (target.length > 0) {
+    for (const [key, cellTokens] of cells) {
+      cellTokens.sort((a, b) => b.y - a.y || a.x - b.x || a.seq - b.seq);
+      const words = cellTokens.map((t) => t.token);
+      let found = false;
+      for (let i = 0;i + target.length <= words.length && !found; i++) {
+        found = target.every((tok, j) => words[i + j] === tok);
+      }
+      if (!found)
+        continue;
+      const [rowStr = "0", colStr = "0"] = key.split("|");
+      const label = grid.labels[Number(rowStr)];
+      const column = grid.columns[Number(colStr)];
+      if (label && column) {
+        shifts.push({ date: column.iso, posto: label.text });
+      }
+    }
+  }
+  return shifts;
+}
+function parseEscala(pages, targetName, corpus, today) {
+  const target = nameTokens(targetName);
+  const doc = findDocMonthYear(corpus);
+  const grids = [];
+  for (const items of pages) {
+    const grid = buildGrid(items, doc, today);
+    if (grid)
+      grids.push(grid);
+  }
+  if (grids.length === 0) {
+    return { hasGrid: false, mesReferencia: null, shifts: [] };
+  }
+  const dictSet = new Set;
+  for (const grid of grids) {
+    for (const item of grid.dataItems) {
+      if (item.w > 1.45 * pitchFor(grid, item))
+        continue;
+      const { s, toks } = itemTokens(item);
+      if (toks.length >= 2)
+        dictSet.add(s);
+    }
+  }
+  const dict = [...dictSet].sort((a, b) => b.length - a.length);
+  const monthCounts = new Map;
+  const shifts = [];
+  const seen = new Set;
+  for (const grid of grids) {
+    for (const col of grid.columns) {
+      const key = col.iso.slice(0, 7);
+      monthCounts.set(key, (monthCounts.get(key) ?? 0) + 1);
+    }
+    for (const s of readPage(grid, dict, target)) {
+      const key = `${s.date}|${s.posto}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        shifts.push(s);
+      }
+    }
+  }
+  shifts.sort((a, b) => a.date.localeCompare(b.date) || a.posto.localeCompare(b.posto));
+  let mesReferencia = null;
+  let best = 0;
+  for (const [key, count] of monthCounts) {
+    if (count > best) {
+      best = count;
+      mesReferencia = key;
+    }
+  }
+  return { hasGrid: true, mesReferencia, shifts };
+}
+function bcNameMatches(rowTokens, target) {
+  if (target.length === 0 || rowTokens.length === 0)
+    return false;
+  const rowSet = new Set(rowTokens);
+  if (target.every((t) => rowSet.has(t)))
+    return true;
+  const targetSet = new Set(target);
+  if (rowTokens.length >= 2 && rowTokens.every((t) => targetSet.has(t)))
+    return true;
+  if (target.length >= 2 && rowTokens.length >= 2 && rowTokens[0] === target[0] && rowTokens[rowTokens.length - 1] === target[target.length - 1])
+    return true;
+  return false;
+}
+function parseBombeiroPage(items, target, month, year) {
+  const toks = [];
+  for (const item of items) {
+    const { toks: itemToks } = itemTokens(item);
+    for (const t of itemToks) {
+      const x0 = xForPos(item, itemToks, t.sStart);
+      const x1 = xForPos(item, itemToks, t.sStart + t.text.length);
+      toks.push({ text: t.text, cx: (x0 + x1) / 2, y: item.y });
+    }
+  }
+  const dayToks = toks.filter((t) => /^\d{1,2}$/.test(t.text) && Number(t.text) >= 1 && Number(t.text) <= 31).sort((a, b) => b.y - a.y);
+  let header = [];
+  let cluster = [];
+  for (const t of dayToks) {
+    const last = cluster[cluster.length - 1];
+    if (last && last.y - t.y <= 3)
+      cluster.push(t);
+    else {
+      if (cluster.length > header.length)
+        header = cluster;
+      cluster = [t];
+    }
+  }
+  if (cluster.length > header.length)
+    header = cluster;
+  if (header.length < 10)
+    return null;
+  const headerY = Math.max(...header.map((t) => t.y));
+  const seenDays = new Set;
+  const columns = header.slice().sort((a, b) => a.cx - b.cx).filter((t) => {
+    const day = Number(t.text);
+    if (seenDays.has(day))
+      return false;
+    seenDays.add(day);
+    return true;
+  }).map((t) => ({ day: Number(t.text), cx: t.cx }));
+  if (columns.length < 10)
+    return null;
+  const pitch = columns.length > 1 ? (columns[columns.length - 1].cx - columns[0].cx) / (columns.length - 1) : 20;
+  const firstLeft = columns[0].cx - pitch / 2;
+  const rows = [];
+  const dataToks = toks.filter((t) => t.y < headerY - 2).sort((a, b) => b.y - a.y);
+  for (const t of dataToks) {
+    const last = rows[rows.length - 1];
+    if (last && last.y - t.y <= 4)
+      last.toks.push(t);
+    else
+      rows.push({ y: t.y, toks: [t] });
+  }
+  const shifts = [];
+  for (const row of rows) {
+    const rowName = row.toks.filter((t) => t.cx < firstLeft && /[A-Z]/.test(t.text)).sort((a, b) => a.cx - b.cx).map((t) => t.text);
+    if (!bcNameMatches(rowName, target))
+      continue;
+    for (const t of row.toks) {
+      if (t.text !== "D" && t.text !== "N" && t.text !== "I")
+        continue;
+      if (t.cx < firstLeft - 2)
+        continue;
+      let best = null;
+      let bestDist = Infinity;
+      for (const col of columns) {
+        const d = Math.abs(col.cx - t.cx);
+        if (d < bestDist) {
+          bestDist = d;
+          best = col;
+        }
+      }
+      if (best && bestDist <= pitch * 0.75 && isRealDate(year, month, best.day)) {
+        shifts.push({ date: `${year}-${pad(month)}-${pad(best.day)}`, turno: t.text });
+      }
+    }
+  }
+  return shifts;
+}
+function parseBombeiro(pages, targetName, corpus, today) {
+  const target = nameTokens(targetName);
+  const doc = findDocMonthYear(String(corpus).replace(/_/g, " "));
+  let month = doc && doc.month ? doc.month : null;
+  if (!month) {
+    const text = plainNorm(corpus);
+    for (const name of Object.keys(MONTH_FULL)) {
+      if (new RegExp(`\\b${name}\\b`).test(text)) {
+        month = MONTH_FULL[name];
+        break;
+      }
+    }
+  }
+  if (!month) {
+    return { hasGrid: false, mesReferencia: null, shifts: [] };
+  }
+  const year = resolveYear(month, null, doc, today);
+  const shifts = [];
+  const seen = new Set;
+  let hasGrid = false;
+  for (const items of pages) {
+    const pageShifts = parseBombeiroPage(items, target, month, year);
+    if (pageShifts) {
+      hasGrid = true;
+      for (const s of pageShifts) {
+        const key = `${s.date}|${s.turno}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          shifts.push(s);
+        }
+      }
+    }
+  }
+  shifts.sort((a, b) => a.date.localeCompare(b.date));
+  return { hasGrid, mesReferencia: `${year}-${pad(month)}`, shifts };
+}
+window.parseEscala = parseEscala;
+window.parseBombeiro = parseBombeiro;
+
+    </script>
+    <script>
+      (function () {
+        "use strict";
+
+        var USERS_KEY = "egvPublica.users.v1";
+        var SESSION_KEY = "egvPublica.session.v1";
+        var LEGACY_KEY = "egvPublica.local.v1";
+
+        /* ---------- helpers básicos ---------- */
+        function $(id) { return document.getElementById(id); }
+        var WEEKDAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+        var MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+        var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+        function toast(msg) {
+          var el = $("toast");
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add("show");
+          if (toast._t) clearTimeout(toast._t);
+          toast._t = setTimeout(function () { el.classList.remove("show"); }, 2800);
+        }
+
+        /* ---------- contas do aplicativo: só neste aparelho/navegador ----------
+           Cada conta fica separada por e-mail dentro deste navegador.
+           Nada vai para servidor e nada tem relação com conta do Muse. */
+        function defaultData() {
+          return { displayName: "", scheduleName: "", email: "", passwordHash: "", dailyRateCents: 25000, shifts: [], uploads: [], notified: {} };
+        }
+        function normalizeEmail(raw) { return String(raw || "").trim().toLowerCase(); }
+        function hashPassword(pw) {
+          var h1 = 5381, h2 = 52711;
+          var s = String(pw || "");
+          for (var i = 0; i < s.length; i++) {
+            var c = s.charCodeAt(i);
+            h1 = (h1 * 33) ^ c;
+            h2 = (h2 * 31) ^ c;
+          }
+          return (h1 >>> 0).toString(36) + "." + (h2 >>> 0).toString(36) + "." + s.length;
+        }
+        function sanitizeUser(u) {
+          var d = defaultData();
+          if (!u || typeof u !== "object") return d;
+          if (typeof u.displayName === "string") d.displayName = u.displayName;
+          if (typeof u.scheduleName === "string") d.scheduleName = u.scheduleName;
+          if (typeof u.email === "string") d.email = u.email;
+          if (typeof u.passwordHash === "string") d.passwordHash = u.passwordHash;
+          if (typeof u.dailyRateCents === "number") d.dailyRateCents = u.dailyRateCents;
+          if (Array.isArray(u.shifts)) d.shifts = u.shifts;
+          if (Array.isArray(u.uploads)) d.uploads = u.uploads;
+          if (u.notified && typeof u.notified === "object") d.notified = u.notified;
+          return d;
+        }
+        /* ---------- armazenamento com reforço ----------
+           Alguns navegadores abertos dentro de outros apps (Instagram,
+           WhatsApp), o modo anônimo e algumas webviews bloqueiam ou apagam
+           o armazenamento do navegador. Era isso que fazia a conta “sumir”:
+           o cadastro parecia funcionar, mas nada ficava guardado — ao sair
+           e tentar entrar de novo, o app não achava o e-mail ou dizia que a
+           senha estava errada. Por isso toda gravação agora é conferida
+           (lê de volta) e ganha cópias de reforço na memória da página e no
+           armazenamento da sessão: sair e entrar de novo com a mesma conta
+           funciona sem fechar o aplicativo. */
+        var memStore = {};
+        function rawGet(storage, key) {
+          try { return storage.getItem(key); } catch (e) { return null; }
+        }
+        function rawSetVerified(storage, key, val) {
+          try {
+            storage.setItem(key, val);
+            return storage.getItem(key) === val;
+          } catch (e) { return false; }
+        }
+        function rawRemove(storage, key) {
+          try { storage.removeItem(key); } catch (e) {}
+        }
+        function storeGet(key) {
+          var v = rawGet(window.localStorage, key);
+          if (v != null) return v;
+          v = rawGet(window.sessionStorage, key);
+          if (v != null) return v;
+          return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+        }
+        function storeSet(key, val) {
+          memStore[key] = val;
+          rawSetVerified(window.localStorage, key, val);
+          rawSetVerified(window.sessionStorage, key, val);
+        }
+        function storeRemove(key) {
+          delete memStore[key];
+          rawRemove(window.localStorage, key);
+          rawRemove(window.sessionStorage, key);
+        }
+        function detectPersistentStorage() {
+          try {
+            var probe = "egvPublica.probe.v1";
+            window.localStorage.setItem(probe, "ok");
+            var ok = window.localStorage.getItem(probe) === "ok";
+            window.localStorage.removeItem(probe);
+            return ok;
+          } catch (e) { return false; }
+        }
+        var persistentStorageOk = detectPersistentStorage();
+
+        function parseUsers(raw) {
+          if (!raw) return null;
+          try {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+          } catch (e) {}
+          return null;
+        }
+        function loadUsers() {
+          var fromStore = parseUsers(storeGet(USERS_KEY)) || {};
+          var fromMem = parseUsers(Object.prototype.hasOwnProperty.call(memStore, USERS_KEY) ? memStore[USERS_KEY] : null) || {};
+          var merged = {};
+          var k;
+          for (k in fromStore) merged[k] = fromStore[k];
+          for (k in fromMem) merged[k] = fromMem[k];
+          return merged;
+        }
+        function saveUsers(users) {
+          storeSet(USERS_KEY, JSON.stringify(users));
+        }
+        function sessionEmail() {
+          return normalizeEmail(storeGet(SESSION_KEY) || "");
+        }
+        function setSession(email) {
+          if (email) storeSet(SESSION_KEY, email);
+          else storeRemove(SESSION_KEY);
+        }
+        function loadData() {
+          var email = sessionEmail();
+          if (!email) return defaultData();
+          var users = loadUsers();
+          return sanitizeUser(users[email]);
+        }
+        function saveData(data) {
+          var email = sessionEmail();
+          if (!email) return;
+          var users = loadUsers();
+          data.email = email;
+          users[email] = sanitizeUser(data);
+          saveUsers(users);
+        }
+        function currentUser() {
+          var email = sessionEmail();
+          if (!email) return null;
+          var users = loadUsers();
+          if (!users[email]) return null;
+          return sanitizeUser(users[email]);
+        }
+        function updateUser(mutator) {
+          var email = sessionEmail();
+          if (!email) return defaultData();
+          var users = loadUsers();
+          var u = sanitizeUser(users[email]);
+          mutator(u);
+          u.email = email;
+          users[email] = u;
+          saveUsers(users);
+          return u;
+        }
+        function legacyData() {
+          try {
+            var raw = storeGet(LEGACY_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return null;
+            if (!Array.isArray(parsed.shifts) || parsed.shifts.length === 0) return null;
+            return sanitizeUser(parsed);
+          } catch (e) { return null; }
+        }
+
+        /* ---------- money ---------- */
+        function parseReaisToCents(raw) {
+          var cleaned = String(raw || "").replace(/[^\d.,]/g, "").trim();
+          if (!cleaned) return null;
+          var normalized = cleaned.indexOf(",") >= 0
+            ? cleaned.replace(/\./g, "").replace(",", ".")
+            : cleaned;
+          var value = Number(normalized);
+          if (!isFinite(value) || value < 0) return null;
+          return Math.round(value * 100);
+        }
+        function centsToInput(cents) { return (cents / 100).toFixed(2).replace(".", ","); }
+        function fmtBRL(cents) { return brl.format((cents || 0) / 100); }
+
+        /* ---------- dates ---------- */
+        function pad2(n) { return String(n).padStart(2, "0"); }
+        function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+        function todayISO() { return isoOf(new Date()); }
+        function addDaysISO(iso, delta) {
+          var p = iso.split("-").map(Number);
+          var d = new Date(p[0], p[1] - 1, p[2] + delta);
+          return isoOf(d);
+        }
+        function parseLocalDate(iso) {
+          var p = iso.split("-").map(Number);
+          return new Date(p[0], p[1] - 1, p[2]);
+        }
+        function weekdayOf(iso) { return WEEKDAYS[parseLocalDate(iso).getDay()]; }
+        function dayLabel(iso) {
+          var dt = parseLocalDate(iso);
+          return weekdayOf(iso) + ", " + dt.getDate() + " de " + MONTHS[dt.getMonth()];
+        }
+        function postoLabel(posto) {
+          return /posto/i.test(posto) ? posto : "Posto " + posto;
+        }
+        /* ---------- tipos de plantão: guarda-vidas (gv) e bombeiro comunitário (bc) ---------- */
+        function shiftTipo(s) { return s && s.tipo === "bc" ? "bc" : "gv"; }
+        function turnoNome(t) { return t === "I" ? "Inteira" : t === "N" ? "Noite" : "Dia"; }
+        function bcTurnoCents(t) { return t === "I" ? 25000 : 12500; }
+        function shiftCents(user, s) {
+          if (shiftTipo(s) === "bc") {
+            return typeof s.valorCents === "number" ? s.valorCents : bcTurnoCents(s.turno);
+          }
+          return user.dailyRateCents;
+        }
+        function shiftPlace(s) {
+          return shiftTipo(s) === "bc"
+            ? "Bombeiro comunitário · turno " + turnoNome(s.turno)
+            : postoLabel(s.posto);
+        }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        /* ---------- state ---------- */
+        var now0 = new Date();
+        var cursor = { year: now0.getFullYear(), month: now0.getMonth() };
+        var alertTimer = null;
+
+        function monthShifts(user, year, month) {
+          var key = year + "-" + pad2(month + 1);
+          return (user.shifts || [])
+            .filter(function (s) { return s.date.slice(0, 7) === key; })
+            .slice()
+            .sort(function (a, b) {
+              return a.date.localeCompare(b.date) ||
+                shiftTipo(a).localeCompare(shiftTipo(b)) ||
+                String(a.posto || a.turno || "").localeCompare(String(b.posto || b.turno || ""));
+            });
+        }
+        function shiftsOn(user, iso) {
+          return (user.shifts || []).filter(function (s) { return s.date === iso; });
+        }
+        /* Todos os plantões carregados, de todos os meses, em ordem cronológica.
+           A lista NÃO filtra pelo mês do cartão de total — guarda-vidas e
+           bombeiro aparecem juntos, até o último dia da última escala. */
+        function allShifts(user) {
+          return (user.shifts || []).slice().sort(function (a, b) {
+            return a.date.localeCompare(b.date) ||
+              shiftTipo(a).localeCompare(shiftTipo(b)) ||
+              String(a.posto || a.turno || "").localeCompare(String(b.posto || b.turno || ""));
+          });
+        }
+
+        /* ---------- rendering ---------- */
+        function render() {
+          var user = loadData();
+          var whoName = $("whoName"), whoSub = $("whoSub");
+          if (whoName) whoName.textContent = user.displayName || user.scheduleName || "Minha escala";
+          if (whoSub) whoSub.textContent = (user.email ? user.email + " · " : "") + (user.scheduleName ? "Na escala: " + user.scheduleName : "Conta do aplicativo neste aparelho");
+          var sn = $("profileScheduleName");
+          var dn = $("profileDisplayName");
+          var rt = $("profileRate");
+          if (sn && document.activeElement !== sn) sn.value = user.scheduleName || "";
+          if (dn && document.activeElement !== dn) dn.value = user.displayName || "";
+          if (rt && document.activeElement !== rt) rt.value = centsToInput(user.dailyRateCents || 25000);
+          renderBanners(user);
+          renderTotal(user);
+          renderNotifyStatus();
+          renderUploadDesc(user);
+          renderBcUploadDesc(user);
+          renderShifts(user);
+          renderUploads(user);
+        }
+
+        function renderBanners(user) {
+          var today = todayISO();
+          var tomorrow = addDaysISO(today, 1);
+          var todayShifts = shiftsOn(user, today);
+          var tomorrowShifts = shiftsOn(user, tomorrow);
+
+          var tb = $("todayBanner");
+          if (todayShifts.length > 0) {
+            tb.classList.remove("hidden");
+            tb.innerHTML =
+              '<p class="kicker">Hoje você trabalha</p>' +
+              todayShifts.map(function (s) {
+                return "<p>" + esc(dayLabel(s.date)) + " · <strong>" + esc(shiftPlace(s)) + "</strong></p>";
+              }).join("");
+          } else { tb.classList.add("hidden"); tb.innerHTML = ""; }
+
+          var mb = $("tomorrowBanner");
+          if (tomorrowShifts.length > 0) {
+            mb.classList.remove("hidden");
+            mb.innerHTML =
+              '<p class="kicker">Amanhã você trabalha</p>' +
+              tomorrowShifts.map(function (s) {
+                return "<p>" + esc(dayLabel(s.date)) + " · <strong>" + esc(shiftPlace(s)) + "</strong></p>";
+              }).join("");
+          } else { mb.classList.add("hidden"); mb.innerHTML = ""; }
+
+          var line = $("nextShiftLine");
+          if (todayShifts.length === 0 && tomorrowShifts.length === 0) {
+            var upcoming = (user.shifts || [])
+              .filter(function (s) { return s.date > today; })
+              .slice()
+              .sort(function (a, b) { return a.date.localeCompare(b.date); });
+            if (upcoming.length > 0) {
+              line.classList.remove("hidden");
+              line.textContent = "Próximo plantão: " + dayLabel(upcoming[0].date) + " · " + shiftPlace(upcoming[0]);
+            } else { line.classList.add("hidden"); line.textContent = ""; }
+          } else { line.classList.add("hidden"); line.textContent = ""; }
+        }
+
+        function renderTotal(user) {
+          var shifts = monthShifts(user, cursor.year, cursor.month);
+          var total = 0, worked = 0;
+          var gvCount = 0, gvTotal = 0, bcCount = 0, bcTotal = 0;
+          shifts.forEach(function (s) {
+            var v = shiftCents(user, s);
+            total += v;
+            if (s.worked) worked++;
+            if (shiftTipo(s) === "bc") { bcCount++; bcTotal += v; }
+            else { gvCount++; gvTotal += v; }
+          });
+          $("totalMonthName").textContent = "Total de " + MONTHS[cursor.month] + " de " + cursor.year;
+          $("totalValue").textContent = fmtBRL(total);
+          var workedTxt = worked + " já " + (worked === 1 ? "trabalhado" : "trabalhados");
+          if (bcCount > 0 && gvCount > 0) {
+            $("totalSub").innerHTML =
+              shifts.length + " plantões · " + workedTxt +
+              "<br>Guarda-Vidas: " + gvCount + (gvCount === 1 ? " dia" : " dias") + " · " + esc(fmtBRL(gvTotal)) +
+              "<br>Bombeiro Comunitário: " + bcCount + (bcCount === 1 ? " plantão" : " plantões") + " · " + esc(fmtBRL(bcTotal));
+          } else if (bcCount > 0) {
+            $("totalSub").innerHTML =
+              bcCount + (bcCount === 1 ? " plantão" : " plantões") + " de bombeiro · " + workedTxt +
+              "<br>Inteira (I): " + esc(fmtBRL(25000)) + " · Dia (D) e Noite (N): " + esc(fmtBRL(12500));
+          } else {
+            $("totalSub").innerHTML =
+              shifts.length + (shifts.length === 1 ? " plantão" : " plantões") +
+              " · " + esc(fmtBRL(user.dailyRateCents)) + " por dia · " + workedTxt;
+          }
+        }
+
+        function renderUploadDesc(user) {
+          if (!user.scheduleName) {
+            $("uploadDesc").innerHTML =
+              "Primeiro preencha acima o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF — o app procura esse nome na tabela e marca os seus dias e postos.";
+            return;
+          }
+          $("uploadDesc").innerHTML =
+            "Envie o PDF da escala. O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
+            "na tabela e marca os seus dias e postos. Se carregar outra escala do mesmo mês, os dias novos somam no total, sem duplicar.";
+        }
+
+        function renderBcUploadDesc(user) {
+          var el = $("bcUploadDesc");
+          if (!el) return;
+          if (!user.scheduleName) {
+            el.innerHTML =
+              "Preencha acima o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF da escala de bombeiro — o app procura esse nome nas linhas da tabela.";
+            return;
+          }
+          el.innerHTML =
+            "Envie o PDF da escala de bombeiro comunitário (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
+            "e marca os dias da tabela: <strong>D</strong> = dia (" + esc(fmtBRL(12500)) + "), <strong>N</strong> = noite (" + esc(fmtBRL(12500)) + ") e <strong>I</strong> = inteira (" + esc(fmtBRL(25000)) + "). " +
+            "Os plantões de bombeiro entram na mesma lista de plantões, em ordem de data, junto com os de guarda-vidas, e somam no total do mês deles. Se carregar outra escala de bombeiro do mesmo mês, só entram os dias novos, sem duplicar.";
+        }
+
+        function renderShifts(user) {
+          $("shiftsTitle").textContent = "Meus plantões";
+          var shifts = allShifts(user);
+          var box = $("shiftsContainer");
+          if (shifts.length === 0) {
+            box.innerHTML = '<p class="empty-box">Nenhum plantão carregado ainda. Carregue a escala em PDF aqui em cima ou adicione um dia manualmente aqui embaixo.</p>';
+            return;
+          }
+          var html = '<ul class="shifts">';
+          var lastMonthKey = "";
+          shifts.forEach(function (s) {
+            var dt = parseLocalDate(s.date);
+            var monthKey = s.date.slice(0, 7);
+            if (monthKey !== lastMonthKey) {
+              lastMonthKey = monthKey;
+              html += '<li class="month-sep" aria-hidden="true">' + esc(MONTHS[dt.getMonth()]) + " de " + dt.getFullYear() + "</li>";
+            }
+            var isBc = shiftTipo(s) === "bc";
+            var title = isBc ? "Turno " + turnoNome(s.turno) + " (" + esc(s.turno) + ")" : postoLabel(s.posto);
+            var subline = dayLabel(s.date) + (dt.getFullYear() !== new Date().getFullYear() ? " de " + dt.getFullYear() : "") + (isBc ? " · " + esc(fmtBRL(shiftCents(user, s))) : "");
+            var badge = isBc
+              ? '<span class="badge bc">Bombeiro</span>'
+              : '<span class="badge gv">Guarda-Vidas</span>';
+            var where = isBc ? "bombeiro comunitário, turno " + turnoNome(s.turno) : postoLabel(s.posto);
+            html +=
+              '<li class="shift' + (s.worked ? " worked" : "") + '" data-id="' + esc(s.id) + '">' +
+                '<button type="button" class="main" data-action="toggle" aria-pressed="' + (s.worked ? "true" : "false") + '" aria-label="' +
+                  (s.worked ? "Dia " + dt.getDate() + " (" + esc(where) + ") marcado como trabalhado. Tocar para desmarcar." : "Marcar dia " + dt.getDate() + " (" + esc(where) + ") como trabalhado") + '">' +
+                  '<span class="daybox"><span class="d">' + dt.getDate() + '</span><span class="w">' + esc(weekdayOf(s.date).slice(0, 3)) + "</span></span>" +
+                  '<span class="info"><span class="posto">' + esc(title) + '</span>' +
+                  '<span class="weekday">' + esc(subline) + "</span>" + badge + "</span>" +
+                  '<span class="worked-pill">' + (s.worked ? "✓ Trabalhado" : "Trabalhei") + "</span>" +
+                "</button>" +
+                '<button type="button" class="btn-del" data-action="delete" aria-label="Remover plantão do dia ' + dt.getDate() + '">🗑</button>' +
+              "</li>";
+          });
+          html += "</ul>";
+          box.innerHTML = html;
+        }
+
+        function renderUploads(user) {
+          var uploads = user.uploads || [];
+          var section = $("uploadsSection");
+          if (uploads.length === 0) { section.classList.add("hidden"); return; }
+          section.classList.remove("hidden");
+          $("uploadsList").innerHTML = uploads.slice().reverse().map(function (u) {
+            var meta = "Mês não identificado";
+            if (u.mesReferencia) {
+              var p = u.mesReferencia.split("-");
+              meta = (u.tipo === "bc" ? "Escala de bombeiro de " : "Escala de ") + MONTHS[Number(p[1]) - 1] + "/" + p[0];
+            }
+            if (u.count != null) meta += " · " + u.count + (u.count === 1 ? " plantão seu" : " plantões seus");
+            return "<li><span class=\"fname\">" + esc(u.fileName) + "</span><span class=\"fmeta\">" + esc(meta) + "</span></li>";
+          }).join("");
+        }
+
+        /* ---------- avisos (notificações) ---------- */
+        function notifySupported() {
+          try {
+            return "Notification" in window && typeof Notification.requestPermission === "function";
+          } catch (e) { return false; }
+        }
+        function notifyPermission() {
+          try { return Notification.permission; } catch (e) { return "denied"; }
+        }
+        /* Pede a permissão do jeito que o navegador entender: alguns retornam
+           uma Promise, outros (Safari antigo, webviews) só aceitam a função de
+           retorno e devolvem undefined — chamar .then() nisso quebrava o botão
+           e nada acontecia ao tocar em “Ativar avisos”. */
+        function requestNotifyPermission(done) {
+          var finished = false;
+          function finish(perm) {
+            if (finished) return;
+            finished = true;
+            done(perm || notifyPermission());
+          }
+          try {
+            var ret = Notification.requestPermission(function (perm) { finish(perm); });
+            if (ret && typeof ret.then === "function") {
+              ret.then(function (perm) { finish(perm); }, function () { finish(null); });
+            } else {
+              /* Sem Promise e sem retorno: confere o estado logo em seguida. */
+              setTimeout(function () { finish(null); }, 300);
+            }
+          } catch (e) { finish(null); }
+        }
+
+        function renderNotifyStatus() {
+          var dot = $("notifyDot"), status = $("notifyStatus"), btn = $("notifyBtn"), help = $("notifyHelp");
+          function setHelp(text) {
+            if (!help) return;
+            if (text) { help.textContent = text; help.classList.remove("hidden"); }
+            else { help.textContent = ""; help.classList.add("hidden"); }
+          }
+          if (!notifySupported()) {
+            dot.classList.remove("on");
+            status.textContent = "Este navegador não oferece notificações do sistema — não dá para ativar os avisos por aqui.";
+            setHelp("Sem problema: os avisos de hoje e de amanhã continuam aparecendo no topo do app toda vez que você abrir. Para receber notificação do sistema, abra este link no Chrome (Android) ou no Safari/Chrome de um computador.");
+            btn.classList.add("hidden");
+            btn.classList.remove("active");
+            return;
+          }
+          var perm = notifyPermission();
+          if (perm === "granted") {
+            dot.classList.add("on");
+            status.textContent = "Notificações do navegador ativadas neste aparelho.";
+            setHelp("");
+            btn.textContent = "✓ Avisos ativados";
+            btn.classList.add("active");
+            btn.classList.remove("hidden");
+          } else if (perm === "denied") {
+            dot.classList.remove("on");
+            status.textContent = "Notificações bloqueadas neste navegador.";
+            setHelp("Como liberar: toque no ícone de cadeado (ou de ajustes) ao lado do endereço do site, abra “Configurações do site” → “Notificações” → “Permitir”. Depois volte aqui e toque em “Tentar de novo”. Enquanto isso, os avisos de hoje e de amanhã continuam aparecendo no topo do app ao abrir.");
+            btn.textContent = "Tentar de novo";
+            btn.classList.remove("active");
+            btn.classList.remove("hidden");
+          } else {
+            dot.classList.remove("on");
+            status.textContent = "Notificações do navegador ainda não ativadas.";
+            setHelp("");
+            btn.textContent = "Ativar avisos";
+            btn.classList.remove("active");
+            btn.classList.remove("hidden");
+          }
+        }
+
+        function fireNotification(title, body) {
+          if (!notifySupported() || Notification.permission !== "granted") return;
+          try { new Notification(title, { body: body, tag: title + "|" + body }); } catch (e) { /* navegador pode recusar */ }
+        }
+
+        function alertBody(s, when) {
+          if (shiftTipo(s) === "bc") {
+            return (when === "hoje"
+              ? "Hoje você trabalha como bombeiro comunitário, turno "
+              : "Amanhã você trabalha como bombeiro comunitário, turno ") + turnoNome(s.turno) + ".";
+          }
+          return (when === "hoje" ? "Hoje você trabalha no " : "Amanhã você trabalha no ") + postoLabel(s.posto) + ".";
+        }
+        function alertKeyPart(s) {
+          return shiftTipo(s) === "bc" ? "BC-" + s.turno : s.posto;
+        }
+
+        /* Dois avisos por plantão: véspera a partir das 17h e dia do plantão a partir das 6h.
+           Rodam ao abrir o app e a cada minuto enquanto ele estiver aberto. */
+        function checkAlerts() {
+          var user = currentUser();
+          if (!user) return;
+          var now = new Date();
+          var hour = now.getHours();
+          var today = todayISO();
+          var tomorrow = addDaysISO(today, 1);
+          var changed = false;
+          var notified = user.notified || {};
+
+          if (hour >= 6) {
+            shiftsOn(user, today).forEach(function (s) {
+              var key = "hoje|" + s.date + "|" + alertKeyPart(s);
+              if (!notified[key]) {
+                notified[key] = true; changed = true;
+                fireNotification("Hoje você trabalha", alertBody(s, "hoje") + " Bom plantão!");
+              }
+            });
+          }
+          if (hour >= 17) {
+            shiftsOn(user, tomorrow).forEach(function (s) {
+              var key = "vespera|" + s.date + "|" + alertKeyPart(s);
+              if (!notified[key]) {
+                notified[key] = true; changed = true;
+                fireNotification("Amanhã você trabalha", alertBody(s, "amanha"));
+              }
+            });
+          }
+          if (changed) {
+            updateUser(function (u) { u.notified = notified; });
+          }
+        }
+
+        function startAlertTimer() {
+          if (alertTimer) clearInterval(alertTimer);
+          checkAlerts();
+          alertTimer = setInterval(checkAlerts, 60000);
+        }
+
+        /* ---------- entrar / criar conta / sair ---------- */
+        function showError(id, msg) {
+          var el = $(id);
+          if (!el) return;
+          if (msg) { el.textContent = msg; el.classList.remove("hidden"); }
+          else { el.textContent = ""; el.classList.add("hidden"); }
+        }
+        function setAuthMode(mode) {
+          var isLogin = mode !== "register";
+          $("tabLogin").setAttribute("aria-pressed", isLogin ? "true" : "false");
+          $("tabRegister").setAttribute("aria-pressed", isLogin ? "false" : "true");
+          $("loginForm").classList.toggle("hidden", !isLogin);
+          $("registerForm").classList.toggle("hidden", isLogin);
+          showError("loginError", null);
+          showError("registerError", null);
+        }
+        function showAuth(mode) {
+          if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
+          $("appView").classList.add("hidden");
+          $("authView").classList.remove("hidden");
+          var users = loadUsers();
+          var hasAny = Object.keys(users).length > 0;
+          setAuthMode(mode || (hasAny ? "login" : "register"));
+        }
+        function showApp() {
+          $("authView").classList.add("hidden");
+          $("appView").classList.remove("hidden");
+          render();
+          startAlertTimer();
+        }
+        $("tabLogin").addEventListener("click", function () { setAuthMode("login"); });
+        $("tabRegister").addEventListener("click", function () { setAuthMode("register"); });
+        $("loginForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = normalizeEmail($("loginEmail").value);
+          var pw = $("loginPassword").value || "";
+          if (!email || email.indexOf("@") < 1) { showError("loginError", "Escreva seu e-mail."); return; }
+          if (!pw) { showError("loginError", "Escreva sua senha do aplicativo."); return; }
+          var users = loadUsers();
+          var u = users[email];
+          if (!u) {
+            showError("loginError", "Não achei uma conta com esse e-mail neste aparelho. Confira o e-mail ou toque em “Criar conta”." + (persistentStorageOk ? "" : " Atenção: este navegador não está guardando os dados do app (veja o aviso no topo da tela) — se você criou a conta abrindo o link dentro de outro aplicativo, ela não ficou salva. Abra o link direto no navegador do aparelho e crie a conta de novo."));
+            return;
+          }
+          if (sanitizeUser(u).passwordHash !== hashPassword(pw)) { showError("loginError", "Senha errada. Tente de novo."); return; }
+          showError("loginError", null);
+          setSession(email);
+          $("loginPassword").value = "";
+          showApp();
+          toast("Você entrou. Sua escala é só sua, neste aparelho.");
+        });
+        $("registerForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var displayName = $("registerName").value.trim();
+          var scheduleName = $("registerScheduleName").value.trim();
+          var email = normalizeEmail($("registerEmail").value);
+          var pw = $("registerPassword").value || "";
+          var cents = parseReaisToCents($("registerRate").value);
+          if (!displayName) { showError("registerError", "Escreva seu nome."); return; }
+          if (!scheduleName) { showError("registerError", "Escreva seu nome do jeito que está na escala."); return; }
+          if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 0) { showError("registerError", "Escreva um e-mail válido."); return; }
+          if (pw.length < 4) { showError("registerError", "A senha precisa ter pelo menos 4 letras."); return; }
+          if (cents == null) { showError("registerError", "Valor por dia inválido. Use algo como 250,00."); return; }
+          var users = loadUsers();
+          if (users[email]) { showError("registerError", "Já existe uma conta com esse e-mail neste aparelho. Toque em “Entrar”."); return; }
+          var nu = defaultData();
+          nu.displayName = displayName;
+          nu.scheduleName = scheduleName;
+          nu.email = email;
+          nu.passwordHash = hashPassword(pw);
+          nu.dailyRateCents = cents;
+          var legacy = legacyData();
+          if (legacy && legacy.scheduleName && legacy.scheduleName.trim().toLowerCase() === scheduleName.toLowerCase()) {
+            nu.shifts = legacy.shifts;
+            nu.uploads = legacy.uploads || [];
+            nu.notified = legacy.notified || {};
+            try { storeRemove(LEGACY_KEY); } catch (e2) {}
+          }
+          users[email] = nu;
+          saveUsers(users);
+          setSession(email);
+          showError("registerError", null);
+          showApp();
+          toast("Conta criada neste aparelho. Agora é só carregar o PDF da sua escala.");
+        });
+        $("logoutBtn").addEventListener("click", function () {
+          setSession("");
+          showAuth("login");
+          toast("Você saiu. Seus plantões continuam guardados na sua conta, neste aparelho.");
+        });
+
+        /* ---------- perfil (dentro do aplicativo) ---------- */
+        $("profileForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var scheduleName = $("profileScheduleName").value.trim();
+          var displayName = $("profileDisplayName").value.trim();
+          var cents = parseReaisToCents($("profileRate").value);
+          if (!scheduleName) { showError("profileError", "Escreva seu nome do jeito que está na escala."); return; }
+          if (cents == null) { showError("profileError", "Valor da diária inválido. Use algo como 250,00."); return; }
+          showError("profileError", null);
+          updateUser(function (u) {
+            u.scheduleName = scheduleName;
+            u.displayName = displayName;
+            u.dailyRateCents = cents;
+          });
+          render();
+          toast("Nome salvo. Agora é só carregar o PDF da sua escala.");
+        });
+        $("clearDataBtn").addEventListener("click", function () {
+          $("clearDataBtn").classList.add("hidden");
+          $("clearDataConfirm").classList.remove("hidden");
+        });
+        $("clearDataConfirm").addEventListener("click", function () {
+          var email = sessionEmail();
+          if (email) {
+            var users = loadUsers();
+            delete users[email];
+            saveUsers(users);
+          }
+          setSession("");
+          $("clearDataBtn").classList.remove("hidden");
+          $("clearDataConfirm").classList.add("hidden");
+          setUploadResult("");
+          setBcUploadResult("");
+          showAuth("register");
+          toast("Sua conta e seus plantões foram apagados deste aparelho.");
+        });
+
+        /* ---------- month nav ---------- */
+        function moveMonth(delta) {
+          var dt = new Date(cursor.year, cursor.month + delta, 1);
+          cursor = { year: dt.getFullYear(), month: dt.getMonth() };
+          render();
+        }
+        $("prevMonthBtn").addEventListener("click", function () { moveMonth(-1); });
+        $("nextMonthBtn").addEventListener("click", function () { moveMonth(1); });
+
+        /* ---------- shifts list actions ---------- */
+        $("shiftsContainer").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          var li = btn.closest(".shift");
+          if (!li) return;
+          var id = li.getAttribute("data-id");
+          var action = btn.getAttribute("data-action");
+
+          if (action === "toggle") {
+            var nowWorked = false;
+            updateUser(function (u) {
+              (u.shifts || []).forEach(function (s) {
+                if (s.id === id) { s.worked = !s.worked; nowWorked = s.worked; }
+              });
+            });
+            render();
+            if (nowWorked) toast("Plantão confirmado como trabalhado.");
+          } else if (action === "delete") {
+            if (btn.classList.contains("confirm")) {
+              updateUser(function (u) {
+                u.shifts = (u.shifts || []).filter(function (s) { return s.id !== id; });
+              });
+              render();
+              toast("Plantão removido.");
+            } else {
+              btn.classList.add("confirm");
+              btn.textContent = "Remover?";
+              setTimeout(function () {
+                if (btn.isConnected && btn.classList.contains("confirm")) {
+                  btn.classList.remove("confirm");
+                  btn.textContent = "🗑";
+                }
+              }, 3000);
+            }
+          }
+        });
+
+        /* ---------- manual add ---------- */
+        $("manualToggleBtn").addEventListener("click", function () {
+          $("manualForm").classList.remove("hidden");
+          $("manualToggleBtn").classList.add("hidden");
+        });
+        $("manualCloseBtn").addEventListener("click", function () {
+          $("manualForm").classList.add("hidden");
+          $("manualToggleBtn").classList.remove("hidden");
+        });
+        $("manualForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var date = $("manualDate").value;
+          var posto = $("manualPosto").value.trim();
+          showError("manualError", null);
+          $("manualNote").classList.add("hidden");
+          if (!date) { showError("manualError", "Escolha a data do plantão."); return; }
+          if (!posto) { showError("manualError", "Escreva o número do posto."); return; }
+          var existed = false;
+          updateUser(function (u) {
+            u.shifts = u.shifts || [];
+            existed = u.shifts.some(function (s) { return shiftTipo(s) === "gv" && s.date === date && String(s.posto || "").toLowerCase() === posto.toLowerCase(); });
+            if (!existed) {
+              u.shifts.push({
+                id: "m" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+                date: date, posto: posto, worked: false
+              });
+            }
+          });
+          if (existed) {
+            var note = $("manualNote");
+            note.textContent = "Esse dia e posto já estavam na sua escala.";
+            note.classList.remove("hidden");
+          } else {
+            $("manualDate").value = "";
+            $("manualPosto").value = "";
+            toast("Plantão adicionado.");
+          }
+          var p = date.split("-").map(Number);
+          cursor = { year: p[0], month: p[1] - 1 };
+          render();
+          checkAlerts();
+        });
+
+        /* ---------- avisos button ---------- */
+        $("notifyBtn").addEventListener("click", function () {
+          if (!notifySupported()) {
+            renderNotifyStatus();
+            toast("Este navegador não oferece notificações do sistema. Os avisos aparecem no topo do app ao abrir.");
+            return;
+          }
+          var btn = $("notifyBtn");
+          btn.disabled = true;
+          btn.textContent = "Pedindo permissão…";
+          requestNotifyPermission(function (perm) {
+            btn.disabled = false;
+            renderNotifyStatus();
+            if (perm === "granted") {
+              toast("Avisos ativados neste aparelho.");
+              fireNotification("Avisos de plantão ativados", "Você recebe o aviso na véspera, às 17h, e no dia do plantão, às 6h, enquanto o app estiver aberto ou em segundo plano.");
+              checkAlerts();
+            } else if (perm === "denied") {
+              toast("O navegador bloqueou os avisos. Veja logo abaixo como liberar.");
+            } else {
+              toast("O navegador não confirmou os avisos. Toque em “Ativar avisos” de novo e escolha “Permitir” na janela que abrir.");
+            }
+          });
+        });
+
+        /* ---------- PDF upload ---------- */
+        $("uploadBtn").addEventListener("click", function () { $("pdfInput").click(); });
+        $("pdfInput").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (file) handlePdf(file);
+        });
+        $("bcUploadBtn").addEventListener("click", function () { $("bcPdfInput").click(); });
+        $("bcPdfInput").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (file) handleBcPdf(file);
+        });
+
+        function setUploadResult(html) { $("uploadResult").innerHTML = html; }
+        function setBcUploadResult(html) { $("bcUploadResult").innerHTML = html; }
+
+        function extractPdfPages(file) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          return file.arrayBuffer().then(function (buf) {
+            return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+          }).then(function (pdf) {
+            var pages = [];
+            var corpusParts = [];
+            var chain = Promise.resolve();
+            var collect = function (p) {
+              chain = chain.then(function () {
+                return pdf.getPage(p).then(function (page) {
+                  return page.getTextContent();
+                }).then(function (tc) {
+                  var items = [];
+                  tc.items.forEach(function (it) {
+                    if (typeof it.str !== "string" || !it.str.trim()) return;
+                    var tr = it.transform || [];
+                    items.push({
+                      str: it.str,
+                      x: tr[4] || 0,
+                      y: tr[5] || 0,
+                      w: it.width || 0
+                    });
+                  });
+                  pages.push(items);
+                  corpusParts.push(items.map(function (i) { return i.str; }).join("\n"));
+                });
+              });
+            };
+            for (var p = 1; p <= pdf.numPages; p++) collect(p);
+            return chain.then(function () { return { pages: pages, corpus: corpusParts.join("\n") }; });
+          });
+        }
+
+        function handlePdf(file) {
+          var user = loadData();
+          if (!user.scheduleName) {
+            setUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no campo no topo da tela, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
+            var snEl = $("profileScheduleName");
+            if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            return;
+          }
+          var btn = $("uploadBtn");
+          btn.disabled = true;
+          btn.textContent = "Lendo a escala…";
+          setUploadResult("");
+
+          function fail(msg) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF da escala";
+            setUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
+          }
+
+          if (typeof window.pdfjsLib === "undefined") {
+            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
+            return;
+          }
+          extractPdfPages(file).then(function (extracted) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF da escala";
+            var pages = extracted.pages;
+            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
+            if (totalItems === 0) {
+              setUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala ou adicione seus dias manualmente aqui embaixo.</p>');
+              return;
+            }
+            var nowD = new Date();
+            var corpus = extracted.corpus + "\n" + file.name;
+            var result = window.parseEscala(pages, user.scheduleName, corpus, {
+              year: nowD.getFullYear(),
+              month: nowD.getMonth() + 1
+            });
+            if (!result.hasGrid) {
+              setUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala (postos na primeira coluna e datas nas colunas). Confira se é o PDF da escala e tente de novo — ou adicione seus dias manualmente aqui embaixo.</p>');
+              return;
+            }
+            if (result.shifts.length === 0) {
+              setUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala. Confira no campo no topo da tela se o nome está escrito igualzinho ao da escala — qualquer letra diferente atrapalha a busca.</p>');
+              recordUpload(file.name, result.mesReferencia, 0);
+              renderUploads(loadData());
+              return;
+            }
+            var added = 0, existing = 0;
+            updateUser(function (u) {
+              u.shifts = u.shifts || [];
+              result.shifts.forEach(function (s) {
+                var has = u.shifts.some(function (x) {
+                  return shiftTipo(x) === "gv" && x.date === s.date && String(x.posto || "").toLowerCase() === s.posto.toLowerCase();
+                });
+                if (has) { existing++; }
+                else {
+                  added++;
+                  u.shifts.push({
+                    id: "p" + Date.now().toString(36) + added.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+                    date: s.date, posto: s.posto, worked: false
+                  });
+                }
+              });
+            });
+            recordUpload(file.name, result.mesReferencia, result.shifts.length);
+
+            var chips = result.shifts.map(function (s) {
+              var dt = parseLocalDate(s.date);
+              return "<li>" + dt.getDate() + "/" + pad2(dt.getMonth() + 1) + " · " + esc(postoLabel(s.posto)) + "</li>";
+            }).join("");
+            setUploadResult(
+              '<div class="upload-ok"><p>Escala lida! ' + added +
+              (added === 1 ? " plantão adicionado" : " plantões adicionados") +
+              (existing > 0 ? " · " + existing + " já estavam no mês" : "") +
+              '.</p><ul class="chips">' + chips + "</ul></div>"
+            );
+            if (result.mesReferencia) {
+              var mp = result.mesReferencia.split("-").map(Number);
+              cursor = { year: mp[0], month: mp[1] - 1 };
+            }
+            render();
+            checkAlerts();
+          }).catch(function () {
+            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala e tente de novo.");
+          });
+        }
+
+        function recordUpload(fileName, mesReferencia, count, tipo) {
+          updateUser(function (u) {
+            u.uploads = u.uploads || [];
+            u.uploads.push({ fileName: fileName, mesReferencia: mesReferencia, count: count, tipo: tipo || "gv", at: Date.now() });
+          });
+        }
+
+        /* ---------- PDF da escala de bombeiro comunitário ---------- */
+        function handleBcPdf(file) {
+          var user = loadData();
+          if (!user.scheduleName) {
+            setBcUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no campo no topo da tela, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
+            var snEl = $("profileScheduleName");
+            if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            return;
+          }
+          var btn = $("bcUploadBtn");
+          btn.disabled = true;
+          btn.textContent = "Lendo a escala…";
+          setBcUploadResult("");
+
+          function fail(msg) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF da escala de bombeiro";
+            setBcUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
+          }
+
+          if (typeof window.pdfjsLib === "undefined") {
+            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
+            return;
+          }
+
+          extractPdfPages(file).then(function (extracted) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF da escala de bombeiro";
+            var pages = extracted.pages;
+            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
+            if (totalItems === 0) {
+              setBcUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala de bombeiro.</p>');
+              return;
+            }
+            var nowD = new Date();
+            var corpus = extracted.corpus + "\n" + file.name;
+            var result = window.parseBombeiro(pages, user.scheduleName, corpus, {
+              year: nowD.getFullYear(),
+              month: nowD.getMonth() + 1
+            });
+            if (!result.hasGrid) {
+              setBcUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala de bombeiro (nomes nas linhas, os dias do mês nas colunas e as letras D, N ou I). Confira se é o PDF da escala de bombeiro comunitário e tente de novo.</p>');
+              return;
+            }
+            if (result.shifts.length === 0) {
+              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no campo no topo da tela se o nome bate com o que está no PDF.</p>');
+              recordUpload(file.name, result.mesReferencia, 0, "bc");
+              renderUploads(loadData());
+              return;
+            }
+            var added = 0, existing = 0;
+            updateUser(function (u) {
+              u.shifts = u.shifts || [];
+              result.shifts.forEach(function (s) {
+                var has = u.shifts.some(function (x) {
+                  return shiftTipo(x) === "bc" && x.date === s.date;
+                });
+                if (has) { existing++; }
+                else {
+                  added++;
+                  u.shifts.push({
+                    id: "b" + Date.now().toString(36) + added.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+                    date: s.date, tipo: "bc", turno: s.turno, valorCents: bcTurnoCents(s.turno), worked: false
+                  });
+                }
+              });
+            });
+            recordUpload(file.name, result.mesReferencia, result.shifts.length, "bc");
+
+            var chips = result.shifts.map(function (s) {
+              var dt = parseLocalDate(s.date);
+              return "<li>" + dt.getDate() + "/" + pad2(dt.getMonth() + 1) + " · Turno " + turnoNome(s.turno) + " · " + esc(fmtBRL(bcTurnoCents(s.turno))) + "</li>";
+            }).join("");
+            setBcUploadResult(
+              '<div class="upload-ok"><p>Escala de bombeiro lida! ' + added +
+              (added === 1 ? " plantão adicionado" : " plantões adicionados") +
+              (existing > 0 ? " · " + existing + " já estavam no mês" : "") +
+              '.</p><ul class="chips">' + chips + "</ul></div>"
+            );
+            if (result.mesReferencia) {
+              var mp = result.mesReferencia.split("-").map(Number);
+              cursor = { year: mp[0], month: mp[1] - 1 };
+            }
+            render();
+            checkAlerts();
+          }).catch(function () {
+            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala de bombeiro e tente de novo.");
+          });
+        }
+
+        /* ---------- init: login do próprio aplicativo ---------- */
+        if (!persistentStorageOk) {
+          var warnEl = $("storageWarn");
+          if (warnEl) warnEl.classList.remove("hidden");
+        }
+        if (currentUser()) { showApp(); }
+        else { setSession(""); showAuth(); }
+      })();
+    </script>
+  </body>
+</html>
