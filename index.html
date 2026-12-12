@@ -447,6 +447,12 @@
       .hero .big { margin:.25rem 0 0; font-family:"Barlow Condensed",sans-serif; font-size:2.9rem; font-weight:700; line-height:1; text-transform:uppercase; }
       .hero .when { margin:.45rem 0 0; font-size:1.05rem; font-weight:600; }
       .hero .extra { margin:.35rem 0 0; font-size:.92rem; color:#d9f5f0; }
+      .hero .mates { margin-top:.95rem; padding-top:.85rem; border-top:1px solid rgba(255,255,255,.3); }
+      .hero .mates-group + .mates-group { margin-top:.85rem; }
+      .hero .mates-label { margin:0; font-size:.85rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#c9f2ec; }
+      .hero .mates-list { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 0; padding:0; }
+      .hero .mates-list li { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); border-radius:999px; padding:.32rem .8rem; font-weight:600; font-size:.98rem; line-height:1.25; }
+      .hero .mates-note { margin:.45rem 0 0; font-size:.93rem; color:#d9f5f0; }
       .hero .btn-hero { margin-top:1rem; border:none; border-radius:999px; background:#fff; color:var(--accent-strong); padding:.65rem 1.15rem; font-weight:700; }
       .total-card { border-radius:20px; box-shadow:var(--shadow); }
       .shift { border-radius:16px; box-shadow:0 4px 16px rgba(5,51,75,.07); }
@@ -1973,6 +1979,71 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (d === 1) return "Amanhã · " + label;
           return label + " · em " + d + " dias";
         }
+        /* Quem trabalha com a pessoa no plantão do cartão do topo: os outros
+           nomes do mesmo posto naquele dia (guarda-vidas) e os do mesmo
+           turno (bombeiro — quem está de inteira trabalha com o turno do
+           dia e com o da noite). Mesma conta da pergunta “quem trabalha
+           comigo hoje?”. Se a escala daquele dia não está guardada (PDF
+           carregado antes de o app guardar os nomes de todo mundo, ou
+           plantão adicionado na mão), o cartão diz o que fazer para os
+           nomes aparecerem, em vez de simplesmente não mostrar nada. */
+        function heroMatesHtml(user, dayShifts) {
+          var groups = dayShifts.map(function (s) {
+            var label, nomes = [], solo = false, unknown = false;
+            if (shiftTipo(s) === "bc") {
+              label = dayShifts.length > 1
+                ? "Com você no bombeiro, turno " + turnoNome(s.turno).toLowerCase() + ":"
+                : "Com você nesse turno:";
+              var dayBc = bcRosterOn(user, s.date);
+              var seenBc = {};
+              dayBc.forEach(function (r) {
+                var overlaps = s.turno === "I" || r.turno === "I" || r.turno === s.turno;
+                var key = normTexto(r.nome);
+                if (!overlaps || isSelfName(user, r.nome) || seenBc[key]) return;
+                seenBc[key] = true;
+                nomes.push(titleName(r.nome) +
+                  (r.turno !== s.turno ? " · " + turnoNome(r.turno).toLowerCase() : ""));
+              });
+              if (nomes.length === 0) {
+                if (dayBc.length > 0) solo = true; else unknown = true;
+              }
+            } else {
+              label = dayShifts.length > 1
+                ? "Com você no " + postoLabel(s.posto) + ":"
+                : "Com você no posto:";
+              var entries = rosterOn(user, s.date).filter(function (r) {
+                return normTexto(r.posto) === normTexto(s.posto);
+              });
+              var seen = {};
+              entries.forEach(function (r) {
+                (r.nomes || []).forEach(function (n) {
+                  var key = normTexto(n);
+                  if (isSelfName(user, n) || seen[key]) return;
+                  seen[key] = true;
+                  nomes.push(titleName(n));
+                });
+              });
+              if (nomes.length === 0) {
+                if (entries.length > 0) solo = true; else unknown = true;
+              }
+            }
+            var body;
+            if (nomes.length > 0) {
+              body = '<ul class="mates-list">' + nomes.map(function (n) {
+                return "<li>" + esc(n) + "</li>";
+              }).join("") + "</ul>";
+            } else if (solo) {
+              body = '<p class="mates-note">Ninguém mais — só você' +
+                (shiftTipo(s) === "bc" ? " nesse turno" : " nesse posto") + " nesse dia.</p>";
+            } else {
+              body = '<p class="mates-note">Para ver os nomes aqui, carregue o PDF da escala' +
+                (shiftTipo(s) === "bc" ? " de bombeiro" : "") +
+                " desse mês de novo, uma vez só.</p>";
+            }
+            return '<div class="mates-group"><p class="mates-label">' + esc(label) + "</p>" + body + "</div>";
+          });
+          return '<div class="mates">' + groups.join("") + "</div>";
+        }
         /* Cartão grande do topo da página inicial: o próximo plantão. */
         function renderHero(user) {
           var box = $("heroContent");
@@ -1987,8 +2058,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               '<p class="kicker">Hoje você trabalha</p>' +
               '<p class="big">' + esc(places.join(" + ")) + "</p>" +
               '<p class="when">' + esc(heroWhen(today)) + "</p>" +
+              heroMatesHtml(user, todayShifts) +
               (upcoming.length > 0
-                ? '<p class="extra">Depois: ' + esc(dayLabel(upcoming[0].date)) + " · " + esc(shiftPlace(upcoming[0])) + "</p>"
+                ? '<p class="extra" style="margin-top:.85rem;">Depois: ' + esc(dayLabel(upcoming[0].date)) + " · " + esc(shiftPlace(upcoming[0])) + "</p>"
                 : "");
             return;
           }
@@ -1998,7 +2070,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             box.innerHTML =
               '<p class="kicker">Próximo plantão</p>' +
               '<p class="big">' + esc(sameDay.map(function (x) { return shiftPlace(x); }).join(" + ")) + "</p>" +
-              '<p class="when">' + esc(heroWhen(next.date)) + "</p>";
+              '<p class="when">' + esc(heroWhen(next.date)) + "</p>" +
+              heroMatesHtml(user, sameDay);
             return;
           }
           if (sorted.length > 0) {
