@@ -498,6 +498,11 @@
       .bc-summary { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem; }
       .bc-summary .stat { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:.6rem .9rem; font-size:.9rem; box-shadow:0 4px 16px rgba(5,51,75,.07); }
       .bc-summary .stat strong { display:block; font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; line-height:1.1; }
+      /* contador de pessoas cadastradas */
+      .auth-counter { margin:1rem 0 0; text-align:center; color:var(--dim); font-size:.95rem; }
+      .auth-counter strong { font-family:"Barlow Condensed",sans-serif; font-size:1.6rem; font-weight:700; color:var(--accent); vertical-align:-.12em; }
+      .counter-big { font-family:"Barlow Condensed",sans-serif; font-size:3.4rem; font-weight:700; line-height:1; margin:.35rem 0 0; color:var(--accent); }
+      .counter-label { margin:.2rem 0 0; font-weight:600; }
     </style>
   </head>
   <body>
@@ -511,9 +516,13 @@
         <div class="auth-wrap">
           <div class="auth-card">
             <h1 class="auth-title">Entrar no aplicativo</h1>
+            <div class="auth-note hidden" id="reloginNotice" role="note">
+              <strong>Entre de novo para continuar.</strong>
+              Todo mundo foi desligado do aplicativo uma vez, para sabermos quantas pessoas já estão usando. Sua conta, sua escala e seus plantões continuam salvos neste aparelho, do jeitinho que estavam — é só entrar com o mesmo e-mail e a mesma senha de antes. Nesse login você é contado uma única vez no contador de pessoas do aplicativo.
+            </div>
             <div class="auth-note" role="note">
               <strong>Esta conta é só deste aplicativo.</strong>
-              Ela é criada neste aparelho, neste navegador. Não é conta do Muse, não pede cadastro em nenhum outro lugar e não precisa baixar nenhum outro aplicativo. Seus plantões ficam guardados só aqui, neste aparelho — cada pessoa, no aparelho dela, só vê a escala dela.
+              Ela é criada neste aparelho, neste navegador. Não é conta do Muse, não pede cadastro em nenhum outro lugar e não precisa baixar nenhum outro aplicativo. Seus plantões ficam guardados só aqui, neste aparelho — cada pessoa, no aparelho dela, só vê a escala dela. A única coisa que sai do aparelho é um aviso anônimo de “mais uma pessoa”, uma única vez por conta, para o contador de cadastros — sem nome, sem e-mail e sem plantões.
             </div>
             <div class="auth-tabs" role="group" aria-label="Entrar ou criar conta">
               <button type="button" id="tabLogin" aria-pressed="true">Entrar</button>
@@ -562,6 +571,7 @@
               <p class="form-note">Ao criar, você entra direto no aplicativo. Cada conta fica separada neste aparelho: outra pessoa, com a conta dela, não vê os seus plantões.</p>
             </form>
           </div>
+          <p class="auth-counter"><strong data-counter-value>…</strong> <span data-counter-label>pessoas já contadas no aplicativo</span></p>
         </div>
       </div>
 
@@ -755,6 +765,17 @@
               <button type="button" class="btn-outline" id="logoutBtn" style="flex:1;">Sair</button>
             </div>
             <p class="form-note">Sua conta e seus plantões ficam guardados só neste aparelho, neste navegador.</p>
+          </section>
+
+          <section class="card" aria-label="Pessoas no aplicativo">
+            <h2>Pessoas no aplicativo</h2>
+            <p class="counter-big" data-counter-value>…</p>
+            <p class="counter-label" data-counter-label>pessoas já contadas no aplicativo</p>
+            <p class="desc">Cada pessoa é contada uma única vez: quem já tinha conta, quando entra de novo depois que todo mundo foi desligado; quem é novo, quando cria a conta. Quem ainda não abriu o aplicativo depois disso ainda não entrou nessa conta, então o número sobe conforme o pessoal vai entrando. Nenhum nome, e-mail ou plantão sai do aparelho — só o número sobe.</p>
+            <p class="form-note hidden" id="counterNote"></p>
+            <div class="row-btns">
+              <button type="button" class="btn-outline" id="counterRefreshBtn" style="flex:1;">Atualizar número</button>
+            </div>
           </section>
 
           <section class="card" aria-label="Instalar o aplicativo">
@@ -1647,7 +1668,13 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         "use strict";
 
         var USERS_KEY = "egvPublica.users.v1";
-        var SESSION_KEY = "egvPublica.session.v1";
+        /* Sessão v2 (dez/2026): subir a versão desligou todo mundo de uma
+           vez, para cada pessoa entrar de novo e ser contada uma única vez
+           no contador de cadastros — incluindo quem se cadastrou antes de
+           o contador existir. As contas e escalas (USERS_KEY) não mudaram:
+           nada foi apagado, é só fazer login de novo com a mesma conta. */
+        var SESSION_KEY = "egvPublica.session.v2";
+        var OLD_SESSION_KEY = "egvPublica.session.v1";
         var LEGACY_KEY = "egvPublica.local.v1";
 
         /* ---------- helpers básicos ---------- */
@@ -1665,10 +1692,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         }
 
         /* ---------- contas do aplicativo: só neste aparelho/navegador ----------
-           Cada conta fica separada por e-mail dentro deste navegador.
-           Nada vai para servidor e nada tem relação com conta do Muse. */
+           Cada conta fica separada por e-mail dentro deste navegador e
+           nada tem relação com conta do Muse. A única exceção é o contador
+           de cadastros: um aviso anônimo de “mais uma pessoa”, uma vez por
+           conta, sem nome, e-mail ou plantões (ver ensureCounted). */
         function defaultData() {
-          return { displayName: "", scheduleName: "", email: "", passwordHash: "", dailyRateCents: 25000, shifts: [], uploads: [], notified: {}, roster: [], bcRoster: [] };
+          return { displayName: "", scheduleName: "", email: "", passwordHash: "", dailyRateCents: 25000, shifts: [], uploads: [], notified: {}, roster: [], bcRoster: [], countedInCounter: false };
         }
         function normalizeEmail(raw) { return String(raw || "").trim().toLowerCase(); }
         function hashPassword(pw) {
@@ -1689,6 +1718,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (typeof u.email === "string") d.email = u.email;
           if (typeof u.passwordHash === "string") d.passwordHash = u.passwordHash;
           if (typeof u.dailyRateCents === "number") d.dailyRateCents = u.dailyRateCents;
+          d.countedInCounter = u.countedInCounter === true;
           if (Array.isArray(u.shifts)) d.shifts = u.shifts;
           if (Array.isArray(u.uploads)) d.uploads = u.uploads;
           if (u.notified && typeof u.notified === "object") d.notified = u.notified;
@@ -1782,7 +1812,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           return normalizeEmail(storeGet(SESSION_KEY) || "");
         }
         function setSession(email) {
-          if (email) storeSet(SESSION_KEY, email);
+          if (email) { storeSet(SESSION_KEY, email); storeRemove(OLD_SESSION_KEY); }
           else storeRemove(SESSION_KEY);
         }
         function loadData() {
@@ -1817,6 +1847,88 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           saveUsers(users);
           return u;
         }
+        /* ---------- contador de pessoas cadastradas ----------
+           Serviço público de contadores (counterapi.com), sem cadastro e
+           sem chave: um GET no endereço abaixo soma 1 e devolve o total;
+           com ?readOnly=true só lê o total, sem somar. O aviso é anônimo:
+           não vai nome, e-mail, plantão nem nenhum dado da conta — só o
+           número sobe. Cada conta é contada uma única vez, marcada em
+           countedInCounter neste aparelho; se o aviso falhar (sem
+           internet, por exemplo), a marca não é feita e o app tenta de
+           novo no próximo login/abertura. Só soma no endereço oficial do
+           app (GitHub Pages), para testes e prévias não inflarem o número;
+           a leitura do total funciona em qualquer endereço. */
+        var COUNTER_URL = "https://counterapi.com/api/luancardoso5.github.io/view/escala-guarda-vidas-cadastros";
+        var counterBusy = false;
+        var counterShown = null;
+        function renderCounterValue(v) {
+          if (typeof v === "number" && isFinite(v)) counterShown = v;
+          var text = counterShown == null ? "—" : counterShown.toLocaleString("pt-BR");
+          document.querySelectorAll("[data-counter-value]").forEach(function (el) { el.textContent = text; });
+          document.querySelectorAll("[data-counter-label]").forEach(function (el) {
+            el.textContent = counterShown === 1
+              ? "pessoa já contada no aplicativo"
+              : "pessoas já contadas no aplicativo";
+          });
+          var note = $("counterNote");
+          if (note) {
+            if (counterShown == null) {
+              note.textContent = "Não consegui consultar o contador agora (pode ser a internet). Toque em “Atualizar número” daqui a pouco.";
+              note.classList.remove("hidden");
+            } else note.classList.add("hidden");
+          }
+        }
+        function fetchCounter(increment) {
+          if (!window.fetch) return Promise.resolve(null);
+          var url = COUNTER_URL + (increment ? "" : "?readOnly=true");
+          var opts = { cache: "no-store" };
+          var timer = null;
+          try {
+            if (window.AbortController) {
+              var ctl = new AbortController();
+              opts.signal = ctl.signal;
+              timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000);
+            }
+          } catch (e) {}
+          return fetch(url, opts).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res || !res.ok) return null;
+            return res.json();
+          }).then(function (data) {
+            var v = data && typeof data.value === "number" ? data.value : null;
+            return v != null && isFinite(v) && v >= 0 ? Math.round(v) : null;
+          }).catch(function () {
+            if (timer) clearTimeout(timer);
+            return null;
+          });
+        }
+        function refreshCounter() {
+          return fetchCounter(false).then(function (v) { renderCounterValue(v); return v; });
+        }
+        function ensureCounted(email) {
+          email = normalizeEmail(email);
+          if (!email || counterBusy) { refreshCounter(); return; }
+          var users = loadUsers();
+          if (!users[email]) { refreshCounter(); return; }
+          if (sanitizeUser(users[email]).countedInCounter) { refreshCounter(); return; }
+          var host = "";
+          try { host = window.location.hostname || ""; } catch (e) {}
+          if (host !== "luancardoso5.github.io") { refreshCounter(); return; }
+          counterBusy = true;
+          fetchCounter(true).then(function (v) {
+            counterBusy = false;
+            if (v == null) { refreshCounter(); return; }
+            var users2 = loadUsers();
+            if (users2[email]) {
+              var u2 = sanitizeUser(users2[email]);
+              u2.countedInCounter = true;
+              users2[email] = u2;
+              saveUsers(users2);
+            }
+            renderCounterValue(v);
+          });
+        }
+
         function legacyData() {
           try {
             var raw = storeGet(LEGACY_KEY);
@@ -2793,6 +2905,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("authView").classList.remove("hidden");
           var users = loadUsers();
           var hasAny = Object.keys(users).length > 0;
+          var relogin = $("reloginNotice");
+          if (relogin) {
+            var oldEmail = normalizeEmail(storeGet(OLD_SESSION_KEY) || "");
+            relogin.classList.toggle("hidden", !(oldEmail && users[oldEmail]));
+          }
+          refreshCounter();
           setAuthMode(mode || (hasAny ? "login" : "register"));
           window.scrollTo(0, 0);
         }
@@ -2811,6 +2929,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             if (btn.getAttribute("data-page") === navPage) btn.setAttribute("aria-current", "page");
             else btn.removeAttribute("aria-current");
           });
+          if (currentPage === "perfil") refreshCounter();
           window.scrollTo(0, 0);
         }
         function showApp(page) {
@@ -2865,6 +2984,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (sanitizeUser(u).passwordHash !== hashPassword(pw)) { showError("loginError", "Senha errada. Tente de novo."); return; }
           showError("loginError", null);
           setSession(email);
+          ensureCounted(email);
           $("loginPassword").value = "";
           routeAfterLogin();
           toast(hasSchedule(currentUser())
@@ -2903,12 +3023,14 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           users[email] = nu;
           saveUsers(users);
           setSession(email);
+          ensureCounted(email);
           showError("registerError", null);
           routeAfterLogin();
           toast(hasSchedule(currentUser())
             ? "Conta criada neste aparelho, com a sua escala já carregada."
             : "Conta criada! Agora confira seu nome e carregue o PDF da sua escala.");
         });
+        $("counterRefreshBtn").addEventListener("click", function () { refreshCounter(); });
         $("logoutBtn").addEventListener("click", function () {
           setSession("");
           showAuth("login");
@@ -3863,7 +3985,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         }
         ensureServiceWorker();
         renderInstallHelp();
-        if (currentUser()) { routeAfterLogin(); }
+        if (currentUser()) { routeAfterLogin(); ensureCounted(sessionEmail()); }
         else { setSession(""); showAuth(); }
       })();
     </script>
