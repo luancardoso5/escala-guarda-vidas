@@ -132,12 +132,6 @@
       .btn-primary:disabled { opacity: 0.6; }
       .form-error { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--danger); }
       .form-note { margin-top: 0.75rem; font-size: 0.85rem; color: var(--dim); }
-      .auth-note {
-        border: 2px solid var(--flag); background: var(--flag-soft);
-        border-radius: 8px; padding: 0.75rem 0.9rem; font-size: 0.95rem;
-        margin-bottom: 1rem; line-height: 1.5;
-      }
-      .auth-note strong { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
       .storage-warn {
         margin-top: 1rem; border: 2px solid var(--danger); background: var(--danger-soft);
         border-radius: 8px; padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.5;
@@ -516,14 +510,6 @@
         <div class="auth-wrap">
           <div class="auth-card">
             <h1 class="auth-title">Entrar no aplicativo</h1>
-            <div class="auth-note hidden" id="reloginNotice" role="note">
-              <strong>Entre de novo para continuar.</strong>
-              Todo mundo foi desligado do aplicativo uma vez, para sabermos quantas pessoas já estão usando. Sua conta, sua escala e seus plantões continuam salvos neste aparelho, do jeitinho que estavam — é só entrar com o mesmo e-mail e a mesma senha de antes. Nesse login você é contado uma única vez no contador de pessoas do aplicativo.
-            </div>
-            <div class="auth-note" role="note">
-              <strong>Esta conta é só deste aplicativo.</strong>
-              Ela é criada neste aparelho, neste navegador. Não é conta do Muse, não pede cadastro em nenhum outro lugar e não precisa baixar nenhum outro aplicativo. Seus plantões ficam guardados só aqui, neste aparelho — cada pessoa, no aparelho dela, só vê a escala dela. A única coisa que sai do aparelho é um aviso anônimo de “mais uma pessoa”, uma única vez por conta, para o contador de cadastros — sem nome, sem e-mail e sem plantões.
-            </div>
             <div class="auth-tabs" role="group" aria-label="Entrar ou criar conta">
               <button type="button" id="tabLogin" aria-pressed="true">Entrar</button>
               <button type="button" id="tabRegister" aria-pressed="false">Criar conta</button>
@@ -2905,11 +2891,6 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("authView").classList.remove("hidden");
           var users = loadUsers();
           var hasAny = Object.keys(users).length > 0;
-          var relogin = $("reloginNotice");
-          if (relogin) {
-            var oldEmail = normalizeEmail(storeGet(OLD_SESSION_KEY) || "");
-            relogin.classList.toggle("hidden", !(oldEmail && users[oldEmail]));
-          }
           refreshCounter();
           setAuthMode(mode || (hasAny ? "login" : "register"));
           window.scrollTo(0, 0);
