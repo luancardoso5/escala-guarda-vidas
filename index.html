@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#0b2a3c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Escala GV" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
     <title>Escala Guarda-Vidas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -364,6 +371,65 @@
       @media (prefers-reduced-motion: reduce) {
         .shift, .toast { transition: none; }
       }
+
+      /* ---------- páginas do aplicativo ---------- */
+      :root { --radius: 16px; --accent-strong: #c8102e; --shadow: 0 10px 30px rgba(11,42,60,.10); }
+      @media (prefers-color-scheme: dark) { :root { --shadow: 0 10px 30px rgba(0,0,0,.35); } }
+      .card, .auth-card { box-shadow: var(--shadow); }
+      .auth-card { border-radius: 20px; }
+      .page { animation: pageIn .28s ease both; }
+      @keyframes pageIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .page { animation: none; } }
+      #appView { padding-bottom: calc(6.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .app-header { display:flex; align-items:center; gap:.75rem; padding-top:1.1rem; }
+      .app-header .who { flex:1; min-width:0; }
+      .app-header .name { font-family:"Barlow Condensed",sans-serif; font-size:1.7rem; font-weight:700; line-height:1.05; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .app-header .sub { font-size:.82rem; color:var(--dim); line-height:1.3; }
+      .btn-load-scale { flex-shrink:0; border:none; border-radius:999px; background:var(--accent-strong); color:#fff; padding:.65rem 1.05rem; font-weight:700; font-size:.95rem; box-shadow:0 6px 18px rgba(200,16,46,.35); }
+      .hero { margin-top:1rem; border-radius:20px; overflow:hidden; background:var(--accent-strong); color:#fff; box-shadow:0 14px 34px rgba(200,16,46,.30); position:relative; }
+      .hero::after { content:""; position:absolute; right:-3.2rem; top:-3.2rem; width:10rem; height:10rem; border:1.4rem solid rgba(255,255,255,.16); border-radius:50%; pointer-events:none; }
+      .hero .inner { padding:1.2rem 1.25rem 1.3rem; position:relative; z-index:1; }
+      .hero .kicker { margin:0; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#ffd9de; }
+      .hero .big { margin:.25rem 0 0; font-family:"Barlow Condensed",sans-serif; font-size:2.9rem; font-weight:700; line-height:1; text-transform:uppercase; }
+      .hero .when { margin:.45rem 0 0; font-size:1.05rem; font-weight:600; }
+      .hero .extra { margin:.35rem 0 0; font-size:.92rem; color:#ffe3e7; }
+      .hero .btn-hero { margin-top:1rem; border:none; border-radius:999px; background:#fff; color:var(--accent-strong); padding:.65rem 1.15rem; font-weight:700; }
+      .total-card { border-radius:20px; box-shadow:var(--shadow); }
+      .shift { border-radius:16px; box-shadow:0 4px 16px rgba(11,42,60,.06); }
+      .page-title { font-family:"Barlow Condensed",sans-serif; font-size:2rem; font-weight:700; text-transform:uppercase; margin:1.4rem 0 0; line-height:1.05; }
+      .page-desc { margin:.3rem 0 0; font-size:.92rem; color:var(--dim); }
+      .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--surface); border-top:1px solid var(--border); padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      .bottom-nav .inner { max-width:42rem; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); }
+      .bottom-nav button { border:none; background:none; color:var(--dim); padding:.55rem .25rem .5rem; font-size:.78rem; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:.15rem; }
+      .bottom-nav button svg { width:1.45rem; height:1.45rem; }
+      .bottom-nav button[aria-current="page"] { color:var(--accent); }
+      .toast { bottom:calc(5.6rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      /* página de carregar escala */
+      .setup-head { padding-top:1.1rem; }
+      .btn-back { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.45rem .95rem; font-weight:700; }
+      .setup-title { font-family:"Barlow Condensed",sans-serif; font-size:2.4rem; font-weight:700; text-transform:uppercase; line-height:1.02; margin:.9rem 0 0; }
+      .setup-intro { margin:.45rem 0 0; color:var(--dim); font-size:.98rem; }
+      .step-label { display:flex; align-items:center; gap:.55rem; margin:1.6rem 0 0; font-family:"Barlow Condensed",sans-serif; font-size:1.45rem; font-weight:700; text-transform:uppercase; }
+      .step-num { width:1.7rem; height:1.7rem; border-radius:50%; background:var(--navy); color:#faf6ee; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+      @media (prefers-color-scheme: dark) { .step-num { background:var(--text); color:var(--bg); } }
+      .setup-card { margin-top:.8rem; }
+      .scale-options { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.8rem; }
+      @media (max-width:26rem) { .scale-options { grid-template-columns:1fr; } }
+      .scale-option { text-align:left; border:2px solid var(--border); background:var(--surface); color:var(--text); border-radius:18px; padding:1rem; box-shadow:var(--shadow); }
+      .scale-option svg { width:2rem; height:2rem; color:var(--accent); }
+      .scale-option .opt-title { display:block; font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; text-transform:uppercase; line-height:1.05; margin-top:.45rem; }
+      .scale-option .opt-sub { display:block; font-size:.86rem; color:var(--dim); margin-top:.25rem; }
+      .scale-option[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+      .btn-skip { width:100%; margin-top:1.4rem; border:none; background:none; color:var(--dim); font-weight:600; padding:.7rem; text-decoration:underline; text-underline-offset:3px; }
+      .perfil-rows { margin-top:.8rem; display:flex; flex-direction:column; }
+      .perfil-row { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-bottom:1px solid var(--border); font-size:.95rem; }
+      .perfil-row:last-child { border-bottom:none; }
+      .perfil-row .k { color:var(--dim); flex-shrink:0; }
+      .perfil-row .v { font-weight:600; text-align:right; overflow-wrap:anywhere; }
+      .btn-test-notify { border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:8px; padding:.55rem 1rem; font-weight:600; }
+      .bc-summary { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem; }
+      .bc-summary .stat { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:.6rem .9rem; font-size:.9rem; box-shadow:0 4px 16px rgba(11,42,60,.06); }
+      .bc-summary .stat strong { display:block; font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; line-height:1.1; }
     </style>
   </head>
   <body>
@@ -431,18 +497,22 @@
         </div>
       </div>
 
-      <!-- ===================== APP (com login do aplicativo) ===================== -->
-      <div id="appView" class="hidden">
-        <div class="topbar">
-          <div class="who">
-            <div class="name" id="whoName"></div>
-            <div class="sub" id="whoSub"></div>
-          </div>
-          <button type="button" class="btn-ghost" id="logoutBtn">Sair</button>
+      <!-- ===================== PÁGINA: CARREGAR ESCALA =====================
+           Primeira vez: depois de criar a conta, a pessoa cai aqui, confere o
+           nome como está na escala e carrega o PDF. Assim que a escala
+           carrega, vai para a página principal. Quem já tem escala abre
+           direto na página principal e volta aqui pelo botão
+           “Carregar escala” do topo. -->
+      <div id="setupView" class="hidden">
+        <div class="setup-head">
+          <button type="button" class="btn-back hidden" id="setupBackBtn">‹ Minha escala</button>
+          <h1 class="setup-title">Carregar escala</h1>
+          <p class="setup-intro" id="setupIntro"></p>
         </div>
-        <section class="card" style="margin-top:1rem;" aria-label="Seus dados">
-          <h2>Seu nome na escala</h2>
-          <p class="desc">Escreva seu nome <strong>exatamente como está na escala</strong>. É esse nome que o app procura dentro do PDF para achar seus plantões e postos. Fica guardado na sua conta, só neste aparelho.</p>
+
+        <h2 class="step-label"><span class="step-num">1</span> Seu nome na escala</h2>
+        <section class="card setup-card" aria-label="Seus dados">
+          <p class="desc" style="margin-top:0;">Escreva seu nome <strong>exatamente como está na escala</strong>. É esse nome que o app procura dentro do PDF para achar seus plantões e postos. Fica guardado na sua conta, só neste aparelho.</p>
           <form id="profileForm" novalidate>
             <label class="field">
               <span>Nome como está na escala</span>
@@ -461,57 +531,32 @@
             <div class="row-btns">
               <button class="btn-solid" type="submit" id="profileSaveBtn">Salvar</button>
             </div>
-            <p class="form-note">Guardado na sua conta, só neste navegador/aparelho — cada pessoa usa a conta dela, sem misturar com a de outra.</p>
           </form>
-          <div class="danger-zone">
-            <button type="button" class="btn-danger-link" id="clearDataBtn">Apagar minha conta e meus plantões deste aparelho</button>
-            <button type="button" class="btn-danger hidden" id="clearDataConfirm">Confirmar: apagar minha conta deste aparelho</button>
-          </div>
         </section>
 
-        <div id="todayBanner" class="alert-banner today hidden" role="status"></div>
-        <div id="tomorrowBanner" class="alert-banner hidden" role="status"></div>
-        <p id="nextShiftLine" class="next-shift hidden"></p>
+        <h2 class="step-label"><span class="step-num">2</span> Escolha a escala</h2>
+        <div class="scale-options" role="group" aria-label="Qual escala carregar">
+          <button type="button" class="scale-option" id="optGvBtn" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg>
+            <span class="opt-title">Guarda-Vidas</span>
+            <span class="opt-sub">Escala dos postos, em PDF</span>
+          </button>
+          <button type="button" class="scale-option" id="optBcBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.6-1.6-3.8C15.6 7.4 15 9 14 9c.3-2.2-.6-4.4-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>
+            <span class="opt-title">Bombeiro</span>
+            <span class="opt-sub">Bombeiro comunitário, em PDF</span>
+          </button>
+        </div>
 
-        <section class="total-card" aria-label="Total do mês">
-          <div class="stripe"></div>
-          <div class="inner">
-            <div class="head">
-              <p class="month-name" id="totalMonthName"></p>
-              <div class="month-nav">
-                <button type="button" id="prevMonthBtn" aria-label="Mês anterior">‹</button>
-                <button type="button" id="nextMonthBtn" aria-label="Próximo mês">›</button>
-              </div>
-            </div>
-            <p class="total-value" id="totalValue">R$ 0,00</p>
-            <p class="total-sub" id="totalSub"></p>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Avisos de plantão">
-          <h2>Avisos de plantão</h2>
-          <ul class="avisos-list">
-            <li><strong>Um dia antes, no fim da tarde (17h):</strong> “Amanhã você trabalha no Posto …” — ou, no plantão de bombeiro, “Amanhã você trabalha como bombeiro comunitário, turno …”</li>
-            <li><strong>No dia do plantão, às 6h da manhã:</strong> “Hoje você trabalha no Posto …” — ou, no plantão de bombeiro, “Hoje você trabalha como bombeiro comunitário, turno …”</li>
-          </ul>
-          <div class="avisos-status">
-            <span class="dot" id="notifyDot"></span>
-            <span id="notifyStatus" style="font-size:0.9rem;">Notificações do navegador: verificando…</span>
-            <button type="button" class="btn-notify hidden" id="notifyBtn">Ativar avisos</button>
-          </div>
-          <p class="form-note hidden" id="notifyHelp" style="margin-top:0.6rem;"></p>
-          <p class="form-note">Ao abrir o app, os plantões de hoje e de amanhã aparecem sempre no topo. Com os avisos ativados, o navegador também te notifica nos horários acima enquanto o app estiver aberto ou em segundo plano.</p>
-        </section>
-
-        <section class="card" aria-label="Carregar escala em PDF">
-          <h2>Carregar escala</h2>
+        <section class="card setup-card" id="gvUploadPanel" aria-label="Carregar escala de guarda-vidas em PDF">
+          <h2>Escala de Guarda-Vidas</h2>
           <p class="desc" id="uploadDesc"></p>
-          <input type="file" id="pdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala" />
+          <input type="file" id="pdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala de guarda-vidas" />
           <button type="button" class="btn-upload" id="uploadBtn">Enviar PDF da escala</button>
           <div id="uploadResult"></div>
         </section>
 
-        <section class="card" aria-label="Bombeiro Comunitário">
+        <section class="card setup-card hidden" id="bcUploadPanel" aria-label="Carregar escala de bombeiro em PDF">
           <h2>Bombeiro Comunitário</h2>
           <p class="desc" id="bcUploadDesc"></p>
           <input type="file" id="bcPdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala de bombeiro comunitário" />
@@ -519,54 +564,173 @@
           <div id="bcUploadResult"></div>
         </section>
 
-        <section class="list-section" aria-label="Todos os plantões">
-          <h2 class="section-title" id="shiftsTitle"></h2>
-          <p class="desc" style="margin:0.25rem 0 0;font-size:0.9rem;color:var(--dim);">Um mês por vez, em ordem de data — guarda-vidas e bombeiro juntos. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber continua no cartão aqui em cima, separado por mês.</p>
-          <div id="shiftsContainer"></div>
-          <button type="button" class="btn-dashed" id="manualToggleBtn">+ Adicionar um dia manualmente</button>
-          <form id="manualForm" class="card manual-form hidden" style="margin-top:1rem;" novalidate>
-            <h2>Adicionar plantão</h2>
-            <div class="grid2" style="margin-top:0.75rem;">
-              <label class="field" style="margin-top:0;">
-                <span>Data</span>
-                <input class="input" id="manualDate" type="date" />
-              </label>
-              <label class="field" style="margin-top:0;">
-                <span>Posto</span>
-                <input class="input" id="manualPosto" type="text" placeholder="Ex.: P14" />
-              </label>
-            </div>
-            <p class="form-error hidden" id="manualError"></p>
-            <p class="form-note hidden" id="manualNote"></p>
-            <div class="row-btns">
-              <button class="btn-solid" type="submit">Adicionar</button>
-              <button class="btn-outline" type="button" id="manualCloseBtn">Fechar</button>
-            </div>
-          </form>
-        </section>
+        <button type="button" class="btn-skip hidden" id="setupSkipBtn">Agora não — ver a página principal</button>
+      </div>
 
-        <section class="list-section hidden" id="uploadsSection" aria-label="Escalas carregadas">
-          <h2 class="section-title">Escalas carregadas</h2>
-          <ul class="uploads-list" id="uploadsList"></ul>
-        </section>
-
-        <section class="card" aria-label="Perguntar sobre a escala">
-          <h2>Perguntar sobre a escala</h2>
-          <p class="desc" id="askDesc">Escreva com suas palavras, por exemplo: “quem está no posto dez hoje?” ou “quem está de bombeiro hoje?” — posto dez, P10 ou posto 10, o app entende do mesmo jeito, para qualquer posto, turno e dia das escalas carregadas.</p>
-          <form class="ask-form" id="askForm">
-            <input class="input" id="askInput" type="text" autocomplete="off" placeholder="Ex.: quem está no posto 10 hoje?" aria-label="Sua pergunta sobre a escala" />
-            <button type="submit" class="btn-ask">Perguntar</button>
-          </form>
-          <div class="ask-examples" aria-label="Exemplos de pergunta">
-            <button type="button" data-ask="Quem está no posto 10 hoje?">Quem está no posto 10 hoje?</button>
-            <button type="button" data-ask="Quem está no P10 amanhã?">Quem está no P10 amanhã?</button>
-            <button type="button" data-ask="Quem trabalha comigo hoje?">Quem trabalha comigo hoje?</button>
-            <button type="button" data-ask="Onde eu trabalho amanhã?">Onde eu trabalho amanhã?</button>
-            <button type="button" data-ask="Quem está de bombeiro hoje?">Quem está de bombeiro hoje?</button>
-            <button type="button" data-ask="Quem está no turno da noite hoje?">Quem está no turno da noite hoje?</button>
+      <!-- ===================== APP (página principal, com login) ===================== -->
+      <div id="appView" class="hidden">
+        <div class="app-header">
+          <div class="who">
+            <div class="name" id="whoName"></div>
+            <div class="sub" id="whoSub"></div>
           </div>
-          <div class="ask-answer hidden" id="askAnswer" role="status" aria-live="polite"></div>
-        </section>
+          <button type="button" class="btn-load-scale" id="loadScaleBtn">＋ Carregar escala</button>
+        </div>
+
+        <!-- ----- página: Início ----- -->
+        <div class="page" id="pageInicio">
+          <section class="hero" id="nextShiftCard" aria-label="Próximo plantão">
+            <div class="inner" id="heroContent"></div>
+          </section>
+
+          <section class="total-card" aria-label="Total do mês">
+            <div class="stripe"></div>
+            <div class="inner">
+              <div class="head">
+                <p class="month-name" id="totalMonthName"></p>
+                <div class="month-nav">
+                  <button type="button" id="prevMonthBtn" aria-label="Mês anterior">‹</button>
+                  <button type="button" id="nextMonthBtn" aria-label="Próximo mês">›</button>
+                </div>
+              </div>
+              <p class="total-value" id="totalValue">R$ 0,00</p>
+              <p class="total-sub" id="totalSub"></p>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Perguntar sobre a escala">
+            <h2>Perguntar sobre a escala</h2>
+            <p class="desc" id="askDesc">Escreva com suas palavras, por exemplo: “quem está no posto dez hoje?” ou “quem está de bombeiro hoje?” — posto dez, P10 ou posto 10, o app entende do mesmo jeito, para qualquer posto, turno e dia das escalas carregadas.</p>
+            <form class="ask-form" id="askForm">
+              <input class="input" id="askInput" type="text" autocomplete="off" placeholder="Ex.: quem está no posto 10 hoje?" aria-label="Sua pergunta sobre a escala" />
+              <button type="submit" class="btn-ask">Perguntar</button>
+            </form>
+            <div class="ask-examples" aria-label="Exemplos de pergunta">
+              <button type="button" data-ask="Quem está no posto 10 hoje?">Quem está no posto 10 hoje?</button>
+              <button type="button" data-ask="Quem está no P10 amanhã?">Quem está no P10 amanhã?</button>
+              <button type="button" data-ask="Quem trabalha comigo hoje?">Quem trabalha comigo hoje?</button>
+              <button type="button" data-ask="Onde eu trabalho amanhã?">Onde eu trabalho amanhã?</button>
+              <button type="button" data-ask="Quem está de bombeiro hoje?">Quem está de bombeiro hoje?</button>
+              <button type="button" data-ask="Quem está no turno da noite hoje?">Quem está no turno da noite hoje?</button>
+            </div>
+            <div class="ask-answer hidden" id="askAnswer" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="card" aria-label="Avisos de plantão">
+            <h2>Avisos de plantão</h2>
+            <ul class="avisos-list">
+              <li><strong>Um dia antes, no fim da tarde (17h):</strong> “Amanhã você trabalha no Posto …” — ou, no plantão de bombeiro, “Amanhã você trabalha como bombeiro comunitário, turno …”</li>
+              <li><strong>No dia do plantão, às 6h da manhã:</strong> “Hoje você trabalha no Posto …” — ou, no plantão de bombeiro, “Hoje você trabalha como bombeiro comunitário, turno …”</li>
+            </ul>
+            <div class="avisos-status">
+              <span class="dot" id="notifyDot"></span>
+              <span id="notifyStatus" style="font-size:0.9rem;">Notificações do navegador: verificando…</span>
+              <button type="button" class="btn-notify hidden" id="notifyBtn">Ativar avisos</button>
+              <button type="button" class="btn-test-notify hidden" id="testNotifyBtn">Testar aviso agora</button>
+            </div>
+            <p class="form-note hidden" id="notifyHelp" style="margin-top:0.6rem;"></p>
+            <p class="form-note">Ao abrir ou voltar para o app, o cartão do próximo plantão aparece sempre no topo desta página e os avisos vencidos são mostrados na hora. Com os avisos ativados, o aparelho também te notifica nos horários acima enquanto o app estiver aberto ou em segundo plano; com o app fechado, o aviso depende do navegador permitir a tarefa em segundo plano — instalar o aplicativo (página Perfil) e não forçar a parada dele ajuda, mas nenhum site consegue garantir o aviso com o app totalmente parado pelo sistema. Use “Testar aviso agora” para confirmar que a notificação chega neste aparelho.</p>
+          </section>
+        </div>
+
+        <!-- ----- página: Plantões ----- -->
+        <div class="page hidden" id="pagePlantoes">
+          <section class="list-section" aria-label="Todos os plantões" style="margin-top:0;">
+            <h2 class="page-title" id="shiftsTitle"></h2>
+            <p class="page-desc">Um mês por vez, em ordem de data — guarda-vidas e bombeiro juntos. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber fica na página inicial, separado por mês. Toque num plantão para marcar como trabalhado: ele fica verde.</p>
+            <div id="shiftsContainer"></div>
+            <button type="button" class="btn-dashed" id="manualToggleBtn">+ Adicionar um dia manualmente</button>
+            <form id="manualForm" class="card manual-form hidden" style="margin-top:1rem;" novalidate>
+              <h2>Adicionar plantão</h2>
+              <div class="grid2" style="margin-top:0.75rem;">
+                <label class="field" style="margin-top:0;">
+                  <span>Data</span>
+                  <input class="input" id="manualDate" type="date" />
+                </label>
+                <label class="field" style="margin-top:0;">
+                  <span>Posto</span>
+                  <input class="input" id="manualPosto" type="text" placeholder="Ex.: P14" />
+                </label>
+              </div>
+              <p class="form-error hidden" id="manualError"></p>
+              <p class="form-note hidden" id="manualNote"></p>
+              <div class="row-btns">
+                <button class="btn-solid" type="submit">Adicionar</button>
+                <button class="btn-outline" type="button" id="manualCloseBtn">Fechar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- ----- página: Bombeiro ----- -->
+        <div class="page hidden" id="pageBombeiro">
+          <h2 class="page-title">Bombeiro Comunitário</h2>
+          <p class="page-desc">Seus plantões de bombeiro comunitário: <strong>D</strong> = dia, <strong>N</strong> = noite, <strong>I</strong> = inteira. Eles também aparecem junto com os de guarda-vidas na página Plantões e somam no total do mês.</p>
+          <div class="bc-summary" id="bcSummary"></div>
+          <div id="bcShiftsContainer"></div>
+          <button type="button" class="btn-upload" id="bcLoadBtn" style="margin-top:1.25rem;">Carregar escala de bombeiro</button>
+        </div>
+
+        <!-- ----- página: Perfil ----- -->
+        <div class="page hidden" id="pagePerfil">
+          <h2 class="page-title">Perfil</h2>
+          <section class="card setup-card" aria-label="Sua conta">
+            <h2>Sua conta</h2>
+            <div class="perfil-rows">
+              <div class="perfil-row"><span class="k">Nome</span><span class="v" id="perfilName"></span></div>
+              <div class="perfil-row"><span class="k">E-mail</span><span class="v" id="perfilEmail"></span></div>
+              <div class="perfil-row"><span class="k">Na escala</span><span class="v" id="perfilScheduleName"></span></div>
+              <div class="perfil-row"><span class="k">Valor por dia</span><span class="v" id="perfilRate"></span></div>
+            </div>
+            <div class="row-btns">
+              <button type="button" class="btn-outline" id="editProfileBtn" style="flex:1;">Editar nome e valor</button>
+              <button type="button" class="btn-outline" id="logoutBtn" style="flex:1;">Sair</button>
+            </div>
+            <p class="form-note">Sua conta e seus plantões ficam guardados só neste aparelho, neste navegador.</p>
+          </section>
+
+          <section class="card" aria-label="Instalar o aplicativo">
+            <h2>Instalar o aplicativo</h2>
+            <p class="desc" id="installDesc">Instalando, o Escala Guarda-Vidas vira um aplicativo de verdade na tela inicial do aparelho, abre em tela cheia e os avisos de plantão funcionam melhor.</p>
+            <button type="button" class="btn-upload hidden" id="installBtn">Instalar aplicativo</button>
+            <p class="form-note" id="installHelp"></p>
+          </section>
+
+          <section class="list-section hidden" id="uploadsSection" aria-label="Escalas carregadas">
+            <h2 class="section-title">Escalas carregadas</h2>
+            <ul class="uploads-list" id="uploadsList"></ul>
+          </section>
+
+          <section class="card" aria-label="Apagar conta">
+            <h2>Apagar conta</h2>
+            <p class="desc">Apaga sua conta e todos os seus plantões deste aparelho. Não tem como desfazer.</p>
+            <div class="danger-zone" style="border-top:none;padding-top:0.5rem;">
+              <button type="button" class="btn-danger-link" id="clearDataBtn">Apagar minha conta e meus plantões deste aparelho</button>
+              <button type="button" class="btn-danger hidden" id="clearDataConfirm">Confirmar: apagar minha conta deste aparelho</button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Páginas do aplicativo">
+          <div class="inner">
+            <button type="button" data-page="inicio" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>
+              Início
+            </button>
+            <button type="button" data-page="plantoes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+              Plantões
+            </button>
+            <button type="button" data-page="bombeiro">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.6-1.6-3.8C15.6 7.4 15 9 14 9c.3-2.2-.6-4.4-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>
+              Bombeiro
+            </button>
+            <button type="button" data-page="perfil">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+              Perfil
+            </button>
+          </div>
+        </nav>
       </div>
     </main>
 
@@ -1653,6 +1817,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            meses que têm plantões carregados. */
         var listMonthKey = null;
         var alertTimer = null;
+        var currentPage = "inicio";
+        var uploadType = "gv";
+        var TRASH_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
 
         function monthShifts(user, year, month) {
           var key = year + "-" + pad2(month + 1);
@@ -1701,61 +1868,82 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function render() {
           var user = loadData();
           var whoName = $("whoName"), whoSub = $("whoSub");
-          if (whoName) whoName.textContent = user.displayName || user.scheduleName || "Minha escala";
-          if (whoSub) whoSub.textContent = (user.email ? user.email + " · " : "") + (user.scheduleName ? "Na escala: " + user.scheduleName : "Conta do aplicativo neste aparelho");
+          var firstName = String(user.displayName || user.scheduleName || "").trim().split(/\s+/)[0];
+          if (whoName) whoName.textContent = firstName ? "Olá, " + firstName : "Minha escala";
+          if (whoSub) whoSub.textContent = user.scheduleName ? "Na escala: " + user.scheduleName : "Conta do aplicativo neste aparelho";
           var sn = $("profileScheduleName");
           var dn = $("profileDisplayName");
           var rt = $("profileRate");
           if (sn && document.activeElement !== sn) sn.value = user.scheduleName || "";
           if (dn && document.activeElement !== dn) dn.value = user.displayName || "";
           if (rt && document.activeElement !== rt) rt.value = centsToInput(user.dailyRateCents || 25000);
-          renderBanners(user);
+          renderHero(user);
           renderTotal(user);
           renderNotifyStatus();
           renderUploadDesc(user);
           renderBcUploadDesc(user);
           renderShifts(user);
+          renderBcPage(user);
+          renderPerfil(user);
           renderUploads(user);
           renderAskDesc(user);
+          refreshSetupChrome(user);
+          scheduleSyncAlerts();
         }
 
-        function renderBanners(user) {
+        function daysUntil(iso) {
+          var a = parseLocalDate(todayISO()), b = parseLocalDate(iso);
+          return Math.round((b - a) / 86400000);
+        }
+        function heroWhen(iso) {
+          var d = daysUntil(iso);
+          var label = dayLabel(iso);
+          label = label.charAt(0).toUpperCase() + label.slice(1);
+          if (d === 0) return "Hoje · " + label;
+          if (d === 1) return "Amanhã · " + label;
+          return label + " · em " + d + " dias";
+        }
+        /* Cartão grande do topo da página inicial: o próximo plantão. */
+        function renderHero(user) {
+          var box = $("heroContent");
+          if (!box) return;
           var today = todayISO();
-          var tomorrow = addDaysISO(today, 1);
-          var todayShifts = shiftsOn(user, today);
-          var tomorrowShifts = shiftsOn(user, tomorrow);
-
-          var tb = $("todayBanner");
+          var sorted = allShifts(user);
+          var todayShifts = sorted.filter(function (x) { return x.date === today; });
+          var upcoming = sorted.filter(function (x) { return x.date > today; });
           if (todayShifts.length > 0) {
-            tb.classList.remove("hidden");
-            tb.innerHTML =
+            var places = todayShifts.map(function (x) { return shiftPlace(x); });
+            box.innerHTML =
               '<p class="kicker">Hoje você trabalha</p>' +
-              todayShifts.map(function (s) {
-                return "<p>" + esc(dayLabel(s.date)) + " · <strong>" + esc(shiftPlace(s)) + "</strong></p>";
-              }).join("");
-          } else { tb.classList.add("hidden"); tb.innerHTML = ""; }
-
-          var mb = $("tomorrowBanner");
-          if (tomorrowShifts.length > 0) {
-            mb.classList.remove("hidden");
-            mb.innerHTML =
-              '<p class="kicker">Amanhã você trabalha</p>' +
-              tomorrowShifts.map(function (s) {
-                return "<p>" + esc(dayLabel(s.date)) + " · <strong>" + esc(shiftPlace(s)) + "</strong></p>";
-              }).join("");
-          } else { mb.classList.add("hidden"); mb.innerHTML = ""; }
-
-          var line = $("nextShiftLine");
-          if (todayShifts.length === 0 && tomorrowShifts.length === 0) {
-            var upcoming = (user.shifts || [])
-              .filter(function (s) { return s.date > today; })
-              .slice()
-              .sort(function (a, b) { return a.date.localeCompare(b.date); });
-            if (upcoming.length > 0) {
-              line.classList.remove("hidden");
-              line.textContent = "Próximo plantão: " + dayLabel(upcoming[0].date) + " · " + shiftPlace(upcoming[0]);
-            } else { line.classList.add("hidden"); line.textContent = ""; }
-          } else { line.classList.add("hidden"); line.textContent = ""; }
+              '<p class="big">' + esc(places.join(" + ")) + "</p>" +
+              '<p class="when">' + esc(heroWhen(today)) + "</p>" +
+              (upcoming.length > 0
+                ? '<p class="extra">Depois: ' + esc(dayLabel(upcoming[0].date)) + " · " + esc(shiftPlace(upcoming[0])) + "</p>"
+                : "");
+            return;
+          }
+          if (upcoming.length > 0) {
+            var next = upcoming[0];
+            var sameDay = upcoming.filter(function (x) { return x.date === next.date; });
+            box.innerHTML =
+              '<p class="kicker">Próximo plantão</p>' +
+              '<p class="big">' + esc(sameDay.map(function (x) { return shiftPlace(x); }).join(" + ")) + "</p>" +
+              '<p class="when">' + esc(heroWhen(next.date)) + "</p>";
+            return;
+          }
+          if (sorted.length > 0) {
+            box.innerHTML =
+              '<p class="kicker">Próximo plantão</p>' +
+              '<p class="big">Nenhum plantão próximo</p>' +
+              '<p class="when">Sua escala carregada já terminou. Carregue a do próximo mês para ver os plantões aqui.</p>' +
+              '<button type="button" class="btn-hero" data-open-setup="gv">Carregar escala</button>';
+            return;
+          }
+          box.innerHTML =
+            '<p class="kicker">Próximo plantão</p>' +
+            '<p class="big">Nenhuma escala carregada</p>' +
+            '<p class="when">Carregue o PDF da escala de guarda-vidas ou da de bombeiro e seus plantões aparecem aqui.</p>' +
+            '<button type="button" class="btn-hero" data-open-setup="gv">Carregar escala</button>';
         }
 
         function renderTotal(user) {
@@ -1791,7 +1979,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function renderUploadDesc(user) {
           if (!user.scheduleName) {
             $("uploadDesc").innerHTML =
-              "Primeiro preencha acima o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF — o app procura esse nome na tabela e marca os seus dias e postos.";
+              "Primeiro preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF — o app procura esse nome na tabela e marca os seus dias e postos.";
             return;
           }
           var gvOld = (user.roster || []).length === 0 &&
@@ -1799,7 +1987,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("uploadDesc").innerHTML =
             "Envie o PDF da escala. O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
             "na tabela e marca os seus dias e postos. Se carregar outra escala do mesmo mês, os dias novos somam no total, sem duplicar." +
-            (gvOld ? " <strong>Sua escala de guarda-vidas foi carregada antes da caixa de perguntas:</strong> envie o PDF dela de novo, uma vez só, para poder perguntar no final da página quem está em cada posto." : "");
+            (gvOld ? " <strong>Sua escala de guarda-vidas foi carregada antes da caixa de perguntas:</strong> envie o PDF dela de novo, uma vez só, para poder perguntar na página inicial quem está em cada posto." : "");
         }
 
         function renderBcUploadDesc(user) {
@@ -1807,7 +1995,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (!el) return;
           if (!user.scheduleName) {
             el.innerHTML =
-              "Preencha acima o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF da escala de bombeiro — o app procura esse nome nas linhas da tabela.";
+              "Preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF da escala de bombeiro — o app procura esse nome nas linhas da tabela.";
             return;
           }
           var bcOld = (user.bcRoster || []).length === 0 &&
@@ -1815,10 +2003,31 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           el.innerHTML =
             "Envie o PDF da escala de bombeiro comunitário (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
             "e marca os dias da tabela: <strong>D</strong> = dia (" + esc(fmtBRL(12500)) + "), <strong>N</strong> = noite (" + esc(fmtBRL(12500)) + ") e <strong>I</strong> = inteira (" + esc(fmtBRL(25000)) + "). " +
-            "Os plantões de bombeiro entram na mesma lista de plantões, em ordem de data, junto com os de guarda-vidas, e somam no total do mês deles. Se carregar outra escala de bombeiro do mesmo mês, só entram os dias novos, sem duplicar." +
+            "Os plantões de bombeiro aparecem na página Bombeiro e também junto com os de guarda-vidas na página Plantões, somando no total do mês. Se carregar outra escala de bombeiro do mesmo mês, só entram os dias novos, sem duplicar." +
             (bcOld
-              ? " <strong>Sua escala de bombeiro foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros: envie o PDF de bombeiro de novo, uma vez só, para poder perguntar no final da página quem está de bombeiro em cada dia e turno."
-              : " Depois de carregar, dá para perguntar no final da página quem está de bombeiro em qualquer dia e turno dela.");
+              ? " <strong>Sua escala de bombeiro foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros: envie o PDF de bombeiro de novo, uma vez só, para poder perguntar na página inicial quem está de bombeiro em cada dia e turno."
+              : " Depois de carregar, dá para perguntar na página inicial quem está de bombeiro em qualquer dia e turno dela.");
+        }
+
+        function shiftRowHtml(user, s) {
+          var dt = parseLocalDate(s.date);
+          var isBc = shiftTipo(s) === "bc";
+          var title = isBc ? "Turno " + turnoNome(s.turno) + " (" + s.turno + ")" : postoLabel(s.posto);
+          var subline = dayLabel(s.date) + (dt.getFullYear() !== new Date().getFullYear() ? " de " + dt.getFullYear() : "") + (isBc ? " · " + fmtBRL(shiftCents(user, s)) : "");
+          var badge = isBc
+            ? '<span class="badge bc">Bombeiro</span>'
+            : '<span class="badge gv">Guarda-Vidas</span>';
+          var where = isBc ? "bombeiro comunitário, turno " + turnoNome(s.turno) : postoLabel(s.posto);
+          return '<li class="shift' + (s.worked ? " worked" : "") + '" data-id="' + esc(s.id) + '">' +
+            '<button type="button" class="main" data-action="toggle" aria-pressed="' + (s.worked ? "true" : "false") + '" aria-label="' +
+              (s.worked ? "Dia " + dt.getDate() + " (" + esc(where) + ") marcado como trabalhado. Tocar para desmarcar." : "Marcar dia " + dt.getDate() + " (" + esc(where) + ") como trabalhado") + '">' +
+              '<span class="daybox"><span class="d">' + dt.getDate() + '</span><span class="w">' + esc(weekdayOf(s.date).slice(0, 3)) + "</span></span>" +
+              '<span class="info"><span class="posto">' + esc(title) + '</span>' +
+              '<span class="weekday">' + esc(subline) + "</span>" + badge + "</span>" +
+              '<span class="worked-pill">' + (s.worked ? "✓ Trabalhado" : "Trabalhei") + "</span>" +
+            "</button>" +
+            '<button type="button" class="btn-del" data-action="delete" aria-label="Remover plantão do dia ' + dt.getDate() + '">' + TRASH_SVG + "</button>" +
+          "</li>";
         }
 
         function renderShifts(user) {
@@ -1827,7 +2036,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var months = monthsWithShifts(user);
           if (months.length === 0) {
             listMonthKey = null;
-            box.innerHTML = '<p class="empty-box">Nenhum plantão carregado ainda. Carregue a escala em PDF aqui em cima ou adicione um dia manualmente aqui embaixo.</p>';
+            box.innerHTML = '<p class="empty-box">Nenhum plantão carregado ainda. Toque em <strong>Carregar escala</strong> no topo da página para enviar o PDF, ou adicione um dia manualmente aqui embaixo.</p>';
             return;
           }
           listMonthKey = pickListMonth(user);
@@ -1842,30 +2051,68 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               '<p class="list-month">' + esc(monthTitle) + " " + keyParts[0] + "</p>" +
               '<button type="button" data-action="list-next" aria-label="Próximo mês"' + (idx >= months.length - 1 ? " disabled" : "") + ">›</button>" +
             "</div>";
-          html += '<ul class="shifts">';
-          shifts.forEach(function (s) {
-            var dt = parseLocalDate(s.date);
-            var isBc = shiftTipo(s) === "bc";
-            var title = isBc ? "Turno " + turnoNome(s.turno) + " (" + esc(s.turno) + ")" : postoLabel(s.posto);
-            var subline = dayLabel(s.date) + (dt.getFullYear() !== new Date().getFullYear() ? " de " + dt.getFullYear() : "") + (isBc ? " · " + esc(fmtBRL(shiftCents(user, s))) : "");
-            var badge = isBc
-              ? '<span class="badge bc">Bombeiro</span>'
-              : '<span class="badge gv">Guarda-Vidas</span>';
-            var where = isBc ? "bombeiro comunitário, turno " + turnoNome(s.turno) : postoLabel(s.posto);
-            html +=
-              '<li class="shift' + (s.worked ? " worked" : "") + '" data-id="' + esc(s.id) + '">' +
-                '<button type="button" class="main" data-action="toggle" aria-pressed="' + (s.worked ? "true" : "false") + '" aria-label="' +
-                  (s.worked ? "Dia " + dt.getDate() + " (" + esc(where) + ") marcado como trabalhado. Tocar para desmarcar." : "Marcar dia " + dt.getDate() + " (" + esc(where) + ") como trabalhado") + '">' +
-                  '<span class="daybox"><span class="d">' + dt.getDate() + '</span><span class="w">' + esc(weekdayOf(s.date).slice(0, 3)) + "</span></span>" +
-                  '<span class="info"><span class="posto">' + esc(title) + '</span>' +
-                  '<span class="weekday">' + esc(subline) + "</span>" + badge + "</span>" +
-                  '<span class="worked-pill">' + (s.worked ? "✓ Trabalhado" : "Trabalhei") + "</span>" +
-                "</button>" +
-                '<button type="button" class="btn-del" data-action="delete" aria-label="Remover plantão do dia ' + dt.getDate() + '">🗑</button>' +
-              "</li>";
+          html += '<ul class="shifts">' + shifts.map(function (s) { return shiftRowHtml(user, s); }).join("") + "</ul>";
+          box.innerHTML = html;
+        }
+
+        function renderBcPage(user) {
+          var summary = $("bcSummary"), box = $("bcShiftsContainer");
+          if (!summary || !box) return;
+          var bc = allShifts(user).filter(function (s) { return shiftTipo(s) === "bc"; });
+          if (bc.length === 0) {
+            summary.innerHTML = "";
+            box.innerHTML = '<p class="empty-box">Nenhum plantão de bombeiro carregado ainda. Se você também é bombeiro comunitário, carregue o PDF da escala de bombeiro aqui embaixo — os plantões entram nesta página e somam no total do mês.</p>';
+            return;
+          }
+          var today = todayISO();
+          var next = bc.filter(function (s) { return s.date >= today; })[0];
+          var totalBc = bc.reduce(function (acc, s) { return acc + shiftCents(user, s); }, 0);
+          summary.innerHTML =
+            '<span class="stat"><strong>' + bc.length + "</strong>" + (bc.length === 1 ? "plantão de bombeiro" : "plantões de bombeiro") + "</span>" +
+            '<span class="stat"><strong>' + (next ? esc(dayLabel(next.date).replace(/,.*/, "")) + ", " + parseLocalDate(next.date).getDate() + "/" + pad2(parseLocalDate(next.date).getMonth() + 1) : "—") + "</strong>próximo plantão</span>" +
+            '<span class="stat"><strong>' + esc(fmtBRL(totalBc)) + "</strong>total de bombeiro</span>";
+          var html = '<ul class="shifts">';
+          var lastMonth = null;
+          bc.forEach(function (s) {
+            var mk = s.date.slice(0, 7);
+            if (mk !== lastMonth) {
+              lastMonth = mk;
+              var parts = mk.split("-").map(Number);
+              var mt = MONTHS[parts[1] - 1];
+              html += '<li class="month-sep">' + esc(mt.charAt(0).toUpperCase() + mt.slice(1)) + " " + parts[0] + "</li>";
+            }
+            html += shiftRowHtml(user, s);
           });
           html += "</ul>";
           box.innerHTML = html;
+        }
+
+        function renderPerfil(user) {
+          if (!$("perfilName")) return;
+          $("perfilName").textContent = user.displayName || "—";
+          $("perfilEmail").textContent = user.email || "—";
+          $("perfilScheduleName").textContent = user.scheduleName || "—";
+          $("perfilRate").textContent = fmtBRL(user.dailyRateCents || 25000);
+        }
+
+        /* Quem já tem escala carregada abre direto na página principal;
+           a página de carregar é a primeira vez e o retorno pelo botão
+           “Carregar escala” do topo. */
+        function hasSchedule(user) {
+          return !!user && (((user.shifts || []).length > 0) ||
+            ((user.uploads || []).length > 0) ||
+            ((user.roster || []).length > 0) ||
+            ((user.bcRoster || []).length > 0));
+        }
+        function refreshSetupChrome(user) {
+          var intro = $("setupIntro");
+          if (!intro) return;
+          var has = hasSchedule(user);
+          intro.textContent = has
+            ? "Confira seu nome como está na escala e escolha qual escala você quer carregar: guarda-vidas ou bombeiro. Assim que o PDF carregar, você volta para a página principal com tudo atualizado."
+            : "Primeira vez por aqui: confira seu nome como está na escala e carregue o PDF. Assim que a escala carregar, você vai para a página principal — e nas próximas vezes o app já abre direto nela, com a escala carregada.";
+          $("setupBackBtn").classList.toggle("hidden", !has);
+          $("setupSkipBtn").classList.toggle("hidden", has);
         }
 
         function renderUploads(user) {
@@ -1884,7 +2131,25 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           }).join("");
         }
 
-        /* ---------- avisos (notificações) ---------- */
+        /* ---------- avisos (notificações) ----------
+           Correção importante: no Android (Chrome), criar a notificação com
+           "new Notification(...)" é proibido — o navegador lança erro e o
+           aviso nunca aparece, mesmo com a permissão aceita e o botão
+           verde. Era por isso que nenhum alerta chegava. No Android quem
+           mostra a notificação é o service worker
+           (registration.showNotification). Agora o app registra o service
+           worker (sw.js na raiz do site; se não estiver lá, usa
+           data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjEiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK) e mostra os avisos por ele, com o construtor só
+           como reserva para computador. E um aviso só é marcado como
+           enviado depois que ele realmente aparece — antes, a falha
+           silenciosa marcava como enviado e ele nunca tentava de novo.
+           A lista de avisos (véspera 17h e dia do plantão 6h) fica
+           guardada no IndexedDB para o service worker conseguir avisar
+           mesmo com o app fechado, quando o navegador roda a tarefa em
+           segundo plano (periodic background sync, nos aparelhos que
+           oferecem). Sem servidor de push, nenhum site consegue garantir
+           o aviso com o app totalmente fechado e parado pelo sistema —
+           por isso a página Perfil orienta instalar o aplicativo. */
         function notifySupported() {
           try {
             return "Notification" in window && typeof Notification.requestPermission === "function";
@@ -1893,10 +2158,6 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function notifyPermission() {
           try { return Notification.permission; } catch (e) { return "denied"; }
         }
-        /* Pede a permissão do jeito que o navegador entender: alguns retornam
-           uma Promise, outros (Safari antigo, webviews) só aceitam a função de
-           retorno e devolvem undefined — chamar .then() nisso quebrava o botão
-           e nada acontecia ao tocar em “Ativar avisos”. */
         function requestNotifyPermission(done) {
           var finished = false;
           function finish(perm) {
@@ -1909,55 +2170,80 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             if (ret && typeof ret.then === "function") {
               ret.then(function (perm) { finish(perm); }, function () { finish(null); });
             } else {
-              /* Sem Promise e sem retorno: confere o estado logo em seguida. */
               setTimeout(function () { finish(null); }, 300);
             }
           } catch (e) { finish(null); }
         }
 
-        function renderNotifyStatus() {
-          var dot = $("notifyDot"), status = $("notifyStatus"), btn = $("notifyBtn"), help = $("notifyHelp");
-          function setHelp(text) {
-            if (!help) return;
-            if (text) { help.textContent = text; help.classList.remove("hidden"); }
-            else { help.textContent = ""; help.classList.add("hidden"); }
-          }
-          if (!notifySupported()) {
-            dot.classList.remove("on");
-            status.textContent = "Este navegador não oferece notificações do sistema — não dá para ativar os avisos por aqui.";
-            setHelp("Sem problema: os avisos de hoje e de amanhã continuam aparecendo no topo do app toda vez que você abrir. Para receber notificação do sistema, abra este link no Chrome (Android) ou no Safari/Chrome de um computador.");
-            btn.classList.add("hidden");
-            btn.classList.remove("active");
-            return;
-          }
-          var perm = notifyPermission();
-          if (perm === "granted") {
-            dot.classList.add("on");
-            status.textContent = "Notificações do navegador ativadas neste aparelho.";
-            setHelp("");
-            btn.textContent = "✓ Avisos ativados";
-            btn.classList.add("active");
-            btn.classList.remove("hidden");
-          } else if (perm === "denied") {
-            dot.classList.remove("on");
-            status.textContent = "Notificações bloqueadas neste navegador.";
-            setHelp("Como liberar: toque no ícone de cadeado (ou de ajustes) ao lado do endereço do site, abra “Configurações do site” → “Notificações” → “Permitir”. Depois volte aqui e toque em “Tentar de novo”. Enquanto isso, os avisos de hoje e de amanhã continuam aparecendo no topo do app ao abrir.");
-            btn.textContent = "Tentar de novo";
-            btn.classList.remove("active");
-            btn.classList.remove("hidden");
-          } else {
-            dot.classList.remove("on");
-            status.textContent = "Notificações do navegador ainda não ativadas.";
-            setHelp("");
-            btn.textContent = "Ativar avisos";
-            btn.classList.remove("active");
-            btn.classList.remove("hidden");
-          }
+        /* ----- service worker: notificações, instalação e uso sem internet ----- */
+        var swPromise = null;
+        function ensureServiceWorker() {
+          if (swPromise) return swPromise;
+          if (!("serviceWorker" in navigator)) { swPromise = Promise.resolve(null); return swPromise; }
+          swPromise = navigator.serviceWorker.register("sw.js")
+            .catch(function () { return navigator.serviceWorker.register("data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjEiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK"); })
+            .then(function (reg) { return reg || null; })
+            .catch(function () { return null; });
+          return swPromise;
+        }
+        function withTimeout(promise, ms) {
+          return Promise.race([
+            promise,
+            new Promise(function (resolve) { setTimeout(function () { resolve(null); }, ms); })
+          ]);
+        }
+        /* Mostra uma notificação do jeito que o aparelho aceita.
+           Resolve true só se ela foi entregue ao sistema. */
+        function showAppNotification(title, body, tag) {
+          if (!notifySupported() || notifyPermission() !== "granted") return Promise.resolve(false);
+          var options = {
+            body: body,
+            tag: tag || title,
+            icon: "icon-192.png",
+            badge: "icon-192.png",
+            data: { url: "./" }
+          };
+          return withTimeout(ensureServiceWorker(), 3000).then(function (reg) {
+            if (reg && typeof reg.showNotification === "function") {
+              return reg.showNotification(title, options).then(function () { return true; });
+            }
+            throw new Error("sem service worker");
+          }).catch(function () {
+            try {
+              new Notification(title, options);
+              return true;
+            } catch (e) { return false; }
+          });
         }
 
-        function fireNotification(title, body) {
-          if (!notifySupported() || Notification.permission !== "granted") return;
-          try { new Notification(title, { body: body, tag: title + "|" + body }); } catch (e) { /* navegador pode recusar */ }
+        /* ----- lista de avisos guardada para o service worker (IndexedDB) ----- */
+        function idbOpen() {
+          return new Promise(function (resolve) {
+            try {
+              var req = window.indexedDB.open("egv-alertas", 1);
+              req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+              req.onsuccess = function () { resolve(req.result); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        }
+        function idbGetAlerts() {
+          return idbOpen().then(function (db) {
+            if (!db) return [];
+            return new Promise(function (resolve) {
+              try {
+                var req = db.transaction("kv", "readonly").objectStore("kv").get("alerts");
+                req.onsuccess = function () { resolve(Array.isArray(req.result) ? req.result : []); };
+                req.onerror = function () { resolve([]); };
+              } catch (e) { resolve([]); }
+            });
+          });
+        }
+        function idbPutAlerts(alerts) {
+          return idbOpen().then(function (db) {
+            if (!db) return;
+            try { db.transaction("kv", "readwrite").objectStore("kv").put(alerts, "alerts"); } catch (e) {}
+          });
         }
 
         function alertBody(s, when) {
@@ -1971,46 +2257,200 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function alertKeyPart(s) {
           return shiftTipo(s) === "bc" ? "BC-" + s.turno : s.posto;
         }
-
-        /* Dois avisos por plantão: véspera a partir das 17h e dia do plantão a partir das 6h.
-           Rodam ao abrir o app e a cada minuto enquanto ele estiver aberto. */
-        function checkAlerts() {
-          var user = currentUser();
-          if (!user) return;
-          var now = new Date();
-          var hour = now.getHours();
+        function alertTime(iso, hour) {
+          var d = parseLocalDate(iso);
+          d.setHours(hour, 0, 0, 0);
+          return d.getTime();
+        }
+        /* Todos os avisos dos plantões próximos: véspera às 17h (vale até
+           o começo do dia do plantão) e dia do plantão às 6h (vale o dia
+           todo, para um aviso atrasado ainda servir). */
+        function buildAlertSchedule(user) {
+          var notified = (user && user.notified) || {};
+          var out = [];
           var today = todayISO();
-          var tomorrow = addDaysISO(today, 1);
-          var changed = false;
-          var notified = user.notified || {};
+          (user.shifts || []).forEach(function (s) {
+            if (s.date < today) return;
+            var vespera = addDaysISO(s.date, -1);
+            out.push({
+              key: "vespera|" + s.date + "|" + alertKeyPart(s),
+              at: alertTime(vespera, 17),
+              validUntil: alertTime(s.date, 6) - 1,
+              title: "Amanhã você trabalha",
+              body: alertBody(s, "amanha"),
+              shown: !!notified["vespera|" + s.date + "|" + alertKeyPart(s)]
+            });
+            out.push({
+              key: "hoje|" + s.date + "|" + alertKeyPart(s),
+              at: alertTime(s.date, 6),
+              validUntil: alertTime(s.date, 23) + 59 * 60000,
+              title: "Hoje você trabalha",
+              body: alertBody(s, "hoje") + " Bom plantão!",
+              shown: !!notified["hoje|" + s.date + "|" + alertKeyPart(s)]
+            });
+          });
+          out.sort(function (a, b) { return a.at - b.at; });
+          return out;
+        }
+        /* Guarda a lista para o service worker, agenda os avisos futuros
+           onde o navegador suporta (Notification Triggers) e pede a
+           tarefa periódica em segundo plano onde ela existe. */
+        function syncAlertSchedule() {
+          var user = currentUser();
+          if (!user) return Promise.resolve();
+          var alerts = buildAlertSchedule(user);
+          return idbPutAlerts(alerts).then(function () {
+            return withTimeout(ensureServiceWorker(), 3000);
+          }).then(function (reg) {
+            if (!reg) return;
+            if (reg.periodicSync && typeof reg.periodicSync.register === "function") {
+              var askPeriodic = function () {
+                reg.periodicSync.register("egv-alertas", { minInterval: 6 * 60 * 60 * 1000 }).catch(function () {});
+              };
+              if (navigator.permissions && navigator.permissions.query) {
+                navigator.permissions.query({ name: "periodic-background-sync" })
+                  .then(function (st) { if (st.state === "granted") askPeriodic(); })
+                  .catch(function () {});
+              }
+            }
+            if (notifyPermission() === "granted" &&
+                "showTrigger" in Notification.prototype &&
+                typeof window.TimestampTrigger === "function" &&
+                typeof reg.showNotification === "function") {
+              var now = Date.now();
+              alerts.filter(function (a) { return !a.shown && a.at > now && a.at < now + 21 * 86400000; })
+                .forEach(function (a) {
+                  reg.showNotification(a.title, {
+                    body: a.body, tag: a.key, icon: "icon-192.png", badge: "icon-192.png",
+                    data: { url: "./" }, showTrigger: new window.TimestampTrigger(a.at)
+                  }).catch(function () {});
+                });
+            }
+          }).catch(function () {});
+        }
+        var syncAlertsTimer = null;
+        function scheduleSyncAlerts() {
+          if (!sessionEmail()) return;
+          if (syncAlertsTimer) clearTimeout(syncAlertsTimer);
+          syncAlertsTimer = setTimeout(function () { syncAlertSchedule(); }, 800);
+        }
+        /* Se o service worker avisou com o app fechado, ele marca na
+           lista guardada; aqui a gente traz essa marca para a conta,
+           para o mesmo aviso não aparecer duas vezes. */
+        function mergeShownFromIdb() {
+          return idbGetAlerts().then(function (alerts) {
+            var shownKeys = alerts.filter(function (a) { return a && a.shown; })
+              .map(function (a) { return a.key; });
+            if (!shownKeys.length || !currentUser()) return;
+            updateUser(function (u) {
+              u.notified = u.notified || {};
+              shownKeys.forEach(function (k) { u.notified[k] = true; });
+            });
+          }).catch(function () {});
+        }
 
-          if (hour >= 6) {
-            shiftsOn(user, today).forEach(function (s) {
-              var key = "hoje|" + s.date + "|" + alertKeyPart(s);
-              if (!notified[key]) {
-                notified[key] = true; changed = true;
-                fireNotification("Hoje você trabalha", alertBody(s, "hoje") + " Bom plantão!");
-              }
-            });
+        function renderNotifyStatus() {
+          var dot = $("notifyDot"), status = $("notifyStatus"), btn = $("notifyBtn"),
+              help = $("notifyHelp"), testBtn = $("testNotifyBtn");
+          function setHelp(text) {
+            if (!help) return;
+            if (text) { help.textContent = text; help.classList.remove("hidden"); }
+            else { help.textContent = ""; help.classList.add("hidden"); }
           }
-          if (hour >= 17) {
-            shiftsOn(user, tomorrow).forEach(function (s) {
-              var key = "vespera|" + s.date + "|" + alertKeyPart(s);
-              if (!notified[key]) {
-                notified[key] = true; changed = true;
-                fireNotification("Amanhã você trabalha", alertBody(s, "amanha"));
-              }
-            });
+          if (testBtn) testBtn.classList.add("hidden");
+          if (!notifySupported()) {
+            dot.classList.remove("on");
+            status.textContent = "Este navegador não oferece notificações do sistema — não dá para ativar os avisos por aqui.";
+            setHelp("Sem problema: o próximo plantão continua aparecendo no topo da página inicial toda vez que você abrir. Para receber notificação do sistema, abra este link no Chrome (Android) ou instale o aplicativo pela página Perfil.");
+            btn.classList.add("hidden");
+            btn.classList.remove("active");
+            return;
           }
-          if (changed) {
-            updateUser(function (u) { u.notified = notified; });
+          var perm = notifyPermission();
+          if (perm === "granted") {
+            dot.classList.add("on");
+            status.textContent = "Notificações ativadas neste aparelho.";
+            setHelp("");
+            btn.textContent = "✓ Avisos ativados";
+            btn.classList.add("active");
+            btn.classList.remove("hidden");
+            if (testBtn) testBtn.classList.remove("hidden");
+          } else if (perm === "denied") {
+            dot.classList.remove("on");
+            status.textContent = "Notificações bloqueadas neste navegador.";
+            setHelp("Como liberar: toque no ícone de cadeado (ou de ajustes) ao lado do endereço do site, abra “Configurações do site” → “Notificações” → “Permitir”. Se instalou o aplicativo, libere nas configurações do aparelho, em Aplicativos → Escala Guarda-Vidas → Notificações. Depois volte aqui e toque em “Tentar de novo”. Enquanto isso, o próximo plantão continua aparecendo no topo da página inicial ao abrir.");
+            btn.textContent = "Tentar de novo";
+            btn.classList.remove("active");
+            btn.classList.remove("hidden");
+          } else {
+            dot.classList.remove("on");
+            status.textContent = "Notificações ainda não ativadas.";
+            setHelp("");
+            btn.textContent = "Ativar avisos";
+            btn.classList.remove("active");
+            btn.classList.remove("hidden");
           }
         }
 
+        /* Dois avisos por plantão: véspera a partir das 17h e dia do
+           plantão a partir das 6h. Rodam ao abrir o app, a cada minuto
+           com ele aberto e sempre que a tela volta para o app. Um aviso
+           só é dado como enviado depois que aparece de verdade. */
+        var alertsInFlight = {};
+        function checkAlerts() {
+          var user = currentUser();
+          if (!user || notifyPermission() !== "granted") return Promise.resolve();
+          var now = Date.now();
+          var due = buildAlertSchedule(user).filter(function (a) {
+            return !a.shown && a.at <= now && now <= a.validUntil && !alertsInFlight[a.key];
+          });
+          if (!due.length) return Promise.resolve();
+          var chain = Promise.resolve();
+          due.forEach(function (a) {
+            alertsInFlight[a.key] = true;
+            chain = chain.then(function () {
+              return showAppNotification(a.title, a.body, a.key).then(function (shown) {
+                delete alertsInFlight[a.key];
+                if (shown) {
+                  updateUser(function (u) {
+                    u.notified = u.notified || {};
+                    u.notified[a.key] = true;
+                  });
+                }
+              });
+            });
+          });
+          return chain.then(function () { return syncAlertSchedule(); });
+        }
+
+        var alertListenersOn = false;
         function startAlertTimer() {
           if (alertTimer) clearInterval(alertTimer);
-          checkAlerts();
+          mergeShownFromIdb().then(function () { checkAlerts(); });
           alertTimer = setInterval(checkAlerts, 60000);
+          if (!alertListenersOn) {
+            alertListenersOn = true;
+            document.addEventListener("visibilitychange", function () {
+              if (document.visibilityState === "visible") {
+                renderNotifyStatus();
+                mergeShownFromIdb().then(function () { checkAlerts(); });
+              }
+            });
+            window.addEventListener("focus", function () { checkAlerts(); });
+            window.addEventListener("pageshow", function () { checkAlerts(); });
+          }
+        }
+
+        function testNotification() {
+          return showAppNotification(
+            "Avisos de plantão ativados",
+            "Funcionou! Você recebe o aviso na véspera, às 17h, e no dia do plantão, às 6h.",
+            "egv-teste-" + Date.now()
+          ).then(function (shown) {
+            if (shown) toast("Aviso de teste enviado. Se ele apareceu, os avisos estão funcionando.");
+            else toast("O aparelho não deixou mostrar o aviso. Confira se as notificações estão permitidas para este site/aplicativo.");
+            return shown;
+          });
         }
 
         /* ---------- entrar / criar conta / sair ---------- */
@@ -2035,17 +2475,61 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (askAnswer) { askAnswer.innerHTML = ""; askAnswer.classList.add("hidden"); }
           if (askInput) askInput.value = "";
           $("appView").classList.add("hidden");
+          $("setupView").classList.add("hidden");
           $("authView").classList.remove("hidden");
           var users = loadUsers();
           var hasAny = Object.keys(users).length > 0;
           setAuthMode(mode || (hasAny ? "login" : "register"));
+          window.scrollTo(0, 0);
         }
-        function showApp() {
+        /* Passando de página em página, igual aplicativo: Início,
+           Plantões, Bombeiro e Perfil na barra de baixo. */
+        function showPage(page) {
+          currentPage = page || "inicio";
+          var pages = { inicio: "pageInicio", plantoes: "pagePlantoes", bombeiro: "pageBombeiro", perfil: "pagePerfil" };
+          Object.keys(pages).forEach(function (key) {
+            $(pages[key]).classList.toggle("hidden", key !== currentPage);
+          });
+          document.querySelectorAll(".bottom-nav [data-page]").forEach(function (btn) {
+            if (btn.getAttribute("data-page") === currentPage) btn.setAttribute("aria-current", "page");
+            else btn.removeAttribute("aria-current");
+          });
+          window.scrollTo(0, 0);
+        }
+        function showApp(page) {
           $("authView").classList.add("hidden");
+          $("setupView").classList.add("hidden");
           $("appView").classList.remove("hidden");
           listMonthKey = null;
           render();
+          showPage(page || currentPage || "inicio");
           startAlertTimer();
+          syncAlertSchedule();
+        }
+        function selectUploadType(type) {
+          uploadType = type === "bc" ? "bc" : "gv";
+          $("optGvBtn").setAttribute("aria-pressed", uploadType === "gv" ? "true" : "false");
+          $("optBcBtn").setAttribute("aria-pressed", uploadType === "bc" ? "true" : "false");
+          $("gvUploadPanel").classList.toggle("hidden", uploadType !== "gv");
+          $("bcUploadPanel").classList.toggle("hidden", uploadType !== "bc");
+        }
+        /* Página de carregar escala: nome na escala + escolha entre
+           guarda-vidas e bombeiro. */
+        function openSetup(type) {
+          $("authView").classList.add("hidden");
+          $("appView").classList.add("hidden");
+          $("setupView").classList.remove("hidden");
+          selectUploadType(type || uploadType);
+          render();
+          window.scrollTo(0, 0);
+        }
+        /* Quem já criou a conta e já tem escala carregada abre direto na
+           página principal. A página de carregar é só a primeira vez —
+           depois, volta nela pelo botão “Carregar escala” do topo. */
+        function routeAfterLogin() {
+          var user = currentUser();
+          if (hasSchedule(user)) showApp("inicio");
+          else openSetup("gv");
         }
         $("tabLogin").addEventListener("click", function () { setAuthMode("login"); });
         $("tabRegister").addEventListener("click", function () { setAuthMode("register"); });
@@ -2065,8 +2549,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           showError("loginError", null);
           setSession(email);
           $("loginPassword").value = "";
-          showApp();
-          toast("Você entrou. Sua escala é só sua, neste aparelho.");
+          routeAfterLogin();
+          toast(hasSchedule(currentUser())
+            ? "Você entrou. Sua escala é só sua, neste aparelho."
+            : "Você entrou. Agora carregue o PDF da sua escala.");
         });
         $("registerForm").addEventListener("submit", function (e) {
           e.preventDefault();
@@ -2101,8 +2587,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           saveUsers(users);
           setSession(email);
           showError("registerError", null);
-          showApp();
-          toast("Conta criada neste aparelho. Agora é só carregar o PDF da sua escala.");
+          routeAfterLogin();
+          toast(hasSchedule(currentUser())
+            ? "Conta criada neste aparelho, com a sua escala já carregada."
+            : "Conta criada! Agora confira seu nome e carregue o PDF da sua escala.");
         });
         $("logoutBtn").addEventListener("click", function () {
           setSession("");
@@ -2125,7 +2613,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             u.dailyRateCents = cents;
           });
           render();
-          toast("Nome salvo. Agora é só carregar o PDF da sua escala.");
+          toast("Nome salvo. Agora escolha abaixo qual escala você quer carregar.");
+          var opts = document.querySelector(".scale-options");
+          if (opts) { try { opts.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
         });
         $("clearDataBtn").addEventListener("click", function () {
           $("clearDataBtn").classList.add("hidden");
@@ -2143,6 +2633,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("clearDataConfirm").classList.add("hidden");
           setUploadResult("");
           setBcUploadResult("");
+          idbPutAlerts([]);
           showAuth("register");
           toast("Sua conta e seus plantões foram apagados deste aparelho.");
         });
@@ -2157,7 +2648,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         $("nextMonthBtn").addEventListener("click", function () { moveMonth(1); });
 
         /* ---------- shifts list actions ---------- */
-        $("shiftsContainer").addEventListener("click", function (e) {
+        function handleShiftListClick(e) {
+          var openBtn = e.target.closest("[data-open-setup]");
+          if (openBtn) { openSetup(openBtn.getAttribute("data-open-setup")); return; }
           var btn = e.target.closest("[data-action]");
           if (!btn) return;
           var action = btn.getAttribute("data-action");
@@ -2200,12 +2693,14 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               setTimeout(function () {
                 if (btn.isConnected && btn.classList.contains("confirm")) {
                   btn.classList.remove("confirm");
-                  btn.textContent = "🗑";
+                  btn.innerHTML = TRASH_SVG;
                 }
               }, 3000);
             }
           }
-        });
+        }
+        $("shiftsContainer").addEventListener("click", handleShiftListClick);
+        $("bcShiftsContainer").addEventListener("click", handleShiftListClick);
 
         /* ---------- manual add ---------- */
         $("manualToggleBtn").addEventListener("click", function () {
@@ -2255,9 +2750,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         $("notifyBtn").addEventListener("click", function () {
           if (!notifySupported()) {
             renderNotifyStatus();
-            toast("Este navegador não oferece notificações do sistema. Os avisos aparecem no topo do app ao abrir.");
+            toast("Este navegador não oferece notificações do sistema. O próximo plantão aparece no topo da página inicial ao abrir.");
             return;
           }
+          if (notifyPermission() === "granted") { testNotification(); return; }
           var btn = $("notifyBtn");
           btn.disabled = true;
           btn.textContent = "Pedindo permissão…";
@@ -2265,9 +2761,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             btn.disabled = false;
             renderNotifyStatus();
             if (perm === "granted") {
-              toast("Avisos ativados neste aparelho.");
-              fireNotification("Avisos de plantão ativados", "Você recebe o aviso na véspera, às 17h, e no dia do plantão, às 6h, enquanto o app estiver aberto ou em segundo plano.");
-              checkAlerts();
+              syncAlertSchedule().then(function () { return testNotification(); })
+                .then(function () { checkAlerts(); });
             } else if (perm === "denied") {
               toast("O navegador bloqueou os avisos. Veja logo abaixo como liberar.");
             } else {
@@ -2275,6 +2770,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             }
           });
         });
+        $("testNotifyBtn").addEventListener("click", function () { testNotification(); });
 
         /* ---------- escala inteira guardada (para as perguntas) ---------- */
         function normTexto(s) {
@@ -2363,7 +2859,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function handlePdf(file) {
           var user = loadData();
           if (!user.scheduleName) {
-            setUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no campo no topo da tela, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
+            setUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
             var snEl = $("profileScheduleName");
             if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
@@ -2389,7 +2885,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             var pages = extracted.pages;
             var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
             if (totalItems === 0) {
-              setUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala ou adicione seus dias manualmente aqui embaixo.</p>');
+              setUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala ou adicione seus dias manualmente na página Plantões.</p>');
               return;
             }
             var nowD = new Date();
@@ -2399,12 +2895,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               month: nowD.getMonth() + 1
             });
             if (!result.hasGrid) {
-              setUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala (postos na primeira coluna e datas nas colunas). Confira se é o PDF da escala e tente de novo — ou adicione seus dias manualmente aqui embaixo.</p>');
+              setUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala (postos na primeira coluna e datas nas colunas). Confira se é o PDF da escala e tente de novo — ou adicione seus dias manualmente na página Plantões.</p>');
               return;
             }
             mergeRoster(result);
             if (result.shifts.length === 0) {
-              setUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala. Confira no campo no topo da tela se o nome está escrito igualzinho ao da escala — qualquer letra diferente atrapalha a busca. A escala foi guardada mesmo assim: você já pode perguntar no final da página quem está em cada posto.</p>');
+              setUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala. Confira no passo 1 aqui em cima se o nome está escrito igualzinho ao da escala — qualquer letra diferente atrapalha a busca. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está em cada posto.</p>');
               recordUpload(file.name, result.mesReferencia, 0);
               render();
               return;
@@ -2437,7 +2933,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               (added === 1 ? " plantão adicionado" : " plantões adicionados") +
               (existing > 0 ? " · " + existing + " já estavam no mês" : "") +
               '.</p><ul class="chips">' + chips + "</ul>" +
-              '<p style="margin-top:0.5rem;">Guardei a escala inteira: no final da página você pode perguntar quem está em qualquer posto, em qualquer dia dela.</p></div>'
+              '<p style="margin-top:0.5rem;">Guardei a escala inteira: na página inicial você pode perguntar quem está em qualquer posto, em qualquer dia dela.</p></div>'
             );
             if (result.mesReferencia) {
               var mp = result.mesReferencia.split("-").map(Number);
@@ -2445,6 +2941,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             }
             render();
             checkAlerts();
+            showApp("inicio");
+            toast("Escala de guarda-vidas carregada! " + added +
+              (added === 1 ? " plantão adicionado." : " plantões adicionados."));
           }).catch(function () {
             fail("Não consegui processar esse PDF. Confira se é o arquivo da escala e tente de novo.");
           });
@@ -2461,7 +2960,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function handleBcPdf(file) {
           var user = loadData();
           if (!user.scheduleName) {
-            setBcUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no campo no topo da tela, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
+            setBcUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
             var snEl = $("profileScheduleName");
             if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
@@ -2503,7 +3002,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             }
             mergeBcRoster(result);
             if (result.shifts.length === 0) {
-              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no campo no topo da tela se o nome bate com o que está no PDF. A escala foi guardada mesmo assim: você já pode perguntar no final da página quem está de bombeiro em cada dia.</p>');
+              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está no PDF. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro em cada dia.</p>');
               recordUpload(file.name, result.mesReferencia, 0, "bc");
               render();
               return;
@@ -2536,7 +3035,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               (added === 1 ? " plantão adicionado" : " plantões adicionados") +
               (existing > 0 ? " · " + existing + " já estavam no mês" : "") +
               '.</p><ul class="chips">' + chips + "</ul>" +
-              '<p style="margin-top:0.5rem;">Guardei a escala inteira: no final da página você pode perguntar quem está de bombeiro em qualquer dia dela.</p></div>'
+              '<p style="margin-top:0.5rem;">Guardei a escala inteira: na página inicial você pode perguntar quem está de bombeiro em qualquer dia dela.</p></div>'
             );
             if (result.mesReferencia) {
               var mp = result.mesReferencia.split("-").map(Number);
@@ -2544,6 +3043,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             }
             render();
             checkAlerts();
+            showApp("inicio");
+            toast("Escala de bombeiro carregada! " + added +
+              (added === 1 ? " plantão adicionado." : " plantões adicionados."));
           }).catch(function () {
             fail("Não consegui processar esse PDF. Confira se é o arquivo da escala de bombeiro e tente de novo.");
           });
@@ -2630,7 +3132,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (uploads.length > 0) {
             return "Sua " + what + " foi carregada antes desta novidade, então o app guardou só os seus plantões, sem os nomes dos outros. Envie o PDF da " + what + " de novo, uma vez só, que ele guarda a escala inteira e aí eu respondo quem está em cada " + (kind === "bc" ? "turno" : "posto") + ".";
           }
-          return "Ainda não tem nenhuma " + what + " carregada. Envie o PDF da " + what + " aqui em cima e depois pergunte de novo.";
+          return "Ainda não tem nenhuma " + what + " carregada. Toque em “Carregar escala” no topo da página, envie o PDF da " + what + " e depois pergunte de novo.";
         }
         function renderAskDesc(user) {
           var el = $("askDesc");
@@ -2643,13 +3145,13 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (gvRoster && bcRoster) {
             el.textContent = exemplos;
           } else if (gvRoster && bcUpload) {
-            el.innerHTML = exemplos + " <strong>Para as perguntas de bombeiro funcionarem, falta um passo:</strong> sua escala de bombeiro foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Envie o PDF da escala de bombeiro de novo, uma vez só, aqui em cima — aí ele guarda os nomes de todos os bombeiros e responde também.";
+            el.innerHTML = exemplos + " <strong>Para as perguntas de bombeiro funcionarem, falta um passo:</strong> sua escala de bombeiro foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Toque em “Carregar escala” no topo da página e envie o PDF da escala de bombeiro de novo, uma vez só — aí ele guarda os nomes de todos os bombeiros e responde também.";
           } else if (bcRoster && gvUpload) {
-            el.innerHTML = exemplos + " <strong>Para as perguntas de posto funcionarem, falta um passo:</strong> sua escala de guarda-vidas foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Envie o PDF da escala de guarda-vidas de novo, uma vez só, aqui em cima — aí ele guarda os nomes de todos os postos e responde também.";
+            el.innerHTML = exemplos + " <strong>Para as perguntas de posto funcionarem, falta um passo:</strong> sua escala de guarda-vidas foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Toque em “Carregar escala” no topo da página e envie o PDF da escala de guarda-vidas de novo, uma vez só — aí ele guarda os nomes de todos os postos e responde também.";
           } else if (gvRoster || bcRoster) {
             el.textContent = exemplos + (gvRoster
-              ? " Carregando também o PDF da escala de bombeiro aqui em cima, as perguntas de bombeiro passam a responder do mesmo jeito."
-              : " Carregando também o PDF da escala de guarda-vidas aqui em cima, as perguntas de posto passam a responder do mesmo jeito.");
+              ? " Carregando também o PDF da escala de bombeiro (botão “Carregar escala” no topo da página), as perguntas de bombeiro passam a responder do mesmo jeito."
+              : " Carregando também o PDF da escala de guarda-vidas (botão “Carregar escala” no topo da página), as perguntas de posto passam a responder do mesmo jeito.");
           } else if (gvUpload || bcUpload) {
             el.innerHTML = exemplos + " <strong>Antes, um passo:</strong> " +
               (gvUpload && bcUpload
@@ -2657,7 +3159,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 : "sua escala foi carregada antes desta novidade, então o app guardou só os seus plantões. Envie o PDF dela de novo, uma vez só,") +
               " para ele guardar os nomes de todo mundo — aí é só perguntar.";
           } else {
-            el.textContent = "Carregue o PDF da escala de guarda-vidas e/ou o da escala de bombeiro aqui em cima e depois pergunte com suas palavras: “quem está no posto dez hoje?”, “quem está de bombeiro hoje?”, “quem trabalha comigo amanhã?” — para qualquer posto, turno e dia da escala carregada.";
+            el.textContent = "Toque em “Carregar escala” no topo da página, carregue o PDF da escala de guarda-vidas e/ou o da escala de bombeiro e depois pergunte com suas palavras: “quem está no posto dez hoje?”, “quem está de bombeiro hoje?”, “quem trabalha comigo amanhã?” — para qualquer posto, turno e dia da escala carregada.";
           }
         }
         function namesListHtml(user, nomes) {
@@ -2942,12 +3444,80 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           });
         });
 
+        /* ---------- navegação entre páginas ---------- */
+        $("loadScaleBtn").addEventListener("click", function () { openSetup(); });
+        $("setupBackBtn").addEventListener("click", function () { showApp("inicio"); });
+        $("setupSkipBtn").addEventListener("click", function () { showApp("inicio"); });
+        $("optGvBtn").addEventListener("click", function () { selectUploadType("gv"); });
+        $("optBcBtn").addEventListener("click", function () { selectUploadType("bc"); });
+        $("bcLoadBtn").addEventListener("click", function () { openSetup("bc"); });
+        $("editProfileBtn").addEventListener("click", function () { openSetup(); });
+        $("nextShiftCard").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-open-setup]");
+          if (btn) openSetup(btn.getAttribute("data-open-setup"));
+        });
+        document.querySelectorAll(".bottom-nav [data-page]").forEach(function (btn) {
+          btn.addEventListener("click", function () { showPage(btn.getAttribute("data-page")); });
+        });
+
+        /* ---------- instalar como aplicativo (PWA) ---------- */
+        var deferredInstallPrompt = null;
+        function isStandalone() {
+          try {
+            return window.matchMedia("(display-mode: standalone)").matches ||
+              window.navigator.standalone === true;
+          } catch (e) { return false; }
+        }
+        function renderInstallHelp() {
+          var btn = $("installBtn"), help = $("installHelp"), desc = $("installDesc");
+          if (!btn || !help) return;
+          if (isStandalone()) {
+            btn.classList.add("hidden");
+            if (desc) desc.textContent = "Você já está usando o aplicativo instalado, com o ícone da boia salva-vidas na tela inicial.";
+            help.textContent = "Com o aplicativo instalado, os avisos de plantão (véspera às 17h e dia do plantão às 6h) têm mais chance de chegar com ele em segundo plano, quando o navegador roda a tarefa em segundo plano. Não force a parada do aplicativo nas configurações do aparelho; mesmo assim, com o app totalmente parado pelo sistema, o aviso pode só aparecer ao abrir o app de novo.";
+            return;
+          }
+          var ua = navigator.userAgent || "";
+          if (/iphone|ipad|ipod/i.test(ua)) {
+            help.textContent = "No iPhone/iPad: toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”. O ícone da boia salva-vidas aparece na tela inicial e o app abre em tela cheia.";
+          } else if (deferredInstallPrompt) {
+            help.textContent = "Toque em “Instalar aplicativo” e confirme. O ícone da boia salva-vidas vai para a tela inicial do aparelho.";
+          } else {
+            help.textContent = "Se o botão de instalar não aparecer aqui, abra o menu do navegador (os três pontinhos) e escolha “Instalar aplicativo”. Se só aparecer “Adicionar à tela inicial”, use essa opção mesmo: o ícone da boia salva-vidas vai para a tela inicial do mesmo jeito.";
+          }
+        }
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          var btn = $("installBtn");
+          if (btn && !isStandalone()) btn.classList.remove("hidden");
+          renderInstallHelp();
+        });
+        window.addEventListener("appinstalled", function () {
+          deferredInstallPrompt = null;
+          renderInstallHelp();
+          toast("Aplicativo instalado! O ícone da boia salva-vidas está na tela inicial.");
+        });
+        $("installBtn").addEventListener("click", function () {
+          if (!deferredInstallPrompt) { renderInstallHelp(); return; }
+          deferredInstallPrompt["prompt"](); /* janela de instalação do navegador (beforeinstallprompt) */
+          deferredInstallPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              deferredInstallPrompt = null;
+              $("installBtn").classList.add("hidden");
+            }
+            renderInstallHelp();
+          }).catch(function () { renderInstallHelp(); });
+        });
+
         /* ---------- init: login do próprio aplicativo ---------- */
         if (!persistentStorageOk) {
           var warnEl = $("storageWarn");
           if (warnEl) warnEl.classList.remove("hidden");
         }
-        if (currentUser()) { showApp(); }
+        ensureServiceWorker();
+        renderInstallHelp();
+        if (currentUser()) { routeAfterLogin(); }
         else { setSession(""); showAuth(); }
       })();
     </script>
