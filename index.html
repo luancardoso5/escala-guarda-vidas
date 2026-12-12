@@ -332,12 +332,49 @@
         border-radius: 8px; padding: 0.6rem 1rem; font-weight: 600;
       }
       .uploads-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-      .uploads-list li {
+      .uploads-list li { font-size: 0.9rem; }
+      .upload-open {
+        width: 100%; display: flex; align-items: center; gap: 0.75rem; text-align: left;
         border: 1px solid var(--border); border-radius: var(--radius);
-        background: var(--surface); padding: 0.6rem 0.8rem; font-size: 0.9rem;
+        background: var(--surface); color: var(--text); padding: 0.75rem 0.9rem;
+        box-shadow: 0 4px 16px rgba(5,51,75,.07);
       }
-      .uploads-list .fname { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .uploads-list .fmeta { color: var(--dim); }
+      .upload-open:active { background: var(--accent-soft); }
+      .upload-open .finfo { flex: 1; min-width: 0; }
+      .uploads-list .fname { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .uploads-list .fmeta { display: block; color: var(--dim); margin-top: 0.1rem; }
+      .uploads-list .fopen { display: block; color: var(--accent); font-weight: 700; margin-top: 0.25rem; }
+      .upload-open .chevron { flex-shrink: 0; font-size: 1.7rem; line-height: 1; color: var(--accent); font-weight: 700; }
+      /* ---------- escala carregada aberta ---------- */
+      .scale-view-head { padding-top: 1.1rem; }
+      .scale-file { margin: 0.35rem 0 0; color: var(--dim); font-size: 0.9rem; overflow-wrap: anywhere; }
+      .day-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+      .day-chips button {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 0.4rem 0.75rem; font-size: 0.88rem; font-weight: 600;
+      }
+      .day-chips button[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+      .scale-day-title {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.55rem; font-weight: 700;
+        text-transform: uppercase; margin: 1.25rem 0 0; line-height: 1.1;
+      }
+      .scale-rows { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      .scale-row {
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 0.7rem 0.9rem; box-shadow: 0 4px 16px rgba(5,51,75,.07);
+      }
+      .scale-row .where {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.3rem; font-weight: 700;
+        text-transform: uppercase; line-height: 1.1;
+      }
+      .scale-row .names { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+      .scale-row .names li { padding: 0.12rem 0; }
+      .scale-row .self { font-weight: 700; }
+      .you-pill {
+        display: inline-block; margin-left: 0.4rem; border-radius: 999px; padding: 0.05rem 0.5rem;
+        background: var(--worked-soft); color: var(--worked-strong); font-size: 0.72rem;
+        font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 0.12em;
+      }
       .danger-zone { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem; }
       .btn-danger {
         width: 100%; border: none; border-radius: 8px; background: var(--danger-strong); color: #fff;
@@ -715,6 +752,7 @@
 
           <section class="list-section hidden" id="uploadsSection" aria-label="Escalas carregadas">
             <h2 class="section-title">Escalas carregadas</h2>
+            <p class="page-desc">Toque numa escala para abrir e ver quem está em cada posto ou turno, dia por dia.</p>
             <ul class="uploads-list" id="uploadsList"></ul>
           </section>
 
@@ -726,6 +764,16 @@
               <button type="button" class="btn-danger hidden" id="clearDataConfirm">Confirmar: apagar minha conta deste aparelho</button>
             </div>
           </section>
+        </div>
+
+        <!-- ----- página: escala carregada aberta ----- -->
+        <div class="page hidden" id="pageEscala">
+          <div class="scale-view-head">
+            <button type="button" class="btn-back" id="scaleBackBtn">‹ Escalas carregadas</button>
+            <h2 class="page-title" id="scaleViewTitle"></h2>
+            <p class="scale-file" id="scaleViewFile"></p>
+          </div>
+          <div id="scaleViewContent"></div>
         </div>
 
         <nav class="bottom-nav" aria-label="Páginas do aplicativo">
@@ -1836,6 +1884,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         var alertTimer = null;
         var currentPage = "inicio";
         var uploadType = "gv";
+        /* Escala carregada aberta ao tocar nela na lista do Perfil:
+           índice em user.uploads e dia escolhido ("all" = mês inteiro). */
+        var viewingUploadIdx = null;
+        var viewingDay = null;
         var TRASH_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
 
         function monthShifts(user, year, month) {
@@ -1903,6 +1955,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           renderBcPage(user);
           renderPerfil(user);
           renderUploads(user);
+          if (viewingUploadIdx != null) renderScaleViewer();
           renderAskDesc(user);
           refreshSetupChrome(user);
           scheduleSyncAlerts();
@@ -2137,15 +2190,141 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var section = $("uploadsSection");
           if (uploads.length === 0) { section.classList.add("hidden"); return; }
           section.classList.remove("hidden");
-          $("uploadsList").innerHTML = uploads.slice().reverse().map(function (u) {
+          /* Mais recente primeiro; o índice guardado é o da lista original,
+             para abrir exatamente a escala tocada. */
+          var order = uploads.map(function (u, i) { return i; }).reverse();
+          $("uploadsList").innerHTML = order.map(function (idx) {
+            var u = uploads[idx];
             var meta = "Mês não identificado";
             if (u.mesReferencia) {
               var p = u.mesReferencia.split("-");
               meta = (u.tipo === "bc" ? "Escala de bombeiro de " : "Escala de ") + MONTHS[Number(p[1]) - 1] + "/" + p[0];
             }
             if (u.count != null) meta += " · " + u.count + (u.count === 1 ? " plantão seu" : " plantões seus");
-            return "<li><span class=\"fname\">" + esc(u.fileName) + "</span><span class=\"fmeta\">" + esc(meta) + "</span></li>";
+            return '<li><button type="button" class="upload-open" data-open-upload="' + idx + '" aria-label="Abrir a escala ' + esc(u.fileName || "") + '">' +
+              '<span class="finfo"><span class="fname">' + esc(u.fileName) + '</span>' +
+              '<span class="fmeta">' + esc(meta) + '</span>' +
+              '<span class="fopen">Toque para abrir a escala</span></span>' +
+              '<span class="chevron" aria-hidden="true">›</span></button></li>';
           }).join("");
+        }
+
+        /* ---------- abrir a escala carregada ----------
+           Tocar numa escala da lista abre a escala inteira aqui dentro do
+           aplicativo: os dias dela em botões e, para o dia escolhido, quem
+           está em cada posto (guarda-vidas) ou em cada turno (bombeiro),
+           com o nome da própria pessoa destacado. Os dados são os que o
+           app guardou ao ler o PDF (roster/bcRoster). Escala carregada
+           antes de o app guardar a escala inteira não tem os nomes dos
+           outros: nesse caso a página mostra os plantões da pessoa e o
+           botão para carregar o PDF de novo, uma vez só. */
+        function uploadEntries(user, u) {
+          var isBc = u.tipo === "bc";
+          var all = isBc ? (user.bcRoster || []) : (user.roster || []);
+          return all.filter(function (r) {
+            if (u.inicio && u.fim) return r.date >= u.inicio && r.date <= u.fim;
+            if (u.mesReferencia) return r.date.slice(0, 7) === u.mesReferencia;
+            return true;
+          });
+        }
+        function scaleNamesHtml(user, nomes) {
+          return '<ul class="names">' + nomes.map(function (nome) {
+            var self = isSelfName(user, nome);
+            return '<li' + (self ? ' class="self"' : "") + ">" + esc(titleName(nome)) +
+              (self ? '<span class="you-pill">você</span>' : "") + "</li>";
+          }).join("") + "</ul>";
+        }
+        function scaleDayHtml(user, u, iso, entries) {
+          var label = dayLabel(iso);
+          label = label.charAt(0).toUpperCase() + label.slice(1);
+          var year = parseLocalDate(iso).getFullYear();
+          var html = '<h3 class="scale-day-title">' + esc(label) +
+            (year !== new Date().getFullYear() ? " de " + year : "") + "</h3>";
+          var dayEntries = entries.filter(function (r) { return r.date === iso; });
+          if (u.tipo === "bc") {
+            var rows = ["D", "N", "I"].map(function (t) {
+              var nomes = dayEntries.filter(function (r) { return r.turno === t; })
+                .map(function (r) { return r.nome; });
+              if (nomes.length === 0) return "";
+              return '<li class="scale-row"><div class="where">Turno ' + esc(turnoNome(t)) +
+                " (" + t + ")</div>" + scaleNamesHtml(user, nomes) + "</li>";
+            }).join("");
+            html += rows
+              ? '<ul class="scale-rows">' + rows + "</ul>"
+              : '<p class="empty-box">Ninguém escalado nesse dia, nessa escala.</p>';
+            return html;
+          }
+          var sorted = dayEntries.slice().sort(function (a, b) {
+            var na = postoNumeroDe(a.posto), nb = postoNumeroDe(b.posto);
+            if (na != null && nb != null) return na - nb;
+            if (na != null) return -1;
+            if (nb != null) return 1;
+            return String(a.posto).localeCompare(String(b.posto));
+          });
+          html += sorted.length
+            ? '<ul class="scale-rows">' + sorted.map(function (r) {
+                return '<li class="scale-row"><div class="where">' + esc(postoDisplay(r.posto)) +
+                  "</div>" + scaleNamesHtml(user, r.nomes) + "</li>";
+              }).join("") + "</ul>"
+            : '<p class="empty-box">Ninguém escalado nesse dia, nessa escala.</p>';
+          return html;
+        }
+        function renderScaleViewer() {
+          var user = loadData();
+          var uploads = user.uploads || [];
+          var u = viewingUploadIdx != null ? uploads[viewingUploadIdx] : null;
+          var box = $("scaleViewContent");
+          if (!u || !box) return;
+          var isBc = u.tipo === "bc";
+          var title = isBc ? "Escala de Bombeiro" : "Escala de Guarda-Vidas";
+          if (u.mesReferencia) {
+            var p = u.mesReferencia.split("-");
+            var mes = MONTHS[Number(p[1]) - 1];
+            title += " · " + mes.charAt(0).toUpperCase() + mes.slice(1) + " " + p[0];
+          }
+          $("scaleViewTitle").textContent = title;
+          $("scaleViewFile").textContent = u.fileName || "";
+          var entries = uploadEntries(user, u);
+          if (entries.length === 0) {
+            var own = allShifts(user).filter(function (s) {
+              return shiftTipo(s) === (isBc ? "bc" : "gv") &&
+                (!u.mesReferencia || s.date.slice(0, 7) === u.mesReferencia);
+            });
+            box.innerHTML =
+              '<p class="empty-box">Esta escala foi carregada antes de o app guardar a escala inteira, então ele guardou só os seus plantões dela, sem os nomes dos outros. Para abrir a escala completa aqui, carregue o PDF dela de novo, uma vez só — seus plantões não duplicam.</p>' +
+              (own.length
+                ? '<h3 class="scale-day-title">Seus plantões dessa escala</h3><ul class="shifts">' +
+                  own.map(function (s) { return shiftRowHtml(user, s); }).join("") + "</ul>"
+                : "") +
+              '<button type="button" class="btn-upload" data-reupload="' + (isBc ? "bc" : "gv") +
+              '" style="margin-top:1.25rem;">Carregar o PDF de novo</button>';
+            return;
+          }
+          var dates = [];
+          entries.forEach(function (r) { if (dates.indexOf(r.date) < 0) dates.push(r.date); });
+          dates.sort();
+          if (!viewingDay || (viewingDay !== "all" && dates.indexOf(viewingDay) < 0)) {
+            var today = todayISO();
+            viewingDay = dates.indexOf(today) >= 0 ? today : dates[0];
+          }
+          var chips = '<div class="day-chips" role="group" aria-label="Dia da escala">' +
+            '<button type="button" data-scale-day="all" aria-pressed="' + (viewingDay === "all") + '">Mês inteiro</button>' +
+            dates.map(function (iso) {
+              var dt = parseLocalDate(iso);
+              return '<button type="button" data-scale-day="' + iso + '" aria-pressed="' +
+                (viewingDay === iso) + '">' + dt.getDate() + " " +
+                esc(weekdayOf(iso).slice(0, 3)) + "</button>";
+            }).join("") + "</div>";
+          var detail = viewingDay === "all"
+            ? dates.map(function (iso) { return scaleDayHtml(user, u, iso, entries); }).join("")
+            : scaleDayHtml(user, u, viewingDay, entries);
+          box.innerHTML = chips + detail;
+        }
+        function openScaleViewer(idx) {
+          viewingUploadIdx = idx;
+          viewingDay = null;
+          renderScaleViewer();
+          showPage("escala");
         }
 
         /* ---------- avisos (notificações) ----------
@@ -2503,12 +2682,15 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            Plantões, Bombeiro e Perfil na barra de baixo. */
         function showPage(page) {
           currentPage = page || "inicio";
-          var pages = { inicio: "pageInicio", plantoes: "pagePlantoes", bombeiro: "pageBombeiro", perfil: "pagePerfil" };
+          var pages = { inicio: "pageInicio", plantoes: "pagePlantoes", bombeiro: "pageBombeiro", perfil: "pagePerfil", escala: "pageEscala" };
           Object.keys(pages).forEach(function (key) {
             $(pages[key]).classList.toggle("hidden", key !== currentPage);
           });
+          /* A escala aberta vem da lista do Perfil: é o Perfil que fica
+             marcado na barra de baixo enquanto ela está aberta. */
+          var navPage = currentPage === "escala" ? "perfil" : currentPage;
           document.querySelectorAll(".bottom-nav [data-page]").forEach(function (btn) {
-            if (btn.getAttribute("data-page") === currentPage) btn.setAttribute("aria-current", "page");
+            if (btn.getAttribute("data-page") === navPage) btn.setAttribute("aria-current", "page");
             else btn.removeAttribute("aria-current");
           });
           window.scrollTo(0, 0);
@@ -2719,6 +2901,25 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         $("shiftsContainer").addEventListener("click", handleShiftListClick);
         $("bcShiftsContainer").addEventListener("click", handleShiftListClick);
 
+        /* Tocar numa escala carregada abre a escala; dentro dela, os
+           botões de dia trocam o dia mostrado. */
+        $("uploadsList").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-open-upload]");
+          if (btn) openScaleViewer(Number(btn.getAttribute("data-open-upload")));
+        });
+        $("scaleBackBtn").addEventListener("click", function () { showPage("perfil"); });
+        $("scaleViewContent").addEventListener("click", function (e) {
+          var dayBtn = e.target.closest("[data-scale-day]");
+          if (dayBtn) {
+            viewingDay = dayBtn.getAttribute("data-scale-day");
+            renderScaleViewer();
+            return;
+          }
+          var reBtn = e.target.closest("[data-reupload]");
+          if (reBtn) { openSetup(reBtn.getAttribute("data-reupload")); return; }
+          handleShiftListClick(e);
+        });
+
         /* ---------- manual add ---------- */
         $("manualToggleBtn").addEventListener("click", function () {
           $("manualForm").classList.remove("hidden");
@@ -2918,7 +3119,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             mergeRoster(result);
             if (result.shifts.length === 0) {
               setUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala. Confira no passo 1 aqui em cima se o nome está escrito igualzinho ao da escala — qualquer letra diferente atrapalha a busca. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está em cada posto.</p>');
-              recordUpload(file.name, result.mesReferencia, 0);
+              recordUpload(file.name, result.mesReferencia, 0, "gv", uploadRange((result.cobertura || []).map(function (c) { return c.date; })));
               render();
               return;
             }
@@ -2939,7 +3140,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 }
               });
             });
-            recordUpload(file.name, result.mesReferencia, result.shifts.length);
+            recordUpload(file.name, result.mesReferencia, result.shifts.length, "gv", uploadRange((result.cobertura || []).map(function (c) { return c.date; })));
 
             var chips = result.shifts.map(function (s) {
               var dt = parseLocalDate(s.date);
@@ -2966,10 +3167,20 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           });
         }
 
-        function recordUpload(fileName, mesReferencia, count, tipo) {
+        /* Período que a escala cobre (primeiro e último dia da tabela):
+           é ele que delimita o que aparece ao abrir a escala na lista,
+           inclusive quando a tabela atravessa a virada do mês. */
+        function uploadRange(dates) {
+          var valid = (dates || []).filter(function (d) { return typeof d === "string" && d; }).sort();
+          if (valid.length === 0) return null;
+          return { inicio: valid[0], fim: valid[valid.length - 1] };
+        }
+        function recordUpload(fileName, mesReferencia, count, tipo, range) {
           updateUser(function (u) {
             u.uploads = u.uploads || [];
-            u.uploads.push({ fileName: fileName, mesReferencia: mesReferencia, count: count, tipo: tipo || "gv", at: Date.now() });
+            var rec = { fileName: fileName, mesReferencia: mesReferencia, count: count, tipo: tipo || "gv", at: Date.now() };
+            if (range) { rec.inicio = range.inicio; rec.fim = range.fim; }
+            u.uploads.push(rec);
           });
         }
 
@@ -3020,7 +3231,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             mergeBcRoster(result);
             if (result.shifts.length === 0) {
               setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está no PDF. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro em cada dia.</p>');
-              recordUpload(file.name, result.mesReferencia, 0, "bc");
+              recordUpload(file.name, result.mesReferencia, 0, "bc", uploadRange((result.roster || []).map(function (r) { return r.date; })));
               render();
               return;
             }
@@ -3041,7 +3252,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 }
               });
             });
-            recordUpload(file.name, result.mesReferencia, result.shifts.length, "bc");
+            recordUpload(file.name, result.mesReferencia, result.shifts.length, "bc", uploadRange((result.roster || []).map(function (r) { return r.date; })));
 
             var chips = result.shifts.map(function (s) {
               var dt = parseLocalDate(s.date);
