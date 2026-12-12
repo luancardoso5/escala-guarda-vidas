@@ -1834,17 +1834,25 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           return u;
         }
         /* ---------- contador de pessoas cadastradas ----------
-           Serviço público de contadores (counterapi.com), sem cadastro e
-           sem chave: um GET no endereço abaixo soma 1 e devolve o total;
-           com ?readOnly=true só lê o total, sem somar. O aviso é anônimo:
-           não vai nome, e-mail, plantão nem nenhum dado da conta — só o
-           número sobe. Cada conta é contada uma única vez, marcada em
-           countedInCounter neste aparelho; se o aviso falhar (sem
-           internet, por exemplo), a marca não é feita e o app tenta de
-           novo no próximo login/abertura. Só soma no endereço oficial do
-           app (GitHub Pages), para testes e prévias não inflarem o número;
-           a leitura do total funciona em qualquer endereço. */
-        var COUNTER_URL = "https://counterapi.com/api/luancardoso5.github.io/view/escala-guarda-vidas-cadastros";
+           Serviço público de contadores (Abacus, abacus.jasoncameron.dev),
+           sem cadastro e sem chave, com CORS liberado para sites estáticos:
+           GET .../hit/<namespace>/<chave> soma 1 e devolve {"value": n};
+           GET .../get/<namespace>/<chave> só lê o total, sem somar — e
+           responde 404 {"error":"Key not found"} enquanto ninguém foi
+           contado ainda, o que aqui vale como zero. (O serviço anterior,
+           counterapi.com, parou de responder em dez/2026 e o contador
+           ficava em “—”; como nenhum aviso chegou a ser registrado lá,
+           ninguém foi marcado como contado e todo mundo entra nesta conta
+           nova no próximo login/abertura.) O aviso é anônimo: não vai nome,
+           e-mail, plantão nem nenhum dado da conta — só o número sobe.
+           Cada conta é contada uma única vez, marcada em countedInCounter
+           neste aparelho; se o aviso falhar (sem internet, por exemplo), a
+           marca não é feita e o app tenta de novo no próximo
+           login/abertura. Só soma no endereço oficial do app (GitHub
+           Pages), para testes e prévias não inflarem o número; a leitura
+           do total funciona em qualquer endereço. */
+        var COUNTER_BASE = "https://abacus.jasoncameron.dev";
+        var COUNTER_PATH = "/escala-guarda-vidas-itapoa/cadastros";
         var counterBusy = false;
         var counterShown = null;
         function renderCounterValue(v) {
@@ -1866,7 +1874,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         }
         function fetchCounter(increment) {
           if (!window.fetch) return Promise.resolve(null);
-          var url = COUNTER_URL + (increment ? "" : "?readOnly=true");
+          var url = COUNTER_BASE + (increment ? "/hit" : "/get") + COUNTER_PATH;
           var opts = { cache: "no-store" };
           var timer = null;
           try {
@@ -1878,7 +1886,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           } catch (e) {}
           return fetch(url, opts).then(function (res) {
             if (timer) clearTimeout(timer);
-            if (!res || !res.ok) return null;
+            if (!res) return null;
+            /* Leitura de contador que ainda não existe: o serviço responde
+               404 e isso é um zero de verdade, não uma falha. No aviso que
+               soma, 404 continua sendo falha (a marca não é feita). */
+            if (!increment && res.status === 404) return { value: 0 };
+            if (!res.ok) return null;
             return res.json();
           }).then(function (data) {
             var v = data && typeof data.value === "number" ? data.value : null;
