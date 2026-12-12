@@ -295,6 +295,14 @@
         font-weight: 600; text-transform: uppercase; line-height: 1.1;
       }
       .shift .weekday { display: block; font-size: 0.85rem; color: var(--dim); text-transform: capitalize; }
+      .shift .mates-line { display: block; margin-top: 0.35rem; font-size: 0.92rem; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+      .shift .mates-line .mates-with { font-weight: 700; color: var(--accent); }
+      .shift .mates-line .mates-name { font-weight: 600; }
+      .shift .mates-line.mates-solo { color: var(--dim); }
+      .mates-list-note {
+        margin-top: 0.75rem; background: var(--flag-soft); border-radius: var(--radius);
+        padding: 0.75rem 0.9rem; font-size: 0.9rem; font-weight: 600; line-height: 1.45;
+      }
       .worked-pill {
         flex-shrink: 0; align-self: center; border-radius: 999px; padding: 0.45rem 0.85rem;
         font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border);
@@ -697,7 +705,7 @@
         <div class="page hidden" id="pagePlantoes">
           <section class="list-section" aria-label="Todos os plantões" style="margin-top:0;">
             <h2 class="page-title" id="shiftsTitle"></h2>
-            <p class="page-desc">Um mês por vez, em ordem de data — guarda-vidas e bombeiro juntos. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber fica na página inicial, separado por mês. Toque num plantão para marcar como trabalhado: ele fica verde.</p>
+            <p class="page-desc">Um mês por vez, em ordem de data — guarda-vidas e bombeiro juntos. Em cada plantão aparece também quem trabalha com você naquele dia, no mesmo posto ou turno. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber fica na página inicial, separado por mês. Toque num plantão para marcar como trabalhado: ele fica verde.</p>
             <div id="shiftsContainer"></div>
             <button type="button" class="btn-dashed" id="manualToggleBtn">+ Adicionar um dia manualmente</button>
             <form id="manualForm" class="card manual-form hidden" style="margin-top:1rem;" novalidate>
@@ -725,7 +733,7 @@
         <!-- ----- página: Bombeiro ----- -->
         <div class="page hidden" id="pageBombeiro">
           <h2 class="page-title">Bombeiro Comunitário</h2>
-          <p class="page-desc">Seus plantões de bombeiro comunitário: <strong>D</strong> = dia, <strong>N</strong> = noite, <strong>I</strong> = inteira. Eles também aparecem junto com os de guarda-vidas na página Plantões e somam no total do mês.</p>
+          <p class="page-desc">Seus plantões de bombeiro comunitário: <strong>D</strong> = dia, <strong>N</strong> = noite, <strong>I</strong> = inteira. Em cada plantão aparece também quem está com você no turno. Eles também aparecem junto com os de guarda-vidas na página Plantões e somam no total do mês.</p>
           <div class="bc-summary" id="bcSummary"></div>
           <div id="bcShiftsContainer"></div>
           <button type="button" class="btn-upload" id="bcLoadBtn" style="margin-top:1.25rem;">Carregar escala de bombeiro</button>
@@ -1979,60 +1987,69 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (d === 1) return "Amanhã · " + label;
           return label + " · em " + d + " dias";
         }
-        /* Quem trabalha com a pessoa no plantão do cartão do topo: os outros
-           nomes do mesmo posto naquele dia (guarda-vidas) e os do mesmo
-           turno (bombeiro — quem está de inteira trabalha com o turno do
-           dia e com o da noite). Mesma conta da pergunta “quem trabalha
-           comigo hoje?”. Se a escala daquele dia não está guardada (PDF
-           carregado antes de o app guardar os nomes de todo mundo, ou
-           plantão adicionado na mão), o cartão diz o que fazer para os
-           nomes aparecerem, em vez de simplesmente não mostrar nada. */
+        /* Quem trabalha com a pessoa num plantão: os outros nomes do mesmo
+           posto naquele dia (guarda-vidas) e os do mesmo turno (bombeiro —
+           quem está de inteira trabalha com o turno do dia e com o da
+           noite). Mesma conta da pergunta “quem trabalha comigo hoje?”, usada
+           no cartão do topo da página inicial e em cada plantão da lista.
+           Se a escala daquele dia não está guardada (PDF carregado antes de
+           o app guardar os nomes de todo mundo, ou plantão adicionado na
+           mão), volta "unknown" para a tela dizer o que fazer para os nomes
+           aparecerem, em vez de simplesmente não mostrar nada. */
+        function shiftMates(user, s) {
+          var nomes = [], solo = false, unknown = false;
+          if (shiftTipo(s) === "bc") {
+            var dayBc = bcRosterOn(user, s.date);
+            var seenBc = {};
+            dayBc.forEach(function (r) {
+              var overlaps = s.turno === "I" || r.turno === "I" || r.turno === s.turno;
+              var key = normTexto(r.nome);
+              if (!overlaps || isSelfName(user, r.nome) || seenBc[key]) return;
+              seenBc[key] = true;
+              nomes.push(titleName(r.nome) +
+                (r.turno !== s.turno ? " · " + turnoNome(r.turno).toLowerCase() : ""));
+            });
+            if (nomes.length === 0) {
+              if (dayBc.length > 0) solo = true; else unknown = true;
+            }
+          } else {
+            var entries = rosterOn(user, s.date).filter(function (r) {
+              return normTexto(r.posto) === normTexto(s.posto);
+            });
+            var seen = {};
+            entries.forEach(function (r) {
+              (r.nomes || []).forEach(function (n) {
+                var key = normTexto(n);
+                if (isSelfName(user, n) || seen[key]) return;
+                seen[key] = true;
+                nomes.push(titleName(n));
+              });
+            });
+            if (nomes.length === 0) {
+              if (entries.length > 0) solo = true; else unknown = true;
+            }
+          }
+          return { nomes: nomes, solo: solo, unknown: unknown };
+        }
         function heroMatesHtml(user, dayShifts) {
           var groups = dayShifts.map(function (s) {
-            var label, nomes = [], solo = false, unknown = false;
+            var label;
             if (shiftTipo(s) === "bc") {
               label = dayShifts.length > 1
                 ? "Com você no bombeiro, turno " + turnoNome(s.turno).toLowerCase() + ":"
                 : "Com você nesse turno:";
-              var dayBc = bcRosterOn(user, s.date);
-              var seenBc = {};
-              dayBc.forEach(function (r) {
-                var overlaps = s.turno === "I" || r.turno === "I" || r.turno === s.turno;
-                var key = normTexto(r.nome);
-                if (!overlaps || isSelfName(user, r.nome) || seenBc[key]) return;
-                seenBc[key] = true;
-                nomes.push(titleName(r.nome) +
-                  (r.turno !== s.turno ? " · " + turnoNome(r.turno).toLowerCase() : ""));
-              });
-              if (nomes.length === 0) {
-                if (dayBc.length > 0) solo = true; else unknown = true;
-              }
             } else {
               label = dayShifts.length > 1
                 ? "Com você no " + postoLabel(s.posto) + ":"
                 : "Com você no posto:";
-              var entries = rosterOn(user, s.date).filter(function (r) {
-                return normTexto(r.posto) === normTexto(s.posto);
-              });
-              var seen = {};
-              entries.forEach(function (r) {
-                (r.nomes || []).forEach(function (n) {
-                  var key = normTexto(n);
-                  if (isSelfName(user, n) || seen[key]) return;
-                  seen[key] = true;
-                  nomes.push(titleName(n));
-                });
-              });
-              if (nomes.length === 0) {
-                if (entries.length > 0) solo = true; else unknown = true;
-              }
             }
+            var mates = shiftMates(user, s);
             var body;
-            if (nomes.length > 0) {
-              body = '<ul class="mates-list">' + nomes.map(function (n) {
+            if (mates.nomes.length > 0) {
+              body = '<ul class="mates-list">' + mates.nomes.map(function (n) {
                 return "<li>" + esc(n) + "</li>";
               }).join("") + "</ul>";
-            } else if (solo) {
+            } else if (mates.solo) {
               body = '<p class="mates-note">Ninguém mais — só você' +
                 (shiftTipo(s) === "bc" ? " nesse turno" : " nesse posto") + " nesse dia.</p>";
             } else {
@@ -2043,6 +2060,28 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             return '<div class="mates-group"><p class="mates-label">' + esc(label) + "</p>" + body + "</div>";
           });
           return '<div class="mates">' + groups.join("") + "</div>";
+        }
+        /* Linha “Com você: …” de cada plantão da lista (páginas Plantões e
+           Bombeiro). Quando os nomes daquele dia não estão guardados, a
+           linha some e a lista mostra um aviso só, no topo dela. */
+        function shiftMatesHtml(user, s, mates) {
+          mates = mates || shiftMates(user, s);
+          if (mates.nomes.length > 0) {
+            return '<span class="mates-line"><span class="mates-with">Com você:</span> ' +
+              mates.nomes.map(function (n) {
+                return '<span class="mates-name">' + esc(n) + "</span>";
+              }).join(", ") + "</span>";
+          }
+          if (mates.solo) {
+            return '<span class="mates-line mates-solo">Só você' +
+              (shiftTipo(s) === "bc" ? " nesse turno" : " nesse posto") + " nesse dia</span>";
+          }
+          return "";
+        }
+        function matesUnknownNoteHtml(user, shifts) {
+          var hasUnknown = shifts.some(function (s) { return shiftMates(user, s).unknown; });
+          if (!hasUnknown) return "";
+          return '<p class="mates-list-note">Em alguns dias ainda não dá para mostrar quem trabalha com você. Carregue o PDF da escala desse mês — de novo, uma vez só, se ela foi carregada antes de o app guardar os nomes de todo mundo — e os nomes aparecem em cada dia. Seus plantões não duplicam.</p>';
         }
         /* Cartão grande do topo da página inicial: o próximo plantão. */
         function renderHero(user) {
@@ -2161,12 +2200,17 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             ? '<span class="badge bc">Bombeiro</span>'
             : '<span class="badge gv">Guarda-Vidas</span>';
           var where = isBc ? "bombeiro comunitário, turno " + turnoNome(s.turno) : postoLabel(s.posto);
+          var mates = shiftMates(user, s);
+          var matesAria = mates.nomes.length > 0
+            ? ", com " + mates.nomes.join(", ")
+            : (mates.solo ? ", só você" + (isBc ? " nesse turno" : " nesse posto") : "");
           return '<li class="shift' + (s.worked ? " worked" : "") + '" data-id="' + esc(s.id) + '">' +
             '<button type="button" class="main" data-action="toggle" aria-pressed="' + (s.worked ? "true" : "false") + '" aria-label="' +
-              (s.worked ? "Dia " + dt.getDate() + " (" + esc(where) + ") marcado como trabalhado. Tocar para desmarcar." : "Marcar dia " + dt.getDate() + " (" + esc(where) + ") como trabalhado") + '">' +
+              (s.worked ? "Dia " + dt.getDate() + " (" + esc(where + matesAria) + ") marcado como trabalhado. Tocar para desmarcar." : "Marcar dia " + dt.getDate() + " (" + esc(where + matesAria) + ") como trabalhado") + '">' +
               '<span class="daybox"><span class="d">' + dt.getDate() + '</span><span class="w">' + esc(weekdayOf(s.date).slice(0, 3)) + "</span></span>" +
               '<span class="info"><span class="posto">' + esc(title) + '</span>' +
-              '<span class="weekday">' + esc(subline) + "</span>" + badge + "</span>" +
+              '<span class="weekday">' + esc(subline) + "</span>" + badge +
+              shiftMatesHtml(user, s, mates) + "</span>" +
               '<span class="worked-pill">' + (s.worked ? "✓ Trabalhado" : "Trabalhei") + "</span>" +
             "</button>" +
             '<button type="button" class="btn-del" data-action="delete" aria-label="Remover plantão do dia ' + dt.getDate() + '">' + TRASH_SVG + "</button>" +
@@ -2194,6 +2238,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               '<p class="list-month">' + esc(monthTitle) + " " + keyParts[0] + "</p>" +
               '<button type="button" data-action="list-next" aria-label="Próximo mês"' + (idx >= months.length - 1 ? " disabled" : "") + ">›</button>" +
             "</div>";
+          html += matesUnknownNoteHtml(user, shifts);
           html += '<ul class="shifts">' + shifts.map(function (s) { return shiftRowHtml(user, s); }).join("") + "</ul>";
           box.innerHTML = html;
         }
@@ -2214,7 +2259,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             '<span class="stat"><strong>' + bc.length + "</strong>" + (bc.length === 1 ? "plantão de bombeiro" : "plantões de bombeiro") + "</span>" +
             '<span class="stat"><strong>' + (next ? esc(dayLabel(next.date).replace(/,.*/, "")) + ", " + parseLocalDate(next.date).getDate() + "/" + pad2(parseLocalDate(next.date).getMonth() + 1) : "—") + "</strong>próximo plantão</span>" +
             '<span class="stat"><strong>' + esc(fmtBRL(totalBc)) + "</strong>total de bombeiro</span>";
-          var html = '<ul class="shifts">';
+          var html = matesUnknownNoteHtml(user, bc) + '<ul class="shifts">';
           var lastMonth = null;
           bc.forEach(function (s) {
             var mk = s.date.slice(0, 7);
