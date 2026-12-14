@@ -537,7 +537,7 @@
               <label class="field">
                 <span>Nome como está na escala</span>
                 <input class="input" id="registerScheduleName" type="text" autocomplete="off" placeholder="Ex.: LUAN ADRIANO CARDOSO" />
-                <span class="hint">Copie igualzinho ao PDF, com todos os sobrenomes. É esse nome que o app procura na escala.</span>
+                <span class="hint">Copie igualzinho à escala, com todos os sobrenomes. É esse nome que o app procura no arquivo.</span>
               </label>
               <label class="field">
                 <span>E-mail</span>
@@ -549,6 +549,11 @@
                 <span class="hint">É uma senha só deste aplicativo, guardada neste aparelho.</span>
               </label>
               <label class="field">
+                <span>Cidade onde você trabalha</span>
+                <input class="input" id="registerCity" type="text" autocomplete="off" value="Itapoá" placeholder="Ex.: Itapoá" />
+                <span class="hint">É para a contagem de pessoas por cidade. Pode trocar depois no Perfil.</span>
+              </label>
+              <label class="field">
                 <span>Valor por dia de plantão (R$)</span>
                 <input class="input" id="registerRate" type="text" inputmode="decimal" value="250,00" />
               </label>
@@ -558,6 +563,7 @@
             </form>
           </div>
           <p class="auth-counter"><strong data-counter-value>…</strong> <span data-counter-label>pessoas já contadas no aplicativo</span></p>
+          <p class="auth-counter" data-counter-cities></p>
         </div>
       </div>
 
@@ -576,16 +582,20 @@
 
         <h2 class="step-label"><span class="step-num">1</span> Seu nome na escala</h2>
         <section class="card setup-card" aria-label="Seus dados">
-          <p class="desc" style="margin-top:0;">Escreva seu nome <strong>exatamente como está na escala</strong>. É esse nome que o app procura dentro do PDF para achar seus plantões e postos. Fica guardado na sua conta, só neste aparelho.</p>
+          <p class="desc" style="margin-top:0;">Escreva seu nome <strong>exatamente como está na escala</strong>. É esse nome que o app procura dentro do arquivo (PDF ou planilha) para achar seus plantões e postos. Fica guardado na sua conta, só neste aparelho.</p>
           <form id="profileForm" novalidate>
             <label class="field">
               <span>Nome como está na escala</span>
               <input class="input" id="profileScheduleName" type="text" placeholder="Ex.: LUAN ADRIANO CARDOSO" autocomplete="off" />
-              <span class="hint">Copie igualzinho ao PDF, com todos os sobrenomes.</span>
+              <span class="hint">Copie igualzinho à escala, com todos os sobrenomes.</span>
             </label>
             <label class="field">
               <span>Seu nome (opcional)</span>
               <input class="input" id="profileDisplayName" type="text" autocomplete="name" placeholder="Ex.: Luan" />
+            </label>
+            <label class="field">
+              <span>Cidade onde você trabalha</span>
+              <input class="input" id="profileCity" type="text" autocomplete="off" value="Itapoá" placeholder="Ex.: Itapoá" />
             </label>
             <label class="field">
               <span>Valor por dia de plantão (R$)</span>
@@ -603,28 +613,28 @@
           <button type="button" class="scale-option" id="optGvBtn" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg>
             <span class="opt-title">Guarda-Vidas</span>
-            <span class="opt-sub">Escala dos postos, em PDF</span>
+            <span class="opt-sub">Escala dos postos, em PDF ou planilha</span>
           </button>
           <button type="button" class="scale-option" id="optBcBtn" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.6-1.6-3.8C15.6 7.4 15 9 14 9c.3-2.2-.6-4.4-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>
             <span class="opt-title">Bombeiro</span>
-            <span class="opt-sub">Bombeiro comunitário, em PDF</span>
+            <span class="opt-sub">Bombeiro comunitário, em PDF ou planilha</span>
           </button>
         </div>
 
-        <section class="card setup-card" id="gvUploadPanel" aria-label="Carregar escala de guarda-vidas em PDF">
+        <section class="card setup-card" id="gvUploadPanel" aria-label="Carregar escala de guarda-vidas em PDF ou planilha">
           <h2>Escala de Guarda-Vidas</h2>
           <p class="desc" id="uploadDesc"></p>
-          <input type="file" id="pdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala de guarda-vidas" />
-          <button type="button" class="btn-upload" id="uploadBtn">Enviar PDF da escala</button>
+          <input type="file" id="pdfInput" accept=".pdf,.xls,.xlsx,.csv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hidden" aria-label="Escolher arquivo da escala de guarda-vidas, PDF ou planilha XLS/XLSX" />
+          <button type="button" class="btn-upload" id="uploadBtn">Enviar PDF ou planilha da escala</button>
           <div id="uploadResult"></div>
         </section>
 
-        <section class="card setup-card hidden" id="bcUploadPanel" aria-label="Carregar escala de bombeiro em PDF">
+        <section class="card setup-card hidden" id="bcUploadPanel" aria-label="Carregar escala de bombeiro em PDF ou planilha">
           <h2>Bombeiro Comunitário</h2>
           <p class="desc" id="bcUploadDesc"></p>
-          <input type="file" id="bcPdfInput" accept="application/pdf" class="hidden" aria-label="Escolher arquivo PDF da escala de bombeiro comunitário" />
-          <button type="button" class="btn-upload" id="bcUploadBtn">Enviar PDF da escala de bombeiro</button>
+          <input type="file" id="bcPdfInput" accept=".pdf,.xls,.xlsx,.csv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hidden" aria-label="Escolher arquivo da escala de bombeiro comunitário, PDF ou planilha XLS/XLSX" />
+          <button type="button" class="btn-upload" id="bcUploadBtn">Enviar PDF ou planilha da escala de bombeiro</button>
           <div id="bcUploadResult"></div>
         </section>
 
@@ -744,10 +754,11 @@
               <div class="perfil-row"><span class="k">Nome</span><span class="v" id="perfilName"></span></div>
               <div class="perfil-row"><span class="k">E-mail</span><span class="v" id="perfilEmail"></span></div>
               <div class="perfil-row"><span class="k">Na escala</span><span class="v" id="perfilScheduleName"></span></div>
+              <div class="perfil-row"><span class="k">Cidade</span><span class="v" id="perfilCity"></span></div>
               <div class="perfil-row"><span class="k">Valor por dia</span><span class="v" id="perfilRate"></span></div>
             </div>
             <div class="row-btns">
-              <button type="button" class="btn-outline" id="editProfileBtn" style="flex:1;">Editar nome e valor</button>
+              <button type="button" class="btn-outline" id="editProfileBtn" style="flex:1;">Editar nome, cidade e valor</button>
               <button type="button" class="btn-outline" id="logoutBtn" style="flex:1;">Sair</button>
             </div>
             <p class="form-note">Sua conta e seus plantões ficam guardados só neste aparelho, neste navegador.</p>
@@ -757,6 +768,7 @@
             <h2>Pessoas no aplicativo</h2>
             <p class="counter-big" data-counter-value>…</p>
             <p class="counter-label" data-counter-label>pessoas já contadas no aplicativo</p>
+            <p class="desc" data-counter-cities></p>
             <p class="desc">Cada pessoa é contada uma única vez: quem já tinha conta, quando entra de novo depois que todo mundo foi desligado; quem é novo, quando cria a conta. Quem ainda não abriu o aplicativo depois disso ainda não entrou nessa conta, então o número sobe conforme o pessoal vai entrando. Nenhum nome, e-mail ou plantão sai do aparelho — só o número sobe.</p>
             <p class="form-note hidden" id="counterNote"></p>
             <div class="row-btns">
@@ -1650,6 +1662,708 @@ window.parsePerguntaEscala = parsePerguntaEscala;
 
     </script>
     <script>
+      /* ---------- leitor genérico de escala em planilha (XLS/XLSX/CSV) ----------
+         Cada município monta a escala de um jeito, então este leitor não
+         depende do desenho de uma cidade só: primeiro ele RECONHECE a
+         estrutura da planilha (onde estão os dias, os postos e os nomes),
+         pontua as hipóteses de layout e só então monta os plantões, direto,
+         sem tela de conferência. Se nenhuma hipótese passar na validação,
+         devolve hasGrid=false e o app avisa que não conseguiu ler — nunca
+         inventa plantão.
+
+         Layouts reconhecidos:
+           A  linhas = postos, colunas = dias, células = nomes
+           A2 linhas = "posto - nome", colunas = dias, células = X (marca)
+           B  linhas = pessoas, colunas = dias, células = posto (guarda-vidas)
+              ou letra de turno D/N/I (bombeiro)
+           C  linhas = dias, colunas = postos, células = nomes
+           C2 linhas = dias, colunas = pessoas, células = posto ou turno
+
+         Entrada: sheets = [{ name, rows: [[célula, ...], ...] }], com
+         células string/number/Date/null (como o SheetJS entrega).
+         Saída no MESMO formato dos leitores de PDF (parseEscala /
+         parseBombeiro), para o resto do app funcionar igual. */
+      var SHEET_STOPWORDS = {
+        TOTAL: 1, TOTAIS: 1, ESCALA: 1, POSTO: 1, POSTOS: 1, DIA: 1, DIAS: 1,
+        MES: 1, ANO: 1, NOME: 1, NOMES: 1, GUARDA: 1, VIDAS: 1, BOMBEIRO: 1,
+        BOMBEIROS: 1, COMUNITARIO: 1, FOLGA: 1, FOLGAS: 1, LEGENDA: 1,
+        OBS: 1, OBSERVACAO: 1, OBSERVACOES: 1, ASSINATURA: 1, RESPONSAVEL: 1,
+        MATRICULA: 1, CPF: 1, CARGO: 1, FUNCAO: 1, TURNO: 1, TURNOS: 1,
+        HORARIO: 1, SEMANA: 1, DATA: 1, LOCAL: 1, CIDADE: 1, MUNICIPIO: 1,
+        PREFEITURA: 1, SECRETARIA: 1, DEPARTAMENTO: 1, COORDENACAO: 1,
+        SUPERVISOR: 1, COMANDANTE: 1, PLANO: 1, MENSAL: 1, SERVICO: 1,
+        VOLUNTARIO: 1, EQUIPE: 1, QUANTIDADE: 1, QTD: 1, VALOR: 1, PAGAMENTO: 1
+      };
+      var SHEET_WEEKDAYS = {
+        SEG: 1, TER: 1, QUA: 1, QUI: 1, SEX: 1, SAB: 1, DOM: 1,
+        SEGUNDA: 1, TERCA: 1, QUARTA: 1, QUINTA: 1, SEXTA: 1, SABADO: 1, DOMINGO: 1, FEIRA: 1
+      };
+
+      function sheetText(v) {
+        if (v == null || v instanceof Date) return "";
+        return String(v).trim();
+      }
+      /* Dia do mês numa célula: número 1-31, data completa, "15/12",
+         "15-dez", "15 de dezembro", "seg 15", "15 - segunda", Date do
+         Excel ou número de série do Excel. Devolve {day, month, year}
+         (month/year podem ser null) ou null. */
+      function sheetDayCell(v) {
+        if (v instanceof Date) {
+          if (isNaN(v.getTime())) return null;
+          return { day: v.getDate(), month: v.getMonth() + 1, year: v.getFullYear() };
+        }
+        if (typeof v === "number" && isFinite(v)) {
+          if (Number.isInteger(v) && v >= 1 && v <= 31) return { day: v, month: null, year: null };
+          if (v > 20000 && v < 80000) {
+            var d = new Date(Math.round((v - 25569) * 86400000));
+            return { day: d.getUTCDate(), month: d.getUTCMonth() + 1, year: d.getUTCFullYear() };
+          }
+          return null;
+        }
+        var t = sheetText(v);
+        if (!t) return null;
+        var hd = parseHeaderDate(t);
+        if (hd) return hd;
+        if (/^\d{1,2}$/.test(t)) {
+          var n = Number(t);
+          return n >= 1 && n <= 31 ? { day: n, month: null, year: null } : null;
+        }
+        var norm = plainNorm(t);
+        var m = /^(\d{1,2})\s+DE\s+([A-Z]+)(?:\s+DE\s+(\d{4}))?$/.exec(norm);
+        if (m && MONTH_FULL[m[2]] != null && Number(m[1]) >= 1 && Number(m[1]) <= 31) {
+          return { day: Number(m[1]), month: MONTH_FULL[m[2]], year: m[3] ? Number(m[3]) : null };
+        }
+        /* tira o dia da semana ("seg 15", "15/12 - sexta") e tenta de novo */
+        var cleaned = norm.split(/[^A-Z0-9/.-]+/).filter(function (w) {
+          return w && !SHEET_WEEKDAYS[w];
+        }).join(" ").trim();
+        if (cleaned && cleaned !== norm) {
+          hd = parseHeaderDate(cleaned);
+          if (hd) return hd;
+          if (/^\d{1,2}$/.test(cleaned)) {
+            var n2 = Number(cleaned);
+            return n2 >= 1 && n2 <= 31 ? { day: n2, month: null, year: null } : null;
+          }
+        }
+        return null;
+      }
+      /* Posto em formato reconhecível, normalizado: "P10", "Posto 10" e 10
+         viram "P10"; "MA-41" continua "MA-41"; códigos tipo "GV-3" ficam
+         como estão. Texto livre (nome de praia etc.) NÃO entra aqui — ele
+         só vale como posto genérico no layout A/C, com pontuação menor. */
+      function sheetPostoCanon(v) {
+        if (typeof v === "number" && isFinite(v)) {
+          return Number.isInteger(v) && v >= 0 && v <= 99 ? "P" + v : null;
+        }
+        var raw = sheetText(v);
+        if (!raw) return null;
+        var t = plainNorm(raw).replace(/\s+/g, " ").trim();
+        var m = /^P\s*-?\s*(\d{1,3})$/.exec(t) || /^POSTO\s*-?\s*(\d{1,3})$/.exec(t);
+        if (m) return "P" + Number(m[1]);
+        m = /^MA\s*-?\s*(\d{1,3})$/.exec(t);
+        if (m) return "MA-" + Number(m[1]);
+        if (/^QUADRI\b/.test(t) || t === "AGUA" || /^POSTO\s+[A-Z]/.test(t)) return raw;
+        if (/^[A-Z]{1,4}\s*-\s*\d{1,3}$/.test(t)) return t.replace(/\s+/g, "");
+        return null;
+      }
+      /* Nome de pessoa numa célula. forte = 2+ palavras; fraco = uma
+         palavra só (primeiro nome). Palavra de cabeçalho/rodapé não é nome. */
+      function sheetNameInfo(v) {
+        var raw = sheetText(v);
+        if (!raw || /\d/.test(raw)) return null;
+        if (sheetPostoCanon(raw)) return null;
+        var toks = nameTokens(raw);
+        if (toks.length === 0 || toks.length > 6) return null;
+        for (var i = 0; i < toks.length; i++) {
+          if (SHEET_STOPWORDS[toks[i]] || SHEET_WEEKDAYS[toks[i]]) return null;
+          if (!/^[A-Z]+$/.test(toks[i])) return null;
+        }
+        if (toks.length >= 2) return { nome: toks.join(" "), forte: true };
+        if (toks[0].length >= 3) return { nome: toks[0], forte: false };
+        return null;
+      }
+      /* Nomes de uma célula, separados por / ; ou quebra de linha. */
+      function sheetCellNames(v) {
+        var raw = sheetText(v);
+        if (!raw) return [];
+        var out = [];
+        raw.split(/[\n;/+]+/).forEach(function (part) {
+          var info = sheetNameInfo(part.trim());
+          if (info && out.indexOf(info.nome) < 0) out.push(info.nome);
+        });
+        return out;
+      }
+      function sheetTurnoCanon(v) {
+        var t = plainNorm(sheetText(v)).trim();
+        if (t === "D" || t === "DIA" || t === "DIURNO") return "D";
+        if (t === "N" || t === "NOITE" || t === "NOTURNO") return "N";
+        if (t === "I" || t === "INTEIRA" || t === "INTEGRAL") return "I";
+        return null;
+      }
+      function sheetMarkCell(v) {
+        if (v === 1) return true;
+        var t = plainNorm(sheetText(v)).trim();
+        return t === "X" || t === "SIM" || t === "S" || t === "✓" || t === "✔" || t === "●" || t === "*";
+      }
+      function sheetNameMatches(nome, target) {
+        return bcNameMatches(nameTokens(nome), target);
+      }
+
+      /* Eixo de dias numa linha (colunas) ou coluna (linhas): pelo menos
+         4 dias, em ordem crescente (aceita virar o mês uma vez: 31, 1, 2)
+         e quase sem repetir. É isso que separa o cabeçalho de dias de uma
+         linha do corpo cheia de números de posto. */
+      function sheetDayAxis(entries) {
+        if (entries.length < 4) return null;
+        var wraps = 0, distinct = {}, consecutive = 0;
+        for (var i = 0; i < entries.length; i++) {
+          distinct[entries[i].day] = true;
+          if (i > 0) {
+            if (entries[i].day < entries[i - 1].day) wraps++;
+            if (entries[i].day === entries[i - 1].day + 1) consecutive++;
+          }
+        }
+        if (wraps > 1) return null;
+        if (Object.keys(distinct).length < Math.ceil(entries.length * 0.8)) return null;
+        return { entries: entries, consecutiveRatio: entries.length > 1 ? consecutive / (entries.length - 1) : 0 };
+      }
+      function sheetRowDayAxis(row) {
+        var entries = [];
+        (row || []).forEach(function (cell, col) {
+          var d = sheetDayCell(cell);
+          if (d) entries.push({ col: col, day: d.day, month: d.month, year: d.year });
+        });
+        return sheetDayAxis(entries);
+      }
+      function sheetColDayAxis(rows, col) {
+        var entries = [];
+        rows.forEach(function (row, r) {
+          var d = sheetDayCell((row || [])[col]);
+          if (d) entries.push({ row: r, day: d.day, month: d.month, year: d.year });
+        });
+        return sheetDayAxis(entries);
+      }
+      /* Resolve mês/ano de cada dia do eixo: data completa manda; dia
+         solto usa o mês do título/arquivo; virada de mês no eixo avança
+         o mês. Devolve ISO por entrada (null se a data não existir). */
+      function sheetResolveDates(entries, corpus, today) {
+        var doc = findDocMonthYear(String(corpus || "").replace(/_/g, " "));
+        var docMonth = doc && doc.month ? doc.month : null;
+        if (!docMonth) {
+          var text = plainNorm(String(corpus || ""));
+          for (var name in MONTH_FULL) {
+            if (new RegExp("\\b" + name + "\\b").test(text)) { docMonth = MONTH_FULL[name]; break; }
+          }
+        }
+        var month = docMonth || today.month;
+        var year = resolveYear(month, null, doc, today);
+        var prevDay = null;
+        return entries.map(function (e) {
+          var m = e.month || month;
+          var y = e.year || resolveYear(m, null, doc, today);
+          if (!e.month && prevDay != null && e.day < prevDay) {
+            m = month === 12 ? 1 : month + 1;
+            y = month === 12 ? year + 1 : year;
+          }
+          month = m; year = y; prevDay = e.day;
+          return isRealDate(y, m, e.day) ? y + "-" + pad(m) + "-" + pad(e.day) : null;
+        });
+      }
+      function sheetCorpus(sheet, corpus) {
+        var parts = [String(corpus || ""), sheet && sheet.name ? sheet.name : ""];
+        var rows = (sheet && sheet.rows) || [];
+        for (var r = 0; r < Math.min(rows.length, 10); r++) {
+          (rows[r] || []).forEach(function (c) {
+            var t = sheetText(c);
+            if (t) parts.push(t);
+          });
+        }
+        return parts.join("\n");
+      }
+
+      /* Hipóteses com dias nas colunas (layouts A, A2, B). */
+      function sheetHypothesesDayCols(sheet, target, corpus, today, tipo) {
+        var rows = sheet.rows || [];
+        var hyps = [];
+        for (var hr = 0; hr < Math.min(rows.length, 40); hr++) {
+          var axis = sheetRowDayAxis(rows[hr]);
+          if (!axis) continue;
+          var firstDayCol = axis.entries[0].col;
+          if (firstDayCol === 0) continue;
+          var dates = sheetResolveDates(axis.entries, sheetCorpus(sheet, corpus), today);
+          if (dates.filter(Boolean).length < 4) continue;
+          /* coluna dos rótulos: a da esquerda cujos textos mais parecem
+             posto ou nome de pessoa. Coluna de numeração (1, 2, 3...)
+             perde de propósito — número solto não é posto quando existe
+             uma coluna de verdade do lado. */
+          var labelCol = -1, labelScore = -Infinity, labelCount = 0;
+          for (var lc = 0; lc < firstDayCol; lc++) {
+            var score = 0, count = 0;
+            for (var r = hr + 1; r < rows.length; r++) {
+              var lv = (rows[r] || [])[lc];
+              var lt = sheetText(lv);
+              if (!lt && typeof lv !== "number") continue;
+              count++;
+              if (typeof lv === "number" || /^\d+$/.test(lt)) score -= 2;
+              else if (sheetPostoCanon(lv) || sheetNameInfo(lv)) score += 3;
+              else score += 1;
+            }
+            if (count >= 2 && score > labelScore) {
+              labelScore = score; labelCol = lc; labelCount = count;
+            }
+          }
+          if (labelCol < 0 || labelCount < 2) continue;
+          var dataRows = [];
+          for (var r2 = hr + 1; r2 < rows.length; r2++) {
+            var label = (rows[r2] || [])[labelCol];
+            var cells = axis.entries.map(function (e, i) {
+              return { date: dates[i], value: (rows[r2] || [])[e.col] };
+            }).filter(function (c) { return c.date; });
+            if (sheetText(label) || cells.some(function (c) { return sheetText(c.value) || typeof c.value === "number"; })) {
+              dataRows.push({ label: label, cells: cells });
+            }
+          }
+          if (dataRows.length < 2) continue;
+          var base = axis.entries.length * 1.5 + axis.consecutiveRatio * 10;
+
+          if (tipo === "gv") {
+            /* ---- A: linhas = postos, células = nomes ---- */
+            (function () {
+              var strict = 0, generic = 0, nameCells = 0, targetFound = false;
+              var roster = [], shifts = [], cobertura = [], seenShift = {};
+              dataRows.forEach(function (dr) {
+                var posto = sheetPostoCanon(dr.label);
+                if (posto) strict++;
+                else {
+                  var lt = sheetText(dr.label);
+                  var ltoks = nameTokens(lt);
+                  if (!lt || ltoks.length > 4 || ltoks.some(function (t) { return SHEET_STOPWORDS[t]; })) return;
+                  posto = lt; generic++;
+                }
+                dr.cells.forEach(function (c) {
+                  cobertura.push({ date: c.date, posto: posto });
+                  var nomes = sheetCellNames(c.value);
+                  if (nomes.length) {
+                    nameCells++;
+                    roster.push({ date: c.date, posto: posto, nomes: nomes });
+                    nomes.forEach(function (nome) {
+                      if (sheetNameMatches(nome, target)) {
+                        targetFound = true;
+                        var key = c.date + "|" + posto;
+                        if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: c.date, posto: posto }); }
+                      }
+                    });
+                  }
+                });
+              });
+              if ((strict + generic) >= 2 && nameCells >= 4) {
+                hyps.push({
+                  layout: "A", score: base + strict * 4 + generic * 1.5 + Math.min(nameCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts, roster: roster, cobertura: cobertura, targetFound: targetFound,
+                  pattern: { layout: "A", labelCol: labelCol, headerRow: hr, dayCols: axis.entries.length }
+                });
+              }
+            })();
+            /* ---- A2: linhas = "posto - nome", células = X ---- */
+            (function () {
+              var parsed = 0, marks = 0, targetFound = false;
+              var rosterMap = {}, shifts = [], coberturaMap = {}, seenShift = {};
+              dataRows.forEach(function (dr) {
+                var lt = sheetText(dr.label);
+                var m = /^(.+?)\s*[-–—:]\s*(.+)$/.exec(lt);
+                if (!m) return;
+                var posto = sheetPostoCanon(m[1]) || sheetPostoCanon(m[2]);
+                var nomeInfo = sheetNameInfo(sheetPostoCanon(m[1]) ? m[2] : m[1]);
+                if (!posto || !nomeInfo) return;
+                parsed++;
+                dr.cells.forEach(function (c) {
+                  coberturaMap[c.date + "|" + posto] = { date: c.date, posto: posto };
+                  if (!sheetMarkCell(c.value)) return;
+                  marks++;
+                  var key = c.date + "|" + posto;
+                  if (!rosterMap[key]) rosterMap[key] = { date: c.date, posto: posto, nomes: [] };
+                  if (rosterMap[key].nomes.indexOf(nomeInfo.nome) < 0) rosterMap[key].nomes.push(nomeInfo.nome);
+                  if (sheetNameMatches(nomeInfo.nome, target)) {
+                    targetFound = true;
+                    if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: c.date, posto: posto }); }
+                  }
+                });
+              });
+              if (parsed >= 2 && marks >= 4) {
+                hyps.push({
+                  layout: "A2", score: base + parsed * 4 + Math.min(marks, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts,
+                  roster: Object.keys(rosterMap).map(function (k) { return rosterMap[k]; }),
+                  cobertura: Object.keys(coberturaMap).map(function (k) { return coberturaMap[k]; }),
+                  targetFound: targetFound,
+                  pattern: { layout: "A2", labelCol: labelCol, headerRow: hr, dayCols: axis.entries.length }
+                });
+              }
+            })();
+            /* ---- B: linhas = pessoas, células = posto ---- */
+            (function () {
+              var nameLabels = 0, postoCells = 0, targetFound = false;
+              var rosterMap = {}, shifts = [], postosSet = {}, datesSet = {}, seenShift = {};
+              dataRows.forEach(function (dr) {
+                var info = sheetNameInfo(dr.label);
+                if (!info) return;
+                nameLabels++;
+                var isTarget = sheetNameMatches(info.nome, target);
+                if (isTarget) targetFound = true;
+                dr.cells.forEach(function (c) {
+                  datesSet[c.date] = true;
+                  var posto = sheetPostoCanon(c.value);
+                  if (!posto) return;
+                  postoCells++;
+                  postosSet[posto] = true;
+                  var key = c.date + "|" + posto;
+                  if (!rosterMap[key]) rosterMap[key] = { date: c.date, posto: posto, nomes: [] };
+                  if (rosterMap[key].nomes.indexOf(info.nome) < 0) rosterMap[key].nomes.push(info.nome);
+                  if (isTarget && !seenShift[key]) {
+                    seenShift[key] = true;
+                    shifts.push({ date: c.date, posto: posto });
+                  }
+                });
+              });
+              if (nameLabels >= 2 && postoCells >= 4) {
+                var cobertura = [];
+                Object.keys(datesSet).forEach(function (date) {
+                  Object.keys(postosSet).forEach(function (posto) { cobertura.push({ date: date, posto: posto }); });
+                });
+                hyps.push({
+                  layout: "B", score: base + nameLabels * 3 + Math.min(postoCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts,
+                  roster: Object.keys(rosterMap).map(function (k) { return rosterMap[k]; }),
+                  cobertura: cobertura, targetFound: targetFound,
+                  pattern: { layout: "B", labelCol: labelCol, headerRow: hr, dayCols: axis.entries.length }
+                });
+              }
+            })();
+          } else {
+            /* ---- B bombeiro: linhas = pessoas, células = D/N/I ---- */
+            (function () {
+              var nameLabels = 0, turnoCells = 0, targetFound = false;
+              var roster = [], shifts = [], seenShift = {};
+              dataRows.forEach(function (dr) {
+                var info = sheetNameInfo(dr.label);
+                if (!info) return;
+                nameLabels++;
+                var isTarget = sheetNameMatches(info.nome, target);
+                if (isTarget) targetFound = true;
+                dr.cells.forEach(function (c) {
+                  var turno = sheetTurnoCanon(c.value);
+                  if (!turno) return;
+                  turnoCells++;
+                  roster.push({ date: c.date, turno: turno, nome: info.nome });
+                  if (isTarget) {
+                    var key = c.date + "|" + turno;
+                    if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: c.date, turno: turno }); }
+                  }
+                });
+              });
+              if (nameLabels >= 2 && turnoCells >= 4) {
+                hyps.push({
+                  layout: "B", score: base + nameLabels * 3 + Math.min(turnoCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts, roster: roster, cobertura: [], targetFound: targetFound,
+                  pattern: { layout: "B", labelCol: labelCol, headerRow: hr, dayCols: axis.entries.length }
+                });
+              }
+            })();
+          }
+        }
+        return hyps;
+      }
+
+      /* Hipóteses com dias nas linhas (layouts C, C2). */
+      function sheetHypothesesDayRows(sheet, target, corpus, today, tipo) {
+        var rows = sheet.rows || [];
+        var hyps = [];
+        var maxCol = rows.reduce(function (acc, r) { return Math.max(acc, (r || []).length); }, 0);
+        for (var dc = 0; dc < Math.min(maxCol, 4); dc++) {
+          var axis = sheetColDayAxis(rows, dc);
+          if (!axis) continue;
+          var dates = sheetResolveDates(axis.entries, sheetCorpus(sheet, corpus), today);
+          if (dates.filter(Boolean).length < 4) continue;
+          var firstDayRow = axis.entries[0].row;
+          /* linha de cabeçalho: a de cima dos dias com mais rótulos */
+          var headerRow = -1, headerLabels = [];
+          for (var hr = Math.max(0, firstDayRow - 3); hr < firstDayRow; hr++) {
+            var labels = [];
+            (rows[hr] || []).forEach(function (cell, col) {
+              if (col !== dc && sheetText(cell)) labels.push({ col: col, value: cell });
+            });
+            if (labels.length > headerLabels.length) { headerLabels = labels; headerRow = hr; }
+          }
+          if (headerRow < 0 || headerLabels.length < 2) continue;
+          var base = axis.entries.length * 1.5 + axis.consecutiveRatio * 10;
+          var bodyCell = function (entry, col) { return (rows[entry.row] || [])[col]; };
+
+          if (tipo === "gv") {
+            /* ---- C: colunas = postos, células = nomes ---- */
+            (function () {
+              var strict = 0, generic = 0, nameCells = 0, targetFound = false;
+              var roster = [], shifts = [], cobertura = [], seenShift = {};
+              var postoCols = [];
+              headerLabels.forEach(function (h) {
+                var posto = sheetPostoCanon(h.value);
+                if (posto) { strict++; postoCols.push({ col: h.col, posto: posto }); }
+                else {
+                  var lt = sheetText(h.value);
+                  var ltoks = nameTokens(lt);
+                  if (lt && ltoks.length <= 4 && !ltoks.some(function (t) { return SHEET_STOPWORDS[t]; })) {
+                    generic++; postoCols.push({ col: h.col, posto: lt });
+                  }
+                }
+              });
+              if (postoCols.length < 2) return;
+              axis.entries.forEach(function (entry, i) {
+                var date = dates[i];
+                if (!date) return;
+                postoCols.forEach(function (pc) {
+                  cobertura.push({ date: date, posto: pc.posto });
+                  var nomes = sheetCellNames(bodyCell(entry, pc.col));
+                  if (nomes.length) {
+                    nameCells++;
+                    roster.push({ date: date, posto: pc.posto, nomes: nomes });
+                    nomes.forEach(function (nome) {
+                      if (sheetNameMatches(nome, target)) {
+                        targetFound = true;
+                        var key = date + "|" + pc.posto;
+                        if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: date, posto: pc.posto }); }
+                      }
+                    });
+                  }
+                });
+              });
+              if (nameCells >= 4) {
+                hyps.push({
+                  layout: "C", score: base + strict * 4 + generic * 1.5 + Math.min(nameCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts, roster: roster, cobertura: cobertura, targetFound: targetFound,
+                  pattern: { layout: "C", dayCol: dc, headerRow: headerRow, dayRows: axis.entries.length }
+                });
+              }
+            })();
+            /* ---- C2: colunas = pessoas, células = posto ---- */
+            (function () {
+              var nameCols = [], postoCells = 0, targetFound = false;
+              var rosterMap = {}, shifts = [], postosSet = {}, datesSet = {}, seenShift = {};
+              headerLabels.forEach(function (h) {
+                var info = sheetNameInfo(h.value);
+                if (info) nameCols.push({ col: h.col, nome: info.nome });
+              });
+              if (nameCols.length < 2) return;
+              axis.entries.forEach(function (entry, i) {
+                var date = dates[i];
+                if (!date) return;
+                datesSet[date] = true;
+                nameCols.forEach(function (nc) {
+                  var posto = sheetPostoCanon(bodyCell(entry, nc.col));
+                  if (!posto) return;
+                  postoCells++;
+                  postosSet[posto] = true;
+                  var key = date + "|" + posto;
+                  if (!rosterMap[key]) rosterMap[key] = { date: date, posto: posto, nomes: [] };
+                  if (rosterMap[key].nomes.indexOf(nc.nome) < 0) rosterMap[key].nomes.push(nc.nome);
+                  if (sheetNameMatches(nc.nome, target)) {
+                    targetFound = true;
+                    if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: date, posto: posto }); }
+                  }
+                });
+              });
+              if (postoCells >= 4) {
+                var cobertura = [];
+                Object.keys(datesSet).forEach(function (date) {
+                  Object.keys(postosSet).forEach(function (posto) { cobertura.push({ date: date, posto: posto }); });
+                });
+                hyps.push({
+                  layout: "C2", score: base + nameCols.length * 3 + Math.min(postoCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts,
+                  roster: Object.keys(rosterMap).map(function (k) { return rosterMap[k]; }),
+                  cobertura: cobertura, targetFound: targetFound,
+                  pattern: { layout: "C2", dayCol: dc, headerRow: headerRow, dayRows: axis.entries.length }
+                });
+              }
+            })();
+          } else {
+            /* ---- C bombeiro: colunas = pessoas, células = D/N/I ---- */
+            (function () {
+              var nameCols = [], turnoCells = 0, targetFound = false;
+              var roster = [], shifts = [], seenShift = {};
+              headerLabels.forEach(function (h) {
+                var info = sheetNameInfo(h.value);
+                if (info) nameCols.push({ col: h.col, nome: info.nome });
+              });
+              if (nameCols.length < 2) return;
+              axis.entries.forEach(function (entry, i) {
+                var date = dates[i];
+                if (!date) return;
+                nameCols.forEach(function (nc) {
+                  var turno = sheetTurnoCanon(bodyCell(entry, nc.col));
+                  if (!turno) return;
+                  turnoCells++;
+                  roster.push({ date: date, turno: turno, nome: nc.nome });
+                  if (sheetNameMatches(nc.nome, target)) {
+                    targetFound = true;
+                    var key = date + "|" + turno;
+                    if (!seenShift[key]) { seenShift[key] = true; shifts.push({ date: date, turno: turno }); }
+                  }
+                });
+              });
+              if (turnoCells >= 4) {
+                hyps.push({
+                  layout: "C", score: base + nameCols.length * 3 + Math.min(turnoCells, 40) * 2 + (targetFound ? 25 : 0),
+                  shifts: shifts, roster: roster, cobertura: [], targetFound: targetFound,
+                  pattern: { layout: "C", dayCol: dc, headerRow: headerRow, dayRows: axis.entries.length }
+                });
+              }
+            })();
+          }
+        }
+        return hyps;
+      }
+
+      /* Lê a planilha inteira (todas as abas): em cada aba escolhe a
+         hipótese de layout com maior pontuação; o padrão já reconhecido
+         da cidade (patternHint) ganha um empurrão, para a próxima escala
+         da mesma cidade entrar direto pelo mesmo caminho. */
+      function parsePlanilha(sheets, targetName, corpus, today, tipo, patternHint) {
+        var target = nameTokens(targetName);
+        var empty = { hasGrid: false, mesReferencia: null, shifts: [], roster: [], cobertura: [], layout: null, pattern: null };
+        if (!Array.isArray(sheets) || sheets.length === 0) return empty;
+        var accepted = [];
+        sheets.forEach(function (sheet) {
+          if (!sheet || !Array.isArray(sheet.rows) || sheet.rows.length === 0) return;
+          var hyps = sheetHypothesesDayCols(sheet, target, corpus, today, tipo)
+            .concat(sheetHypothesesDayRows(sheet, target, corpus, today, tipo));
+          hyps.forEach(function (h) {
+            if (patternHint && patternHint.layout === h.layout) h.score += 12;
+          });
+          hyps.sort(function (a, b) { return b.score - a.score; });
+          var best = hyps[0];
+          if (!best || best.score < 35) return;
+          /* empate técnico entre layouts diferentes, os dois achando a
+             pessoa mas com plantões diferentes: não chuta, avisa */
+          var runner = hyps[1];
+          if (runner && runner.layout !== best.layout && best.targetFound && runner.targetFound &&
+              runner.score >= best.score * 0.97) {
+            var keyOf = function (s) { return s.date + "|" + (s.posto || s.turno || ""); };
+            var bestKeys = best.shifts.map(keyOf).sort().join(",");
+            var runnerKeys = runner.shifts.map(keyOf).sort().join(",");
+            if (bestKeys !== runnerKeys) return;
+          }
+          accepted.push(best);
+        });
+        if (accepted.length === 0) return empty;
+        var shifts = [], seenShift = {}, rosterMap = {}, cobertura = [], coberturaSeen = {};
+        var monthCounts = {};
+        accepted.forEach(function (h) {
+          h.shifts.forEach(function (s) {
+            var key = s.date + "|" + (s.posto || s.turno || "");
+            if (!seenShift[key]) { seenShift[key] = true; shifts.push(s); }
+            monthCounts[s.date.slice(0, 7)] = (monthCounts[s.date.slice(0, 7)] || 0) + 1;
+          });
+          h.roster.forEach(function (r) {
+            var key = tipo === "bc"
+              ? r.date + "|" + r.turno + "|" + r.nome
+              : r.date + "|" + plainNorm(r.posto).trim();
+            if (tipo === "bc") {
+              if (!rosterMap[key]) rosterMap[key] = r;
+            } else if (rosterMap[key]) {
+              r.nomes.forEach(function (nome) {
+                if (rosterMap[key].nomes.indexOf(nome) < 0) rosterMap[key].nomes.push(nome);
+              });
+            } else {
+              rosterMap[key] = { date: r.date, posto: r.posto, nomes: r.nomes.slice() };
+            }
+            monthCounts[r.date.slice(0, 7)] = (monthCounts[r.date.slice(0, 7)] || 0) + 1;
+          });
+          (h.cobertura || []).forEach(function (c) {
+            var key = c.date + "|" + plainNorm(c.posto).trim();
+            if (!coberturaSeen[key]) { coberturaSeen[key] = true; cobertura.push(c); }
+          });
+        });
+        shifts.sort(function (a, b) {
+          return a.date.localeCompare(b.date) || String(a.posto || a.turno).localeCompare(String(b.posto || b.turno));
+        });
+        var roster = Object.keys(rosterMap).map(function (k) { return rosterMap[k]; })
+          .sort(function (a, b) { return a.date.localeCompare(b.date); });
+        var mesReferencia = null, bestCount = 0;
+        Object.keys(monthCounts).forEach(function (key) {
+          if (monthCounts[key] > bestCount) { bestCount = monthCounts[key]; mesReferencia = key; }
+        });
+        var main = accepted.slice().sort(function (a, b) { return b.score - a.score; })[0];
+        return {
+          hasGrid: true, mesReferencia: mesReferencia, shifts: shifts,
+          roster: roster, cobertura: cobertura,
+          layout: main.layout, pattern: main.pattern
+        };
+      }
+      function parsePlanilhaEscala(sheets, targetName, corpus, today, patternHint) {
+        return parsePlanilha(sheets, targetName, corpus, today, "gv", patternHint);
+      }
+      function parsePlanilhaBombeiro(sheets, targetName, corpus, today, patternHint) {
+        return parsePlanilha(sheets, targetName, corpus, today, "bc", patternHint);
+      }
+      /* CSV simples (separador ; , ou tab, com aspas) para o mesmo leitor. */
+      function parseCsvRows(text) {
+        var firstLine = String(text || "").split(/\r?\n/)[0] || "";
+        var counts = { ";": 0, ",": 0, "\t": 0 };
+        Object.keys(counts).forEach(function (sep) {
+          counts[sep] = firstLine.split(sep).length - 1;
+        });
+        var sep = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+        var rows = [], row = [], field = "", inQuotes = false;
+        var s = String(text || "").replace(/^\uFEFF/, "");
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (s[i + 1] === '"') { field += '"'; i++; }
+              else inQuotes = false;
+            } else field += ch;
+          } else if (ch === '"') inQuotes = true;
+          else if (ch === sep) { row.push(field); field = ""; }
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && s[i + 1] === "\n") i++;
+            row.push(field); field = "";
+            rows.push(row); row = [];
+          } else field += ch;
+        }
+        if (field !== "" || row.length) { row.push(field); rows.push(row); }
+        return rows;
+      }
+      /* ".xls" que na verdade é tabela HTML exportada de algum sistema:
+         lê as células como texto puro, para "05/12" continuar sendo
+         5 de dezembro (o SheetJS leria como data americana). */
+      function parseHtmlRows(htmlText) {
+        var rows = [];
+        var trRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+        var tdRe = /<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi;
+        var tr;
+        while ((tr = trRe.exec(String(htmlText || ""))) !== null) {
+          var row = [], td;
+          tdRe.lastIndex = 0;
+          while ((td = tdRe.exec(tr[1])) !== null) {
+            row.push(td[1]
+              .replace(/<br\s*\/?>/gi, " ")
+              .replace(/<[^>]+>/g, "")
+              .replace(/&nbsp;/gi, " ")
+              .replace(/&amp;/gi, "&")
+              .replace(/&lt;/gi, "<")
+              .replace(/&gt;/gi, ">")
+              .replace(/\s+/g, " ")
+              .trim());
+          }
+          if (row.length) rows.push(row);
+        }
+        return rows;
+      }
+      window.parsePlanilhaEscala = parsePlanilhaEscala;
+      window.parsePlanilhaBombeiro = parsePlanilhaBombeiro;
+      window.parseCsvRows = parseCsvRows;
+      window.parseHtmlRows = parseHtmlRows;
+    </script>
+    <script>
       (function () {
         "use strict";
 
@@ -1683,7 +2397,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            de cadastros: um aviso anônimo de “mais uma pessoa”, uma vez por
            conta, sem nome, e-mail ou plantões (ver ensureCounted). */
         function defaultData() {
-          return { displayName: "", scheduleName: "", email: "", passwordHash: "", dailyRateCents: 25000, shifts: [], uploads: [], notified: {}, roster: [], bcRoster: [], counterCountedVersion: 0 };
+          return { displayName: "", scheduleName: "", email: "", passwordHash: "", dailyRateCents: 25000, shifts: [], uploads: [], notified: {}, roster: [], bcRoster: [], counterCountedVersion: 0, city: "Itapoá", countedCity: "", sheetPatterns: {} };
         }
         function normalizeEmail(raw) { return String(raw || "").trim().toLowerCase(); }
         function hashPassword(pw) {
@@ -1704,6 +2418,11 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (typeof u.email === "string") d.email = u.email;
           if (typeof u.passwordHash === "string") d.passwordHash = u.passwordHash;
           if (typeof u.dailyRateCents === "number") d.dailyRateCents = u.dailyRateCents;
+          if (typeof u.city === "string" && u.city.trim()) d.city = u.city.trim();
+          if (typeof u.countedCity === "string") d.countedCity = u.countedCity;
+          /* Padrão de planilha já reconhecido por cidade (layout da escala):
+             a próxima planilha da mesma cidade entra pelo mesmo caminho. */
+          if (u.sheetPatterns && typeof u.sheetPatterns === "object") d.sheetPatterns = u.sheetPatterns;
           /* Marcação de “já contado” versionada: a marca antiga
              (countedInCounter, da época do serviço que quebrou) é
              ignorada de propósito — quem ficou marcado nela sem o número
@@ -1861,92 +2580,100 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            não inflarem o número; a leitura do total funciona em qualquer
            endereço. */
         var COUNTER_BASE = "https://abacus.jasoncameron.dev";
-        var COUNTER_PATH = "/escala-guarda-vidas-itapoa/cadastros";
+        /* Contagem por cidade (dez/2026): Itapoá continua na chave que já
+           existia (os 32 já contados ficam onde estão, sem zerar nem
+           duplicar); cada outra cidade tem a sua chave de produção.
+           COUNTER_VERSION continua 2 de propósito: quem já foi contado na
+           versão 2 (todos os usuários atuais) NÃO conta de novo ao abrir
+           esta versão — só cadastro novo (versão 0) soma uma vez, na
+           cidade informada. Trocar de cidade no Perfil não soma de novo,
+           então o total nunca duplica (a cidade antiga mantém o número,
+           pois o serviço não decrementa). */
+        var COUNTER_REAL_ITAPOA = "/escala-guarda-vidas-itapoa/cadastros";
+        var COUNTER_CITY_NS = "/escala-guarda-vidas-cidades";
         var COUNTER_VERSION = 2;
+        var KNOWN_CITIES = ["Itapoá","São Francisco do Sul","Barra Velha","Araquari","Joinville","Garuva","Itajaí","Balneário Camboriú","Piçarras","Penha"];
         var counterBusy = false;
         var counterShown = null;
-        function renderCounterValue(v) {
-          if (typeof v === "number" && isFinite(v)) counterShown = v;
-          var text = counterShown == null ? "—" : counterShown.toLocaleString("pt-BR");
-          document.querySelectorAll("[data-counter-value]").forEach(function (el) { el.textContent = text; });
-          document.querySelectorAll("[data-counter-label]").forEach(function (el) {
-            el.textContent = counterShown === 1
-              ? "pessoa já contada no aplicativo"
-              : "pessoas já contadas no aplicativo";
+        function citySlug(city){
+          return String(city||"Itapoá").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "itapoa";
+        }
+        function renderCounterCities(rows,total){
+          if (typeof total==="number" && isFinite(total)) counterShown=total;
+          var text = counterShown==null ? "—" : counterShown.toLocaleString("pt-BR");
+          document.querySelectorAll("[data-counter-value]").forEach(function(el){el.textContent=text;});
+          document.querySelectorAll("[data-counter-label]").forEach(function(el){
+            el.textContent = counterShown===1 ? "pessoa já contada no aplicativo" : "pessoas já contadas no aplicativo";
           });
-          var note = $("counterNote");
-          if (note) {
-            if (counterShown == null) {
-              note.textContent = "Não consegui consultar o contador agora (pode ser a internet). Toque em “Atualizar número” daqui a pouco.";
-              note.classList.remove("hidden");
-            } else note.classList.add("hidden");
+          var line = rows && rows.length ? rows.map(function(r){return r.city+": "+r.value.toLocaleString("pt-BR");}).join(" · ") : "";
+          document.querySelectorAll("[data-counter-cities]").forEach(function(el){el.textContent=line;});
+          var note=$("counterNote");
+          if(note){
+            if(counterShown==null){note.textContent="Não consegui consultar o contador agora (pode ser a internet). Toque em “Atualizar número” daqui a pouco.";note.classList.remove("hidden");}
+            else note.classList.add("hidden");
           }
         }
-        function fetchCounter(increment) {
-          if (!window.fetch) return Promise.resolve(null);
-          var url = COUNTER_BASE + (increment ? "/hit" : "/get") + COUNTER_PATH;
-          var opts = { cache: "no-store" };
-          var timer = null;
-          try {
-            if (window.AbortController) {
-              var ctl = new AbortController();
-              opts.signal = ctl.signal;
-              timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000);
-            }
-          } catch (e) {}
-          return fetch(url, opts).then(function (res) {
-            if (timer) clearTimeout(timer);
-            if (!res) return null;
-            /* Leitura de contador que ainda não existe: o serviço responde
-               404 e isso é um zero de verdade, não uma falha. No aviso que
-               soma, 404 continua sendo falha (a marca não é feita). */
-            if (!increment && res.status === 404) return { value: 0 };
-            if (!res.ok) return null;
+        function fetchCounterPath(path,increment){
+          if(!window.fetch) return Promise.resolve(null);
+          var url=COUNTER_BASE+(increment?"/hit":"/get")+path;
+          var opts={cache:"no-store"}; var timer=null;
+          try{ if(window.AbortController){var ctl=new AbortController();opts.signal=ctl.signal;timer=setTimeout(function(){try{ctl.abort();}catch(e){}},8000);} }catch(e){}
+          return fetch(url,opts).then(function(res){
+            if(timer)clearTimeout(timer);
+            if(!res)return null;
+            if(!increment && res.status===404) return {value:0};
+            if(!res.ok)return null;
             return res.json();
-          }).then(function (data) {
-            var v = data && typeof data.value === "number" ? data.value : null;
-            return v != null && isFinite(v) && v >= 0 ? Math.round(v) : null;
-          }).catch(function () {
-            if (timer) clearTimeout(timer);
-            return null;
+          }).then(function(data){
+            var v=data&&typeof data.value==="number"?data.value:null;
+            return v!=null&&isFinite(v)&&v>=0?Math.round(v):null;
+          }).catch(function(){if(timer)clearTimeout(timer);return null;});
+        }
+        function refreshCounter(){
+          var cities=KNOWN_CITIES.slice();
+          try{ var u=currentUser(); if(u&&u.city&&cities.indexOf(u.city)<0) cities.push(u.city); }catch(e){}
+          var jobs=cities.map(function(city){
+            if(citySlug(city)==="itapoa") return fetchCounterPath(COUNTER_REAL_ITAPOA,false).then(function(v){return {city:"Itapoá",value:v};});
+            return fetchCounterPath(COUNTER_CITY_NS+"/cidade-"+citySlug(city),false).then(function(v){return {city:city,value:v};});
+          });
+          return Promise.all(jobs).then(function(rows){
+            var ok=rows.filter(function(r){return r.value!=null;});
+            if(!ok.length){renderCounterCities([],null);return null;}
+            var shown=ok.filter(function(r){return r.value>0;});
+            var total=ok.reduce(function(a,r){return a+r.value;},0);
+            renderCounterCities(shown,total);
+            return total;
           });
         }
-        function refreshCounter() {
-          return fetchCounter(false).then(function (v) { renderCounterValue(v); return v; });
-        }
-        function ensureCounted(email) {
-          email = normalizeEmail(email);
-          if (!email || counterBusy) { refreshCounter(); return; }
-          var users = loadUsers();
-          if (!users[email]) { refreshCounter(); return; }
-          if (sanitizeUser(users[email]).counterCountedVersion >= COUNTER_VERSION) { refreshCounter(); return; }
-          var host = "";
-          try { host = window.location.hostname || ""; } catch (e) {}
-          if (host !== "luancardoso5.github.io") { refreshCounter(); return; }
-          counterBusy = true;
-          var attempts = 0;
-          (function attempt() {
+        function ensureCounted(email){
+          email=normalizeEmail(email);
+          if(!email||counterBusy){refreshCounter();return;}
+          var users=loadUsers();
+          if(!users[email]){refreshCounter();return;}
+          var me=sanitizeUser(users[email]);
+          if(me.counterCountedVersion>=COUNTER_VERSION){refreshCounter();return;}
+          var host=""; try{host=window.location.hostname||"";}catch(e){}
+          if(host!=="luancardoso5.github.io"){refreshCounter();return;}
+          counterBusy=true;
+          var city=me.city||"Itapoá";
+          var path=citySlug(city)==="itapoa"?COUNTER_REAL_ITAPOA:COUNTER_CITY_NS+"/cidade-"+citySlug(city);
+          var attempts=0;
+          (function attempt(){
             attempts++;
-            fetchCounter(true).then(function (v) {
-              if (v == null) {
-                /* Sem confirmação, sem marca: tenta mais duas vezes nesta
-                   abertura e, se ainda assim falhar, de novo no próximo
-                   login/abertura — a conta nunca fica marcada sem ter
-                   somado de verdade. */
-                if (attempts < 3) { setTimeout(attempt, attempts * 2500); return; }
-                counterBusy = false;
-                refreshCounter();
-                return;
+            fetchCounterPath(path,true).then(function(v){
+              if(v==null){
+                if(attempts<3){setTimeout(attempt,attempts*2500);return;}
+                counterBusy=false;refreshCounter();return;
               }
-              counterBusy = false;
-              var users2 = loadUsers();
-              if (users2[email]) {
-                var u2 = sanitizeUser(users2[email]);
-                u2.counterCountedVersion = COUNTER_VERSION;
-                users2[email] = u2;
-                saveUsers(users2);
+              counterBusy=false;
+              var users2=loadUsers();
+              if(users2[email]){
+                var u2=sanitizeUser(users2[email]);
+                u2.counterCountedVersion=COUNTER_VERSION;
+                u2.countedCity=city;
+                users2[email]=u2; saveUsers(users2);
               }
-              renderCounterValue(v);
+              refreshCounter();
             });
           })();
         }
@@ -2091,9 +2818,11 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var sn = $("profileScheduleName");
           var dn = $("profileDisplayName");
           var rt = $("profileRate");
+          var ct = $("profileCity");
           if (sn && document.activeElement !== sn) sn.value = user.scheduleName || "";
           if (dn && document.activeElement !== dn) dn.value = user.displayName || "";
           if (rt && document.activeElement !== rt) rt.value = centsToInput(user.dailyRateCents || 25000);
+          if (ct && document.activeElement !== ct) ct.value = user.city || "Itapoá";
           renderHero(user);
           renderTotal(user);
           renderNotifyStatus();
@@ -2187,7 +2916,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               body = '<p class="mates-note">Ninguém mais — só você' +
                 (shiftTipo(s) === "bc" ? " nesse turno" : " nesse posto") + " nesse dia.</p>";
             } else {
-              body = '<p class="mates-note">Para ver os nomes aqui, carregue o PDF da escala' +
+              body = '<p class="mates-note">Para ver os nomes aqui, carregue o arquivo da escala' +
                 (shiftTipo(s) === "bc" ? " de bombeiro" : "") +
                 " desse mês de novo, uma vez só.</p>";
             }
@@ -2215,7 +2944,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function matesUnknownNoteHtml(user, shifts) {
           var hasUnknown = shifts.some(function (s) { return shiftMates(user, s).unknown; });
           if (!hasUnknown) return "";
-          return '<p class="mates-list-note">Em alguns dias ainda não dá para mostrar quem trabalha com você. Carregue o PDF da escala desse mês — de novo, uma vez só, se ela foi carregada antes de o app guardar os nomes de todo mundo — e os nomes aparecem em cada dia. Seus plantões não duplicam.</p>';
+          return '<p class="mates-list-note">Em alguns dias ainda não dá para mostrar quem trabalha com você. Carregue o arquivo da escala desse mês — de novo, uma vez só, se ela foi carregada antes de o app guardar os nomes de todo mundo — e os nomes aparecem em cada dia. Seus plantões não duplicam.</p>';
         }
         /* Cartão grande do topo da página inicial: o próximo plantão. */
         function renderHero(user) {
@@ -2258,7 +2987,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           box.innerHTML =
             '<p class="kicker">Próximo plantão</p>' +
             '<p class="big">Nenhuma escala carregada</p>' +
-            '<p class="when">Carregue o PDF da escala de guarda-vidas ou da de bombeiro e seus plantões aparecem aqui.</p>' +
+            '<p class="when">Carregue o arquivo da escala de guarda-vidas ou da de bombeiro e seus plantões aparecem aqui.</p>' +
             '<button type="button" class="btn-hero" data-open-setup="gv">Carregar escala</button>';
         }
 
@@ -2295,15 +3024,15 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function renderUploadDesc(user) {
           if (!user.scheduleName) {
             $("uploadDesc").innerHTML =
-              "Primeiro preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF — o app procura esse nome na tabela e marca os seus dias e postos.";
+              "Primeiro preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o arquivo da escala, em PDF ou planilha (XLS/XLSX) — o app procura esse nome na tabela e marca os seus dias e postos.";
             return;
           }
           var gvOld = (user.roster || []).length === 0 &&
             (user.uploads || []).some(function (u) { return u.tipo !== "bc"; });
           $("uploadDesc").innerHTML =
-            "Envie o PDF da escala. O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
+            "Envie o PDF ou a planilha (XLS/XLSX) da escala. O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
             "na tabela e marca os seus dias e postos. Se carregar outra escala do mesmo mês, os dias novos somam no total, sem duplicar." +
-            (gvOld ? " <strong>Sua escala de guarda-vidas foi carregada antes da caixa de perguntas:</strong> envie o PDF dela de novo, uma vez só, para poder perguntar na página inicial quem está em cada posto." : "");
+            (gvOld ? " <strong>Sua escala de guarda-vidas foi carregada antes da caixa de perguntas:</strong> envie o arquivo dela de novo, uma vez só, para poder perguntar na página inicial quem está em cada posto." : "");
         }
 
         function renderBcUploadDesc(user) {
@@ -2311,17 +3040,17 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (!el) return;
           if (!user.scheduleName) {
             el.innerHTML =
-              "Preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o PDF da escala de bombeiro — o app procura esse nome nas linhas da tabela.";
+              "Preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o arquivo da escala de bombeiro, em PDF ou planilha (XLS/XLSX) — o app procura esse nome nas linhas da tabela.";
             return;
           }
           var bcOld = (user.bcRoster || []).length === 0 &&
             (user.uploads || []).some(function (u) { return u.tipo === "bc"; });
           el.innerHTML =
-            "Envie o PDF da escala de bombeiro comunitário (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
+            "Envie o PDF ou a planilha (XLS/XLSX) da escala de bombeiro comunitário (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
             "e marca os dias da tabela: <strong>D</strong> = dia (" + esc(fmtBRL(12500)) + "), <strong>N</strong> = noite (" + esc(fmtBRL(12500)) + ") e <strong>I</strong> = inteira (" + esc(fmtBRL(25000)) + "). " +
             "Os plantões de bombeiro aparecem na página Bombeiro e também junto com os de guarda-vidas na página Plantões, somando no total do mês. Se carregar outra escala de bombeiro do mesmo mês, só entram os dias novos, sem duplicar." +
             (bcOld
-              ? " <strong>Sua escala de bombeiro foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros: envie o PDF de bombeiro de novo, uma vez só, para poder perguntar na página inicial quem está de bombeiro em cada dia e turno."
+              ? " <strong>Sua escala de bombeiro foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros: envie o arquivo de bombeiro de novo, uma vez só, para poder perguntar na página inicial quem está de bombeiro em cada dia e turno."
               : " Depois de carregar, dá para perguntar na página inicial quem está de bombeiro em qualquer dia e turno dela.");
         }
 
@@ -2357,7 +3086,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var months = monthsWithShifts(user);
           if (months.length === 0) {
             listMonthKey = null;
-            box.innerHTML = '<p class="empty-box">Nenhum plantão carregado ainda. Toque em <strong>Carregar escala</strong> no topo da página para enviar o PDF, ou adicione um dia manualmente aqui embaixo.</p>';
+            box.innerHTML = '<p class="empty-box">Nenhum plantão carregado ainda. Toque em <strong>Carregar escala</strong> no topo da página para enviar o arquivo da escala, ou adicione um dia manualmente aqui embaixo.</p>';
             return;
           }
           listMonthKey = pickListMonth(user);
@@ -2383,7 +3112,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var bc = allShifts(user).filter(function (s) { return shiftTipo(s) === "bc"; });
           if (bc.length === 0) {
             summary.innerHTML = "";
-            box.innerHTML = '<p class="empty-box">Nenhum plantão de bombeiro carregado ainda. Se você também é bombeiro comunitário, carregue o PDF da escala de bombeiro aqui embaixo — os plantões entram nesta página e somam no total do mês.</p>';
+            box.innerHTML = '<p class="empty-box">Nenhum plantão de bombeiro carregado ainda. Se você também é bombeiro comunitário, carregue o arquivo da escala de bombeiro aqui embaixo — os plantões entram nesta página e somam no total do mês.</p>';
             return;
           }
           var today = todayISO();
@@ -2415,6 +3144,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("perfilEmail").textContent = user.email || "—";
           $("perfilScheduleName").textContent = user.scheduleName || "—";
           $("perfilRate").textContent = fmtBRL(user.dailyRateCents || 25000);
+          if ($("perfilCity")) $("perfilCity").textContent = user.city || "Itapoá";
         }
 
         /* Quem já tem escala carregada abre direto na página principal;
@@ -2431,8 +3161,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (!intro) return;
           var has = hasSchedule(user);
           intro.textContent = has
-            ? "Confira seu nome como está na escala e escolha qual escala você quer carregar: guarda-vidas ou bombeiro. Assim que o PDF carregar, você volta para a página principal com tudo atualizado."
-            : "Primeira vez por aqui: confira seu nome como está na escala e carregue o PDF. Assim que a escala carregar, você vai para a página principal — e nas próximas vezes o app já abre direto nela, com a escala carregada.";
+            ? "Confira seu nome como está na escala e escolha qual escala você quer carregar: guarda-vidas ou bombeiro. Assim que a escala carregar, você volta para a página principal com tudo atualizado."
+            : "Primeira vez por aqui: confira seu nome como está na escala e carregue o arquivo da escala. Assim que ela carregar, você vai para a página principal — e nas próximas vezes o app já abre direto nela, com a escala carregada.";
           $("setupBackBtn").classList.toggle("hidden", !has);
           $("setupSkipBtn").classList.toggle("hidden", has);
         }
@@ -2543,13 +3273,13 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 (!u.mesReferencia || s.date.slice(0, 7) === u.mesReferencia);
             });
             box.innerHTML =
-              '<p class="empty-box">Esta escala foi carregada antes de o app guardar a escala inteira, então ele guardou só os seus plantões dela, sem os nomes dos outros. Para abrir a escala completa aqui, carregue o PDF dela de novo, uma vez só — seus plantões não duplicam.</p>' +
+              '<p class="empty-box">Esta escala foi carregada antes de o app guardar a escala inteira, então ele guardou só os seus plantões dela, sem os nomes dos outros. Para abrir a escala completa aqui, carregue o arquivo dela de novo, uma vez só — seus plantões não duplicam.</p>' +
               (own.length
                 ? '<h3 class="scale-day-title">Seus plantões dessa escala</h3><ul class="shifts">' +
                   own.map(function (s) { return shiftRowHtml(user, s); }).join("") + "</ul>"
                 : "") +
               '<button type="button" class="btn-upload" data-reupload="' + (isBc ? "bc" : "gv") +
-              '" style="margin-top:1.25rem;">Carregar o PDF de novo</button>';
+              '" style="margin-top:1.25rem;">Carregar o arquivo de novo</button>';
             return;
           }
           var dates = [];
@@ -3008,7 +3738,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           routeAfterLogin();
           toast(hasSchedule(currentUser())
             ? "Você entrou. Sua escala é só sua, neste aparelho."
-            : "Você entrou. Agora carregue o PDF da sua escala.");
+            : "Você entrou. Agora carregue o arquivo da sua escala.");
         });
         $("registerForm").addEventListener("submit", function (e) {
           e.preventDefault();
@@ -3030,6 +3760,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           nu.email = email;
           nu.passwordHash = hashPassword(pw);
           nu.dailyRateCents = cents;
+          nu.city = ($("registerCity").value || "").trim() || "Itapoá";
           var legacy = legacyData();
           if (legacy && legacy.scheduleName && legacy.scheduleName.trim().toLowerCase() === scheduleName.toLowerCase()) {
             nu.shifts = legacy.shifts;
@@ -3047,7 +3778,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           routeAfterLogin();
           toast(hasSchedule(currentUser())
             ? "Conta criada neste aparelho, com a sua escala já carregada."
-            : "Conta criada! Agora confira seu nome e carregue o PDF da sua escala.");
+            : "Conta criada! Agora confira seu nome e carregue o arquivo da sua escala.");
         });
         $("counterRefreshBtn").addEventListener("click", function () { ensureCounted(sessionEmail()); });
         $("logoutBtn").addEventListener("click", function () {
@@ -3069,6 +3800,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             u.scheduleName = scheduleName;
             u.displayName = displayName;
             u.dailyRateCents = cents;
+            u.city = ($("profileCity").value || "").trim() || "Itapoá";
           });
           render();
           toast("Nome salvo. Agora escolha abaixo qual escala você quer carregar.");
@@ -3281,18 +4013,18 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           });
         }
 
-        /* ---------- PDF upload ---------- */
+        /* ---------- carregar escala: PDF ou planilha (XLS/XLSX/CSV) ---------- */
         $("uploadBtn").addEventListener("click", function () { $("pdfInput").click(); });
         $("pdfInput").addEventListener("change", function (e) {
           var file = e.target.files && e.target.files[0];
           e.target.value = "";
-          if (file) handlePdf(file);
+          if (file) { if (isSheetFile(file)) handleSheet(file, "gv"); else handlePdf(file); }
         });
         $("bcUploadBtn").addEventListener("click", function () { $("bcPdfInput").click(); });
         $("bcPdfInput").addEventListener("change", function (e) {
           var file = e.target.files && e.target.files[0];
           e.target.value = "";
-          if (file) handleBcPdf(file);
+          if (file) { if (isSheetFile(file)) handleSheet(file, "bc"); else handleBcPdf(file); }
         });
 
         function setUploadResult(html) { $("uploadResult").innerHTML = html; }
@@ -3333,48 +4065,117 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           });
         }
 
-        function handlePdf(file) {
+
+        /* ---------- escala em planilha (XLS/XLSX/CSV) ----------
+           O SheetJS (leitor de Excel) só carrega quando a pessoa escolhe
+           uma planilha — quem usa PDF não baixa nada a mais. Ele lê XLS
+           antigo (binário), XLSX e até ".xls" que na verdade é tabela
+           HTML exportada. A estrutura quem reconhece é o leitor genérico
+           (parsePlanilhaEscala/parsePlanilhaBombeiro): primeiro entende
+           onde estão dias, postos e nomes, depois monta os plantões
+           direto, sem conferência. O padrão reconhecido fica guardado
+           por cidade na conta, para a próxima escala da mesma cidade
+           entrar pelo mesmo caminho. */
+        function isSheetFile(file) {
+          return /\.(xls|xlsx|csv)$/i.test(file.name || "") ||
+            /spreadsheet|ms-excel|csv/i.test(file.type || "");
+        }
+        var xlsxLibPromise = null;
+        function loadXlsxLib() {
+          if (window.XLSX) return Promise.resolve(window.XLSX);
+          if (!xlsxLibPromise) {
+            xlsxLibPromise = new Promise(function (resolve, reject) {
+              var script = document.createElement("script");
+              script.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+              script.onload = function () { resolve(window.XLSX); };
+              script.onerror = function () { xlsxLibPromise = null; reject(new Error("xlsx load")); };
+              document.head.appendChild(script);
+            });
+          }
+          return xlsxLibPromise;
+        }
+        function readSheetFile(file) {
+          if (/\.csv$/i.test(file.name || "")) {
+            return file.text().then(function (text) {
+              return [{ name: file.name, rows: window.parseCsvRows(text) }];
+            });
+          }
+          return loadXlsxLib().then(function (XLSX) {
+            return file.arrayBuffer().then(function (buf) {
+              var bytes = new Uint8Array(buf);
+              var head = new TextDecoder("utf-8").decode(bytes.slice(0, 4096));
+              if (/<table/i.test(head)) {
+                var text = new TextDecoder("utf-8").decode(bytes);
+                return [{ name: file.name, rows: window.parseHtmlRows(text) }];
+              }
+              var wb = XLSX.read(bytes, { type: "array", cellDates: true });
+              return wb.SheetNames.map(function (name) {
+                return {
+                  name: name,
+                  rows: XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null, raw: true })
+                };
+              });
+            });
+          });
+        }
+        function sheetPatternHint(user, tipo) {
+          return user.sheetPatterns
+            ? user.sheetPatterns[citySlug(user.city) + ":" + tipo] || null
+            : null;
+        }
+        function saveSheetPattern(result, tipo) {
+          if (!result || !result.pattern) return;
+          updateUser(function (u) {
+            u.sheetPatterns = u.sheetPatterns || {};
+            u.sheetPatterns[citySlug(u.city) + ":" + tipo] = result.pattern;
+          });
+        }
+        function handleSheet(file, tipo) {
           var user = loadData();
+          var isBc = tipo === "bc";
+          var btn = $(isBc ? "bcUploadBtn" : "uploadBtn");
+          var setResult = isBc ? setBcUploadResult : setUploadResult;
+          var btnLabel = isBc
+            ? "Enviar PDF ou planilha da escala de bombeiro"
+            : "Enviar PDF ou planilha da escala";
           if (!user.scheduleName) {
-            setUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
+            setResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura na planilha.</p>');
             var snEl = $("profileScheduleName");
             if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
           }
-          var btn = $("uploadBtn");
           btn.disabled = true;
           btn.textContent = "Lendo a escala…";
-          setUploadResult("");
-
-          function fail(msg) {
+          setResult("");
+          readSheetFile(file).then(function (sheets) {
             btn.disabled = false;
-            btn.textContent = "Enviar PDF da escala";
-            setUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
-          }
-
-          if (typeof window.pdfjsLib === "undefined") {
-            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
-            return;
-          }
-          extractPdfPages(file).then(function (extracted) {
-            btn.disabled = false;
-            btn.textContent = "Enviar PDF da escala";
-            var pages = extracted.pages;
-            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
-            if (totalItems === 0) {
-              setUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala ou adicione seus dias manualmente na página Plantões.</p>');
-              return;
-            }
+            btn.textContent = btnLabel;
             var nowD = new Date();
-            var corpus = extracted.corpus + "\n" + file.name;
-            var result = window.parseEscala(pages, user.scheduleName, corpus, {
+            var parse = isBc ? window.parsePlanilhaBombeiro : window.parsePlanilhaEscala;
+            var result = parse(sheets, user.scheduleName, file.name, {
               year: nowD.getFullYear(),
               month: nowD.getMonth() + 1
-            });
+            }, sheetPatternHint(user, tipo));
             if (!result.hasGrid) {
-              setUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala (postos na primeira coluna e datas nas colunas). Confira se é o PDF da escala e tente de novo — ou adicione seus dias manualmente na página Plantões.</p>');
+              setResult('<p class="upload-warn">Não consegui reconhecer a estrutura dessa planilha (dias do mês, postos e nomes). Confira se é o arquivo da escala' +
+                (isBc ? " de bombeiro" : "") +
+                ' e tente de novo — ou adicione seus dias manualmente na página Plantões.</p>');
               return;
             }
+            if (isBc) applyBcResult(file, result);
+            else applyGvResult(file, result);
+          }).catch(function () {
+            btn.disabled = false;
+            btn.textContent = btnLabel;
+            setResult('<p class="upload-err">Não consegui processar essa planilha. Confira sua conexão, se é o arquivo da escala (XLS, XLSX ou CSV) e tente de novo.</p>');
+          });
+        }
+
+        /* Salva o resultado de uma escala lida (PDF ou planilha): escala
+           inteira guardada, plantões da pessoa somados sem duplicar,
+           resumo na tela e volta para a página principal. */
+        function applyGvResult(file, result) {
+          saveSheetPattern(result, "gv");
             mergeRoster(result);
             if (result.shifts.length === 0) {
               setUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala. Confira no passo 1 aqui em cima se o nome está escrito igualzinho ao da escala — qualquer letra diferente atrapalha a busca. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está em cada posto.</p>');
@@ -3421,75 +4222,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             showApp("inicio");
             toast("Escala de guarda-vidas carregada! " + added +
               (added === 1 ? " plantão adicionado." : " plantões adicionados."));
-          }).catch(function () {
-            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala e tente de novo.");
-          });
         }
-
-        /* Período que a escala cobre (primeiro e último dia da tabela):
-           é ele que delimita o que aparece ao abrir a escala na lista,
-           inclusive quando a tabela atravessa a virada do mês. */
-        function uploadRange(dates) {
-          var valid = (dates || []).filter(function (d) { return typeof d === "string" && d; }).sort();
-          if (valid.length === 0) return null;
-          return { inicio: valid[0], fim: valid[valid.length - 1] };
-        }
-        function recordUpload(fileName, mesReferencia, count, tipo, range) {
-          updateUser(function (u) {
-            u.uploads = u.uploads || [];
-            var rec = { fileName: fileName, mesReferencia: mesReferencia, count: count, tipo: tipo || "gv", at: Date.now() };
-            if (range) { rec.inicio = range.inicio; rec.fim = range.fim; }
-            u.uploads.push(rec);
-          });
-        }
-
-        /* ---------- PDF da escala de bombeiro comunitário ---------- */
-        function handleBcPdf(file) {
-          var user = loadData();
-          if (!user.scheduleName) {
-            setBcUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura no PDF.</p>');
-            var snEl = $("profileScheduleName");
-            if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
-            return;
-          }
-          var btn = $("bcUploadBtn");
-          btn.disabled = true;
-          btn.textContent = "Lendo a escala…";
-          setBcUploadResult("");
-
-          function fail(msg) {
-            btn.disabled = false;
-            btn.textContent = "Enviar PDF da escala de bombeiro";
-            setBcUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
-          }
-
-          if (typeof window.pdfjsLib === "undefined") {
-            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
-            return;
-          }
-
-          extractPdfPages(file).then(function (extracted) {
-            btn.disabled = false;
-            btn.textContent = "Enviar PDF da escala de bombeiro";
-            var pages = extracted.pages;
-            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
-            if (totalItems === 0) {
-              setBcUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala de bombeiro.</p>');
-              return;
-            }
-            var nowD = new Date();
-            var corpus = extracted.corpus + "\n" + file.name;
-            var result = window.parseBombeiro(pages, user.scheduleName, corpus, {
-              year: nowD.getFullYear(),
-              month: nowD.getMonth() + 1
-            });
-            if (!result.hasGrid) {
-              setBcUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala de bombeiro (nomes nas linhas, os dias do mês nas colunas e as letras D, N ou I). Confira se é o PDF da escala de bombeiro comunitário e tente de novo.</p>');
-              return;
-            }
+        function applyBcResult(file, result) {
+          saveSheetPattern(result, "bc");
             mergeBcRoster(result);
             if (result.shifts.length === 0) {
-              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está no PDF. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro em cada dia.</p>');
+              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(user.scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está na escala. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro em cada dia.</p>');
               recordUpload(file.name, result.mesReferencia, 0, "bc", uploadRange((result.roster || []).map(function (r) { return r.date; })));
               render();
               return;
@@ -3533,6 +4271,118 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             showApp("inicio");
             toast("Escala de bombeiro carregada! " + added +
               (added === 1 ? " plantão adicionado." : " plantões adicionados."));
+        }
+
+        function handlePdf(file) {
+          var user = loadData();
+          if (!user.scheduleName) {
+            setUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura na escala.</p>');
+            var snEl = $("profileScheduleName");
+            if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            return;
+          }
+          var btn = $("uploadBtn");
+          btn.disabled = true;
+          btn.textContent = "Lendo a escala…";
+          setUploadResult("");
+
+          function fail(msg) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF ou planilha da escala";
+            setUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
+          }
+
+          if (typeof window.pdfjsLib === "undefined") {
+            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
+            return;
+          }
+          extractPdfPages(file).then(function (extracted) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF ou planilha da escala";
+            var pages = extracted.pages;
+            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
+            if (totalItems === 0) {
+              setUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala ou adicione seus dias manualmente na página Plantões.</p>');
+              return;
+            }
+            var nowD = new Date();
+            var corpus = extracted.corpus + "\n" + file.name;
+            var result = window.parseEscala(pages, user.scheduleName, corpus, {
+              year: nowD.getFullYear(),
+              month: nowD.getMonth() + 1
+            });
+            if (!result.hasGrid) {
+              setUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala (postos na primeira coluna e datas nas colunas). Confira se é o arquivo da escala e tente de novo — ou adicione seus dias manualmente na página Plantões.</p>');
+              return;
+            }
+            applyGvResult(file, result);
+          }).catch(function () {
+            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala e tente de novo.");
+          });
+        }
+
+        /* Período que a escala cobre (primeiro e último dia da tabela):
+           é ele que delimita o que aparece ao abrir a escala na lista,
+           inclusive quando a tabela atravessa a virada do mês. */
+        function uploadRange(dates) {
+          var valid = (dates || []).filter(function (d) { return typeof d === "string" && d; }).sort();
+          if (valid.length === 0) return null;
+          return { inicio: valid[0], fim: valid[valid.length - 1] };
+        }
+        function recordUpload(fileName, mesReferencia, count, tipo, range) {
+          updateUser(function (u) {
+            u.uploads = u.uploads || [];
+            var rec = { fileName: fileName, mesReferencia: mesReferencia, count: count, tipo: tipo || "gv", at: Date.now() };
+            if (range) { rec.inicio = range.inicio; rec.fim = range.fim; }
+            u.uploads.push(rec);
+          });
+        }
+
+        /* ---------- PDF da escala de bombeiro comunitário ---------- */
+        function handleBcPdf(file) {
+          var user = loadData();
+          if (!user.scheduleName) {
+            setBcUploadResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura na escala.</p>');
+            var snEl = $("profileScheduleName");
+            if (snEl) { snEl.focus(); snEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            return;
+          }
+          var btn = $("bcUploadBtn");
+          btn.disabled = true;
+          btn.textContent = "Lendo a escala…";
+          setBcUploadResult("");
+
+          function fail(msg) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro";
+            setBcUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
+          }
+
+          if (typeof window.pdfjsLib === "undefined") {
+            fail("Não consegui carregar o leitor de PDF. Confira sua conexão e tente de novo.");
+            return;
+          }
+
+          extractPdfPages(file).then(function (extracted) {
+            btn.disabled = false;
+            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro";
+            var pages = extracted.pages;
+            var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
+            if (totalItems === 0) {
+              setBcUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala de bombeiro.</p>');
+              return;
+            }
+            var nowD = new Date();
+            var corpus = extracted.corpus + "\n" + file.name;
+            var result = window.parseBombeiro(pages, user.scheduleName, corpus, {
+              year: nowD.getFullYear(),
+              month: nowD.getMonth() + 1
+            });
+            if (!result.hasGrid) {
+              setBcUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala de bombeiro (nomes nas linhas, os dias do mês nas colunas e as letras D, N ou I). Confira se é o arquivo da escala de bombeiro comunitário e tente de novo.</p>');
+              return;
+            }
+            applyBcResult(file, result);
           }).catch(function () {
             fail("Não consegui processar esse PDF. Confira se é o arquivo da escala de bombeiro e tente de novo.");
           });
@@ -3614,12 +4464,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (roster.length > 0) {
             return "Não tenho a " + what + " de " + dayLabel(iso) + " guardada aqui. As que tenho vão " +
               dateRangeText(roster.map(function (r) { return r.date; })) +
-              ". Se você carregar o PDF desse dia, eu respondo na hora.";
+              ". Se você carregar a escala desse dia, eu respondo na hora.";
           }
           if (uploads.length > 0) {
-            return "Sua " + what + " foi carregada antes desta novidade, então o app guardou só os seus plantões, sem os nomes dos outros. Envie o PDF da " + what + " de novo, uma vez só, que ele guarda a escala inteira e aí eu respondo quem está em cada " + (kind === "bc" ? "turno" : "posto") + ".";
+            return "Sua " + what + " foi carregada antes desta novidade, então o app guardou só os seus plantões, sem os nomes dos outros. Envie o arquivo da " + what + " de novo, uma vez só, que ele guarda a escala inteira e aí eu respondo quem está em cada " + (kind === "bc" ? "turno" : "posto") + ".";
           }
-          return "Ainda não tem nenhuma " + what + " carregada. Toque em “Carregar escala” no topo da página, envie o PDF da " + what + " e depois pergunte de novo.";
+          return "Ainda não tem nenhuma " + what + " carregada. Toque em “Carregar escala” no topo da página, envie o arquivo da " + what + " e depois pergunte de novo.";
         }
         function renderAskDesc(user) {
           var el = $("askDesc");
