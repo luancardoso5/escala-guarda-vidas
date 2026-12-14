@@ -11,7 +11,7 @@
       dos plantões mesmo com o app fechado. */
 "use strict";
 
-var CACHE = "egv-cache-v2";
+var CACHE = "egv-cache-v3";
 var APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 function appUrl() {
