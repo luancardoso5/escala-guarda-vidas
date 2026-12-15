@@ -817,12 +817,12 @@
 
           <section class="card hidden" id="linkEmailSection" aria-label="Entrar com e-mail">
             <h2>Entrar com e-mail</h2>
-            <p class="desc" id="linkEmailDesc">Para manter seu acesso de responsável/administrador mesmo se trocar de aparelho, entre com seu e-mail e uma senha. Isso não muda seus plantões.</p>
+            <p class="desc" id="linkEmailDesc">Crie agora a senha da administração: pode ser a mesma senha do cadastro do aplicativo ou uma nova, você escolhe (mínimo de 6 letras ou números). Se o servidor mandar um e-mail de confirmação, confirme pelo link e volte aqui tocando de novo com a mesma senha. Isso não muda seus plantões.</p>
             <form id="linkEmailForm" novalidate>
               <label class="field"><span>E-mail</span>
                 <input class="input" id="linkEmailInput" type="email" autocomplete="email" /></label>
-              <label class="field"><span>Senha</span>
-                <input class="input" id="linkEmailPassword" type="password" autocomplete="current-password" /></label>
+              <label class="field"><span>Senha da administração (mínimo 6)</span>
+                <input class="input" id="linkEmailPassword" type="password" autocomplete="new-password" placeholder="Pode ser a mesma do cadastro do app" /></label>
               <p class="form-error hidden" id="linkEmailError"></p>
               <div class="row-btns"><button class="btn-solid" type="submit" style="flex:1;">Entrar com e-mail</button></div>
             </form>
@@ -3539,7 +3539,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            mostra a notificação é o service worker
            (registration.showNotification). Agora o app registra o service
            worker (sw.js na raiz do site; se não estiver lá, usa
-           data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjYiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK) e mostra os avisos por ele, com o construtor só
+           data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjciOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK) e mostra os avisos por ele, com o construtor só
            como reserva para computador. E um aviso só é marcado como
            enviado depois que ele realmente aparece — antes, a falha
            silenciosa marcava como enviado e ele nunca tentava de novo.
@@ -3581,7 +3581,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (swPromise) return swPromise;
           if (!("serviceWorker" in navigator)) { swPromise = Promise.resolve(null); return swPromise; }
           swPromise = navigator.serviceWorker.register("sw.js")
-            .catch(function () { return navigator.serviceWorker.register("data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjYiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK"); })
+            .catch(function () { return navigator.serviceWorker.register("data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjciOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK"); })
             .then(function (reg) { return reg || null; })
             .catch(function () { return null; });
           return swPromise;
@@ -3978,7 +3978,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             if (email === ADMIN_EMAIL && pw.length >= 6) {
               linkEmailIdentity(email, pw).then(function () {
                 adminProfiles = null; render(); scheduleCloudSync();
-              }).catch(function () { render(); });
+              }).catch(function (err) {
+                render();
+                if (err && err.code === "confirmar-email") {
+                  toast("Falta confirmar seu e-mail de administração: abra " + email + ", toque no link do Supabase e depois entre de novo.");
+                }
+              });
             }
             return;
           }
@@ -4040,7 +4045,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (email === ADMIN_EMAIL) {
             linkEmailIdentity(email, pw).then(function () {
               adminProfiles = null; render(); scheduleCloudSync();
-            }).catch(function () { render(); });
+            }).catch(function (err) {
+              render();
+              if (err && err.code === "confirmar-email") {
+                toast("Falta confirmar seu e-mail de administração: abra " + email + ", toque no link do Supabase e depois entre de novo.");
+              }
+            });
           }
         });
         $("counterRefreshBtn").addEventListener("click", function () { ensureCounted(sessionEmail()); });
@@ -4802,43 +4812,167 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         /* Responsável/admin: identidade estável por e-mail+senha.
            Se já há identidade automática, ela é convertida (mesmo
            usuário no servidor, papel de responsável preservado);
-           senão, entra ou cria a conta de e-mail. */
+           senão, entra ou cria a conta de e-mail.
+           O admin NUNCA ganha identidade automática (ver
+           ensureCloudIdentity), então pra ele o caminho é: entrar
+           com a conta de e-mail se já existir; se não existir, criar
+           agora com a senha digitada nesta tela (pode ser a mesma do
+           cadastro local do app — são senhas separadas, a pessoa
+           escolhe). Com "Confirm email" ligado no servidor, a conta
+           nasce aguardando confirmação: a primeira tentativa cria e
+           manda o e-mail, e repetir o toque antes de confirmar NÃO
+           pode virar erro genérico — tem que dizer que é só
+           confirmar pelo link e tocar de novo com a mesma senha.
+           Erros saem classificados (err.code) pra tela explicar a
+           causa certa em pt-BR. */
+        function linkEmailErro(code) {
+          var e = new Error(code);
+          e.code = code;
+          return e;
+        }
+        function sbErroCodigo(err) {
+          var d = (err && err.data) || {};
+          return String(d.error_code || d.code || d.error || "") + " " +
+            String((err && err.message) || "");
+        }
         function linkEmailIdentity(email, password) {
+          email = normalizeEmail(email);
+          if (!password || password.length < 6) {
+            return Promise.reject(linkEmailErro("senha-curta"));
+          }
           var sess = sbSession();
           var user = currentUser() || {};
           var meta = {
             nome: user.displayName || "", nome_escala: user.scheduleName || "",
             cidade: user.city || "Itapoá"
           };
+          var fallback = {
+            displayName: user.displayName, scheduleName: user.scheduleName,
+            city: user.city, dailyRateCents: user.dailyRateCents
+          };
+          /* Já convertido com este e-mail: repetir o toque não faz nada
+             além de reler o perfil (idempotente). */
+          if (sess && !sess.is_anonymous && normalizeEmail(sess.email) === email) {
+            return refreshCloudProfile();
+          }
+          function entrar() {
+            return sbSignIn(email, password).then(function (data) {
+              return finishCloudAuth(email, password, data, fallback);
+            });
+          }
+          function classificarEntrada(err) {
+            var cod = sbErroCodigo(err);
+            if (!err || !err.status) return linkEmailErro("sem-internet");
+            if (/email_not_confirmed|not confirmed/i.test(cod)) {
+              /* Conta criada numa tentativa anterior, aguardando o
+                 link: reenvia a confirmação (se o servidor deixar) e
+                 explica o passo que falta. */
+              return sbFetch("/auth/v1/resend", {
+                method: "POST", auth: false,
+                body: { type: "signup", email: email }
+              }).catch(function () { return null; }).then(function () {
+                throw linkEmailErro("confirmar-email");
+              });
+            }
+            if (/weak_password|password.*(short|weak|at least)/i.test(cod)) {
+              return Promise.reject(linkEmailErro("senha-curta"));
+            }
+            if (/rate|too many|429/i.test(cod) || err.status === 429) {
+              return Promise.reject(linkEmailErro("limite-email"));
+            }
+            return null; /* credencial inválida: conta pode não existir */
+          }
           if (sess && sess.is_anonymous) {
             return sbFetch("/auth/v1/user", {
               method: "PUT", body: { email: email, password: password, data: meta }
-            }).then(function () {
+            }).then(function (data) {
+              var u = (data && data.user) || data || {};
+              if (u.new_email || (u.email && normalizeEmail(u.email) !== email)) {
+                /* Conversão pedida, confirmação pendente: a identidade
+                   continua automática até confirmar pelo link. */
+                throw linkEmailErro("confirmar-email");
+              }
               sess.is_anonymous = false;
               sess.email = email;
               sbSaveSession(sess);
               return refreshCloudProfile();
+            }).catch(function (err) {
+              if (err && err.code) throw err;
+              var cod = sbErroCodigo(err);
+              if (!err || !err.status) throw linkEmailErro("sem-internet");
+              if (/weak_password|password.*(short|weak|at least)/i.test(cod)) {
+                throw linkEmailErro("senha-curta");
+              }
+              if (/already|exists|email_exists/i.test(cod)) {
+                /* E-mail já tem conta no servidor: entra com ela. */
+                return entrar().catch(function (err2) {
+                  var c = classificarEntrada(err2);
+                  if (c) return c;
+                  throw linkEmailErro("email-outra-senha");
+                });
+              }
+              throw linkEmailErro("servidor");
             });
           }
-          return sbSignIn(email, password).then(function (data) {
-            return finishCloudAuth(email, password, data, {
-              displayName: user.displayName, scheduleName: user.scheduleName,
-              city: user.city, dailyRateCents: user.dailyRateCents
+          return entrar().catch(function (err) {
+            var c = classificarEntrada(err);
+            if (c) return c;
+            /* Conta de e-mail ainda não existe: cria agora com a senha
+               digitada nesta tela. */
+            return sbSignUp(email, password, meta).then(function (data) {
+              if (data && data.access_token) {
+                return finishCloudAuth(email, password, data, fallback);
+              }
+              var u = (data && data.user) || data || {};
+              if (u.identities && u.identities.length === 0) {
+                /* Sinal do servidor de que o e-mail já tem conta
+                   confirmada (ele esconde a existência): como entrar
+                   com esta senha falhou, a conta tem outra senha. */
+                throw linkEmailErro("email-outra-senha");
+              }
+              throw linkEmailErro("confirmar-email");
+            }).catch(function (err2) {
+              if (err2 && err2.code) throw err2;
+              var cod = sbErroCodigo(err2);
+              if (!err2 || !err2.status) throw linkEmailErro("sem-internet");
+              if (/weak_password|password.*(short|weak|at least)/i.test(cod)) {
+                throw linkEmailErro("senha-curta");
+              }
+              if (/rate|too many|429/i.test(cod) || err2.status === 429) {
+                throw linkEmailErro("limite-email");
+              }
+              if (/already|exists|email_exists/i.test(cod)) {
+                /* Já criada numa tentativa anterior: se a senha for a
+                   mesma e só faltar confirmar, entrar diz isso. */
+                return entrar().catch(function (err3) {
+                  var c3 = classificarEntrada(err3);
+                  if (c3) return c3;
+                  throw linkEmailErro("email-outra-senha");
+                });
+              }
+              throw linkEmailErro("servidor");
             });
-          }).catch(function (err) {
-            if (err && err.status) {
-              return sbSignUp(email, password, meta).then(function (data) {
-                if (data && data.access_token) {
-                  return finishCloudAuth(email, password, data, {
-                    displayName: user.displayName, scheduleName: user.scheduleName,
-                    city: user.city, dailyRateCents: user.dailyRateCents
-                  });
-                }
-                throw new Error("confirmar-email");
-              });
-            }
-            throw err;
           });
+        }
+        function linkEmailErrorMessage(err, email) {
+          var code = err && (err.code || err.message);
+          if (code === "confirmar-email") {
+            return "Sua conta de administração já foi criada e está aguardando confirmação. Abra o e-mail " +
+              (email || "") + " (olhe também o spam/lixo eletrônico), toque no link de confirmação do Supabase e depois volte aqui e toque em “Entrar com e-mail” com a mesma senha que você criou.";
+          }
+          if (code === "email-outra-senha") {
+            return "Esse e-mail já tem conta no servidor com outra senha. Digite a senha que você criou para a administração (não é necessariamente a senha do cadastro do aplicativo) e toque de novo.";
+          }
+          if (code === "senha-curta") {
+            return "A senha da administração precisa ter pelo menos 6 letras ou números. Pode usar a mesma senha do cadastro do aplicativo, se ela tiver 6 ou mais.";
+          }
+          if (code === "limite-email") {
+            return "O servidor mandou e-mails demais em pouco tempo e pediu uma pausa. Se chegou um e-mail de confirmação do Supabase, confirme pelo link; depois aguarde alguns minutos e toque de novo com a mesma senha.";
+          }
+          if (code === "sem-internet") {
+            return "Sem internet agora. Conecte e toque de novo — nada foi perdido.";
+          }
+          return "O servidor recusou agora. Confira o e-mail e a senha e toque de novo; se chegou um e-mail de confirmação do Supabase, confirme pelo link antes.";
         }
         function renderLinkEmail(user) {
           var section = $("linkEmailSection");
@@ -4853,8 +4987,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           }
           if (precisa && $("linkEmailDesc")) {
             $("linkEmailDesc").textContent = normalizeEmail(user.email) === ADMIN_EMAIL
-              ? "Entre com seu e-mail e uma senha para ativar a administração: ver todas as pessoas cadastradas e liberar o responsável de cada cidade."
-              : "Você é responsável pela escala da sua cidade. Entre com seu e-mail e uma senha para manter esse acesso mesmo se trocar de aparelho ou limpar o navegador.";
+              ? "Crie agora a senha da administração para ver todas as pessoas cadastradas e liberar o responsável de cada cidade: pode ser a mesma senha do cadastro do aplicativo ou uma nova, você escolhe (mínimo de 6 letras ou números). Se o servidor mandar um e-mail de confirmação, confirme pelo link e volte aqui tocando de novo com a mesma senha."
+              : "Você é responsável pela escala da sua cidade. Crie agora a senha deste acesso (pode ser a mesma do cadastro do aplicativo ou uma nova, mínimo de 6 letras ou números) para mantê-lo mesmo se trocar de aparelho ou limpar o navegador. Se o servidor mandar um e-mail de confirmação, confirme pelo link e volte aqui tocando de novo com a mesma senha.";
           }
         }
         function sbFetchOwnProfile() {
@@ -5364,7 +5498,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             var email = normalizeEmail($("linkEmailInput").value);
             var pw = $("linkEmailPassword").value || "";
             if (!email || email.indexOf("@") < 1) { showError("linkEmailError", "Escreva seu e-mail."); return; }
-            if (pw.length < 6) { showError("linkEmailError", "A senha precisa ter pelo menos 6 letras."); return; }
+            if (pw.length < 6) { showError("linkEmailError", "A senha da administração precisa ter pelo menos 6 letras ou números. Pode usar a mesma senha do cadastro do aplicativo, se ela tiver 6 ou mais."); return; }
             showError("linkEmailError", null);
             linkEmailIdentity(email, pw).then(function () {
               $("linkEmailPassword").value = "";
@@ -5373,13 +5507,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               scheduleCloudSync();
               toast("Pronto: seu acesso agora é pelo e-mail " + email + ".");
             }).catch(function (err) {
-              if (err && err.message === "confirmar-email") {
-                showError("linkEmailError", "Confirme o e-mail que enviamos e toque de novo aqui para concluir.");
-              } else if (err && err.status) {
-                showError("linkEmailError", "E-mail ou senha errados, ou esse e-mail já tem conta com outra senha.");
-              } else {
-                showError("linkEmailError", "Sem internet agora. Tente de novo quando conectar.");
-              }
+              showError("linkEmailError", linkEmailErrorMessage(err, email));
             });
           });
         }
@@ -5470,6 +5598,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           sbSession: sbSession,
           isAdmin: cloudIsAdmin,
           refreshProfile: refreshCloudProfile,
+          linkEmailIdentity: linkEmailIdentity,
+          linkEmailErrorMessage: linkEmailErrorMessage,
           renderAdmin: function () { renderAdmin(loadData()); }
         };
 
