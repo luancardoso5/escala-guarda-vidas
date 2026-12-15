@@ -333,6 +333,12 @@
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
         border-radius: 8px; padding: 0.6rem 1rem; font-weight: 600;
       }
+      /* Seletor Guarda-vidas/Bombeiro Civil do painel de publicar: o tipo
+         escolhido fica bem destacado, senao parece que nao da pra clicar. */
+      .btn-outline.tipo-btn { min-height: 3rem; cursor: pointer; }
+      .btn-outline.tipo-btn[aria-pressed="true"] {
+        background: var(--accent-strong); border-color: var(--accent-strong); color: #fff;
+      }
       .uploads-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
       .uploads-list li { font-size: 0.9rem; }
       .upload-open {
@@ -589,7 +595,7 @@
            Ninguém cai aqui ao criar conta ou entrar: todo mundo abre direto
            na tela de Início, tenha escala carregada ou não. Esta página só
            abre quando a pessoa toca em “Carregar escala” (topo da Início,
-           cartão do próximo plantão, página Bombeiro, aviso de guardar o
+           cartão do próximo plantão, página Bombeiro Civil, aviso de guardar o
            arquivo ou “Editar nome, cidade e valor” do Perfil). Assim que a
            escala carrega, volta para a página principal. -->
       <div id="setupView" class="hidden">
@@ -636,8 +642,8 @@
           </button>
           <button type="button" class="scale-option" id="optBcBtn" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.6-1.6-3.8C15.6 7.4 15 9 14 9c.3-2.2-.6-4.4-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>
-            <span class="opt-title">Bombeiro</span>
-            <span class="opt-sub">Bombeiro comunitário, em PDF ou planilha</span>
+            <span class="opt-title">Bombeiro Civil</span>
+            <span class="opt-sub">Bombeiro Civil, em PDF ou planilha</span>
           </button>
         </div>
 
@@ -649,11 +655,11 @@
           <div id="uploadResult"></div>
         </section>
 
-        <section class="card setup-card hidden" id="bcUploadPanel" aria-label="Carregar escala de bombeiro em PDF ou planilha">
-          <h2>Bombeiro Comunitário</h2>
+        <section class="card setup-card hidden" id="bcUploadPanel" aria-label="Carregar escala de bombeiro civil em PDF ou planilha">
+          <h2>Bombeiro Civil</h2>
           <p class="desc" id="bcUploadDesc"></p>
-          <input type="file" id="bcPdfInput" accept=".pdf,.xls,.xlsx,.csv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hidden" aria-label="Escolher arquivo da escala de bombeiro comunitário, PDF ou planilha XLS/XLSX" />
-          <button type="button" class="btn-upload" id="bcUploadBtn">Enviar PDF ou planilha da escala de bombeiro</button>
+          <input type="file" id="bcPdfInput" accept=".pdf,.xls,.xlsx,.csv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hidden" aria-label="Escolher arquivo da escala de bombeiro civil, PDF ou planilha XLS/XLSX" />
+          <button type="button" class="btn-upload" id="bcUploadBtn">Enviar PDF ou planilha da escala de bombeiro civil</button>
           <div id="bcUploadResult"></div>
         </section>
 
@@ -692,7 +698,7 @@
 
           <section class="card" aria-label="Perguntar sobre a escala">
             <h2>Perguntar sobre a escala</h2>
-            <p class="desc" id="askDesc">Escreva com suas palavras, por exemplo: “quem está no posto dez hoje?” ou “quem está de bombeiro hoje?” — posto dez, P10 ou posto 10, o app entende do mesmo jeito, para qualquer posto, turno e dia das escalas carregadas.</p>
+            <p class="desc" id="askDesc">Escreva com suas palavras, por exemplo: “quem está no posto dez hoje?” ou “quem está de bombeiro civil hoje?” — posto dez, P10 ou posto 10, o app entende do mesmo jeito, para qualquer posto, turno e dia das escalas carregadas.</p>
             <form class="ask-form" id="askForm">
               <input class="input" id="askInput" type="text" autocomplete="off" placeholder="Ex.: quem está no posto 10 hoje?" aria-label="Sua pergunta sobre a escala" />
               <button type="submit" class="btn-ask">Perguntar</button>
@@ -702,7 +708,7 @@
               <button type="button" data-ask="Quem está no P10 amanhã?">Quem está no P10 amanhã?</button>
               <button type="button" data-ask="Quem trabalha comigo hoje?">Quem trabalha comigo hoje?</button>
               <button type="button" data-ask="Onde eu trabalho amanhã?">Onde eu trabalho amanhã?</button>
-              <button type="button" data-ask="Quem está de bombeiro hoje?">Quem está de bombeiro hoje?</button>
+              <button type="button" data-ask="Quem está de bombeiro civil hoje?">Quem está de bombeiro civil hoje?</button>
               <button type="button" data-ask="Quem está no turno da noite hoje?">Quem está no turno da noite hoje?</button>
             </div>
             <div class="ask-answer hidden" id="askAnswer" role="status" aria-live="polite"></div>
@@ -711,8 +717,8 @@
           <section class="card" aria-label="Avisos de plantão">
             <h2>Avisos de plantão</h2>
             <ul class="avisos-list">
-              <li><strong>Um dia antes, no fim da tarde (17h):</strong> “Amanhã você trabalha no Posto …” — ou, no plantão de bombeiro, “Amanhã você trabalha como bombeiro comunitário, turno …”</li>
-              <li><strong>No dia do plantão, às 6h da manhã:</strong> “Hoje você trabalha no Posto …” — ou, no plantão de bombeiro, “Hoje você trabalha como bombeiro comunitário, turno …”</li>
+              <li><strong>Um dia antes, no fim da tarde (17h):</strong> “Amanhã você trabalha no Posto …” — ou, no plantão de bombeiro civil, “Amanhã você trabalha como bombeiro civil, turno …”</li>
+              <li><strong>No dia do plantão, às 6h da manhã:</strong> “Hoje você trabalha no Posto …” — ou, no plantão de bombeiro civil, “Hoje você trabalha como bombeiro civil, turno …”</li>
             </ul>
             <div class="avisos-status">
               <span class="dot" id="notifyDot"></span>
@@ -729,7 +735,7 @@
         <div class="page hidden" id="pagePlantoes">
           <section class="list-section" aria-label="Todos os plantões" style="margin-top:0;">
             <h2 class="page-title" id="shiftsTitle"></h2>
-            <p class="page-desc">Um mês por vez, em ordem de data — guarda-vidas e bombeiro juntos. Em cada plantão aparece também quem trabalha com você naquele dia, no mesmo posto ou turno. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber fica na página inicial, separado por mês. Toque num plantão para marcar como trabalhado: ele fica verde.</p>
+            <p class="page-desc">Um mês por vez, em ordem de data — guarda-vidas e bombeiro civil juntos. Em cada plantão aparece também quem trabalha com você naquele dia, no mesmo posto ou turno. Use as setas para passar de um mês para o outro, entre os meses que têm plantões carregados. O total a receber fica na página inicial, separado por mês. Toque num plantão para marcar como trabalhado: ele fica verde.</p>
             <div id="shiftsContainer"></div>
             <button type="button" class="btn-dashed" id="manualToggleBtn">+ Adicionar um dia manualmente</button>
             <form id="manualForm" class="card manual-form hidden" style="margin-top:1rem;" novalidate>
@@ -754,13 +760,13 @@
           </section>
         </div>
 
-        <!-- ----- página: Bombeiro ----- -->
+        <!-- ----- página: Bombeiro Civil ----- -->
         <div class="page hidden" id="pageBombeiro">
-          <h2 class="page-title">Bombeiro Comunitário</h2>
-          <p class="page-desc">Seus plantões de bombeiro comunitário: <strong>D</strong> = dia, <strong>N</strong> = noite, <strong>I</strong> = inteira. Em cada plantão aparece também quem está com você no turno. Eles também aparecem junto com os de guarda-vidas na página Plantões e somam no total do mês.</p>
+          <h2 class="page-title">Bombeiro Civil</h2>
+          <p class="page-desc">Seus plantões de bombeiro civil: <strong>D</strong> = dia, <strong>N</strong> = noite, <strong>I</strong> = inteira. Em cada plantão aparece também quem está com você no turno. Eles também aparecem junto com os de guarda-vidas na página Plantões e somam no total do mês.</p>
           <div class="bc-summary" id="bcSummary"></div>
           <div id="bcShiftsContainer"></div>
-          <button type="button" class="btn-upload" id="bcLoadBtn" style="margin-top:1.25rem;">Carregar escala de bombeiro</button>
+          <button type="button" class="btn-upload" id="bcLoadBtn" style="margin-top:1.25rem;">Carregar escala de bombeiro civil</button>
         </div>
 
         <!-- ----- página: Perfil ----- -->
@@ -790,8 +796,8 @@
               <label class="field hidden" id="respCityField"><span>Cidade da escala</span>
                 <input class="input" id="respCityInput" type="text" autocomplete="off" /></label>
               <div class="row-btns" role="group" aria-label="Tipo de escala para publicar">
-                <button type="button" class="btn-outline" id="respTipoGvBtn" style="flex:1;" aria-pressed="true">Guarda-vidas</button>
-                <button type="button" class="btn-outline" id="respTipoBcBtn" style="flex:1;" aria-pressed="false">Bombeiro</button>
+                <button type="button" class="btn-outline tipo-btn" id="respTipoGvBtn" style="flex:1;" aria-pressed="true">Guarda-vidas</button>
+                <button type="button" class="btn-outline tipo-btn" id="respTipoBcBtn" style="flex:1;" aria-pressed="false">Bombeiro Civil</button>
               </div>
               <button type="button" class="btn-upload" id="respPublishBtn" style="margin-top:0.75rem;">Publicar escala da cidade</button>
               <input type="file" id="respFileInput" class="hidden" accept=".pdf,.xls,.xlsx,.csv,application/pdf" />
@@ -885,7 +891,7 @@
             </button>
             <button type="button" data-page="bombeiro">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.6-1.6-3.8C15.6 7.4 15 9 14 9c.3-2.2-.6-4.4-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>
-              Bombeiro
+              Bombeiro Civil
             </button>
             <button type="button" data-page="perfil">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
@@ -1717,10 +1723,10 @@ function parsePerguntaEscala(rawText, todayIso) {
   }
 
   /* --- o que a pessoa quer saber ---
-     A pergunta vale para as duas escalas: guarda-vidas (posto) e bombeiro
-     comunitário (turno D/N/I). “Bombeiros” no plural, “turno da noite”,
-     “quem está de plantão” e “quem trabalha comigo” num dia de bombeiro
-     têm que responder pela escala de bombeiro também, não só pela de
+     A pergunta vale para as duas escalas: guarda-vidas (posto) e bombeiro civil
+     comunitário (turno D/N/I). “Bombeiros Civis” no plural, “turno da noite”,
+     “quem está de plantão” e “quem trabalha comigo” num dia de bombeiro civil
+     têm que responder pela escala de bombeiro civil também, não só pela de
      guarda-vidas. */
   let turno = null;
   if (/\bINTEIRA\b/.test(norm) || /\bTURNO\s+(INTEIRO|I)\b/.test(norm))
@@ -1763,7 +1769,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            A  linhas = postos, colunas = dias, células = nomes
            A2 linhas = "posto - nome", colunas = dias, células = X (marca)
            B  linhas = pessoas, colunas = dias, células = posto (guarda-vidas)
-              ou letra de turno D/N/I (bombeiro)
+              ou letra de turno D/N/I (bombeiro civil)
            C  linhas = dias, colunas = postos, células = nomes
            C2 linhas = dias, colunas = pessoas, células = posto ou turno
 
@@ -2128,7 +2134,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               }
             })();
           } else {
-            /* ---- B bombeiro: linhas = pessoas, células = D/N/I ---- */
+            /* ---- B bombeiro civil: linhas = pessoas, células = D/N/I ---- */
             (function () {
               var nameLabels = 0, turnoCells = 0, targetFound = false;
               var roster = [], shifts = [], seenShift = {};
@@ -2273,7 +2279,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               }
             })();
           } else {
-            /* ---- C bombeiro: colunas = pessoas, células = D/N/I ---- */
+            /* ---- C bombeiro civil: colunas = pessoas, células = D/N/I ---- */
             (function () {
               var nameCols = [], turnoCells = 0, targetFound = false;
               var roster = [], shifts = [], seenShift = {};
@@ -2535,7 +2541,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (Array.isArray(u.uploads)) d.uploads = u.uploads;
           if (u.notified && typeof u.notified === "object") d.notified = u.notified;
           /* Escala inteira guardada a cada PDF: quem está em cada posto/dia
-             (roster) e quem está de bombeiro em cada dia/turno (bcRoster).
+             (roster) e quem está de bombeiro civil em cada dia/turno (bcRoster).
              É o que a caixa de perguntas consulta. */
           if (Array.isArray(u.roster)) {
             d.roster = u.roster.filter(function (r) {
@@ -2880,7 +2886,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (/^\d{1,3}$/.test(raw)) return "Posto " + Number(raw);
           return /posto/i.test(raw) ? raw : "Posto " + raw;
         }
-        /* ---------- tipos de plantão: guarda-vidas (gv) e bombeiro comunitário (bc) ---------- */
+        /* ---------- tipos de plantão: guarda-vidas (gv) e bombeiro civil (bc) ---------- */
         function shiftTipo(s) { return s && s.tipo === "bc" ? "bc" : "gv"; }
         function turnoNome(t) { return t === "I" ? "Inteira" : t === "N" ? "Noite" : "Dia"; }
         function bcTurnoCents(t) { return t === "I" ? 25000 : 12500; }
@@ -2892,7 +2898,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         }
         function shiftPlace(s) {
           return shiftTipo(s) === "bc"
-            ? "Bombeiro comunitário · turno " + turnoNome(s.turno)
+            ? "Bombeiro Civil · turno " + turnoNome(s.turno)
             : postoLabel(s.posto);
         }
         function esc(s) {
@@ -2938,7 +2944,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         }
         /* Todos os plantões carregados, de todos os meses, em ordem cronológica.
            A lista NÃO filtra pelo mês do cartão de total — guarda-vidas e
-           bombeiro aparecem juntos, até o último dia da última escala. */
+           bombeiro civil aparecem juntos, até o último dia da última escala. */
         function allShifts(user) {
           return (user.shifts || []).slice().sort(function (a, b) {
             return a.date.localeCompare(b.date) ||
@@ -3011,7 +3017,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           return label + " · em " + d + " dias";
         }
         /* Quem trabalha com a pessoa num plantão: os outros nomes do mesmo
-           posto naquele dia (guarda-vidas) e os do mesmo turno (bombeiro —
+           posto naquele dia (guarda-vidas) e os do mesmo turno (bombeiro civil —
            quem está de inteira trabalha com o turno do dia e com o da
            noite). Mesma conta da pergunta “quem trabalha comigo hoje?”, usada
            no cartão do topo da página inicial e em cada plantão da lista.
@@ -3059,7 +3065,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             var label;
             if (shiftTipo(s) === "bc") {
               label = dayShifts.length > 1
-                ? "Com você no bombeiro, turno " + turnoNome(s.turno).toLowerCase() + ":"
+                ? "Com você no bombeiro civil, turno " + turnoNome(s.turno).toLowerCase() + ":"
                 : "Com você nesse turno:";
             } else {
               label = dayShifts.length > 1
@@ -3077,7 +3083,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 (shiftTipo(s) === "bc" ? " nesse turno" : " nesse posto") + " nesse dia.</p>";
             } else {
               body = '<p class="mates-note">Para ver os nomes aqui, carregue o arquivo da escala' +
-                (shiftTipo(s) === "bc" ? " de bombeiro" : "") +
+                (shiftTipo(s) === "bc" ? " de bombeiro civil" : "") +
                 " desse mês de novo, uma vez só.</p>";
             }
             return '<div class="mates-group"><p class="mates-label">' + esc(label) + "</p>" + body + "</div>";
@@ -3085,7 +3091,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           return '<div class="mates">' + groups.join("") + "</div>";
         }
         /* Linha “Com você: …” de cada plantão da lista (páginas Plantões e
-           Bombeiro). Quando os nomes daquele dia não estão guardados, a
+           Bombeiro Civil). Quando os nomes daquele dia não estão guardados, a
            linha some e a lista mostra um aviso só, no topo dela. */
         function shiftMatesHtml(user, s, mates) {
           mates = mates || shiftMates(user, s);
@@ -3147,7 +3153,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           box.innerHTML =
             '<p class="kicker">Próximo plantão</p>' +
             '<p class="big">Nenhuma escala carregada</p>' +
-            '<p class="when">Carregue o arquivo da escala de guarda-vidas ou da de bombeiro e seus plantões aparecem aqui.</p>' +
+            '<p class="when">Carregue o arquivo da escala de guarda-vidas ou da de bombeiro civil e seus plantões aparecem aqui.</p>' +
             '<button type="button" class="btn-hero" data-open-setup="gv">Carregar escala</button>';
         }
 
@@ -3169,10 +3175,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             $("totalSub").innerHTML =
               shifts.length + " plantões · " + workedTxt +
               "<br>Guarda-Vidas: " + gvCount + (gvCount === 1 ? " dia" : " dias") + " · " + esc(fmtBRL(gvTotal)) +
-              "<br>Bombeiro Comunitário: " + bcCount + (bcCount === 1 ? " plantão" : " plantões") + " · " + esc(fmtBRL(bcTotal));
+              "<br>Bombeiro Civil: " + bcCount + (bcCount === 1 ? " plantão" : " plantões") + " · " + esc(fmtBRL(bcTotal));
           } else if (bcCount > 0) {
             $("totalSub").innerHTML =
-              bcCount + (bcCount === 1 ? " plantão" : " plantões") + " de bombeiro · " + workedTxt +
+              bcCount + (bcCount === 1 ? " plantão" : " plantões") + " de bombeiro civil · " + workedTxt +
               "<br>Inteira (I): " + esc(fmtBRL(25000)) + " · Dia (D) e Noite (N): " + esc(fmtBRL(12500));
           } else {
             $("totalSub").innerHTML =
@@ -3200,18 +3206,18 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (!el) return;
           if (!user.scheduleName) {
             el.innerHTML =
-              "Preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o arquivo da escala de bombeiro, em PDF ou planilha (XLS/XLSX) — o app procura esse nome nas linhas da tabela.";
+              "Preencha no passo 1, aqui em cima, o seu <strong>nome como está na escala</strong> e toque em Salvar. Depois envie o arquivo da escala de bombeiro civil, em PDF ou planilha (XLS/XLSX) — o app procura esse nome nas linhas da tabela.";
             return;
           }
           var bcOld = (user.bcRoster || []).length === 0 &&
             (user.uploads || []).some(function (u) { return u.tipo === "bc"; });
           el.innerHTML =
-            "Envie o PDF ou a planilha (XLS/XLSX) da escala de bombeiro comunitário (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
+            "Envie o PDF ou a planilha (XLS/XLSX) da escala de bombeiro civil (a do plano mensal de emprego). O app procura por <strong>" + esc(user.scheduleName) + "</strong> " +
             "e marca os dias da tabela: <strong>D</strong> = dia (" + esc(fmtBRL(12500)) + "), <strong>N</strong> = noite (" + esc(fmtBRL(12500)) + ") e <strong>I</strong> = inteira (" + esc(fmtBRL(25000)) + "). " +
-            "Os plantões de bombeiro aparecem na página Bombeiro e também junto com os de guarda-vidas na página Plantões, somando no total do mês. Se carregar outra escala de bombeiro do mesmo mês, só entram os dias novos, sem duplicar." +
+            "Os plantões de bombeiro civil aparecem na página Bombeiro Civil e também junto com os de guarda-vidas na página Plantões, somando no total do mês. Se carregar outra escala de bombeiro civil do mesmo mês, só entram os dias novos, sem duplicar." +
             (bcOld
-              ? " <strong>Sua escala de bombeiro foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros: envie o arquivo de bombeiro de novo, uma vez só, para poder perguntar na página inicial quem está de bombeiro em cada dia e turno."
-              : " Depois de carregar, dá para perguntar na página inicial quem está de bombeiro em qualquer dia e turno dela.");
+              ? " <strong>Sua escala de bombeiro civil foi carregada antes da caixa de perguntas</strong>, então o app guardou só os seus plantões, sem os nomes dos outros bombeiros civis: envie o arquivo de bombeiro civil de novo, uma vez só, para poder perguntar na página inicial quem está de bombeiro civil em cada dia e turno."
+              : " Depois de carregar, dá para perguntar na página inicial quem está de bombeiro civil em qualquer dia e turno dela.");
         }
 
         function shiftRowHtml(user, s) {
@@ -3220,9 +3226,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var title = isBc ? "Turno " + turnoNome(s.turno) + " (" + s.turno + ")" : postoLabel(s.posto);
           var subline = dayLabel(s.date) + (dt.getFullYear() !== new Date().getFullYear() ? " de " + dt.getFullYear() : "") + (isBc ? " · " + fmtBRL(shiftCents(user, s)) : "");
           var badge = isBc
-            ? '<span class="badge bc">Bombeiro</span>'
+            ? '<span class="badge bc">Bombeiro Civil</span>'
             : '<span class="badge gv">Guarda-Vidas</span>';
-          var where = isBc ? "bombeiro comunitário, turno " + turnoNome(s.turno) : postoLabel(s.posto);
+          var where = isBc ? "bombeiro civil, turno " + turnoNome(s.turno) : postoLabel(s.posto);
           var mates = shiftMates(user, s);
           var matesAria = mates.nomes.length > 0
             ? ", com " + mates.nomes.join(", ")
@@ -3272,16 +3278,16 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var bc = allShifts(user).filter(function (s) { return shiftTipo(s) === "bc"; });
           if (bc.length === 0) {
             summary.innerHTML = "";
-            box.innerHTML = '<p class="empty-box">Nenhum plantão de bombeiro carregado ainda. Se você também é bombeiro comunitário, carregue o arquivo da escala de bombeiro aqui embaixo — os plantões entram nesta página e somam no total do mês.</p>';
+            box.innerHTML = '<p class="empty-box">Nenhum plantão de bombeiro civil carregado ainda. Se você também é bombeiro civil, carregue o arquivo da escala de bombeiro civil aqui embaixo — os plantões entram nesta página e somam no total do mês.</p>';
             return;
           }
           var today = todayISO();
           var next = bc.filter(function (s) { return s.date >= today; })[0];
           var totalBc = bc.reduce(function (acc, s) { return acc + shiftCents(user, s); }, 0);
           summary.innerHTML =
-            '<span class="stat"><strong>' + bc.length + "</strong>" + (bc.length === 1 ? "plantão de bombeiro" : "plantões de bombeiro") + "</span>" +
+            '<span class="stat"><strong>' + bc.length + "</strong>" + (bc.length === 1 ? "plantão de bombeiro civil" : "plantões de bombeiro civil") + "</span>" +
             '<span class="stat"><strong>' + (next ? esc(dayLabel(next.date).replace(/,.*/, "")) + ", " + parseLocalDate(next.date).getDate() + "/" + pad2(parseLocalDate(next.date).getMonth() + 1) : "—") + "</strong>próximo plantão</span>" +
-            '<span class="stat"><strong>' + esc(fmtBRL(totalBc)) + "</strong>total de bombeiro</span>";
+            '<span class="stat"><strong>' + esc(fmtBRL(totalBc)) + "</strong>total de bombeiro civil</span>";
           var html = matesUnknownNoteHtml(user, bc) + '<ul class="shifts">';
           var lastMonth = null;
           bc.forEach(function (s) {
@@ -3319,7 +3325,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function refreshSetupChrome(user) {
           var intro = $("setupIntro");
           if (!intro) return;
-          intro.textContent = "Confira seu nome como está na escala e escolha qual escala você quer carregar: guarda-vidas ou bombeiro. Assim que a escala carregar, você volta para a tela de Início com tudo atualizado.";
+          intro.textContent = "Confira seu nome como está na escala e escolha qual escala você quer carregar: guarda-vidas ou bombeiro civil. Assim que a escala carregar, você volta para a tela de Início com tudo atualizado.";
         }
 
         function renderUploads(user) {
@@ -3335,7 +3341,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             var meta = "Mês não identificado";
             if (u.mesReferencia) {
               var p = u.mesReferencia.split("-");
-              meta = (u.tipo === "bc" ? "Escala de bombeiro de " : "Escala de ") + MONTHS[Number(p[1]) - 1] + "/" + p[0];
+              meta = (u.tipo === "bc" ? "Escala de bombeiro civil de " : "Escala de ") + MONTHS[Number(p[1]) - 1] + "/" + p[0];
             }
             if (u.count != null) meta += " · " + u.count + (u.count === 1 ? " plantão seu" : " plantões seus");
             return '<li><button type="button" class="upload-open" data-open-upload="' + idx + '" aria-label="Abrir a escala ' + esc(u.fileName || "") + '">' +
@@ -3349,7 +3355,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         /* ---------- abrir a escala carregada ----------
            Tocar numa escala da lista abre a escala inteira aqui dentro do
            aplicativo: os dias dela em botões e, para o dia escolhido, quem
-           está em cada posto (guarda-vidas) ou em cada turno (bombeiro),
+           está em cada posto (guarda-vidas) ou em cada turno (bombeiro civil),
            com o nome da própria pessoa destacado. Os dados são os que o
            app guardou ao ler o PDF (roster/bcRoster). Escala carregada
            antes de o app guardar a escala inteira não tem os nomes dos
@@ -3442,7 +3448,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var box = $("scaleViewContent");
           if (!u || !box) return;
           var isBc = u.tipo === "bc";
-          var title = isBc ? "Escala de Bombeiro" : "Escala de Guarda-Vidas";
+          var title = isBc ? "Escala de Bombeiro Civil" : "Escala de Guarda-Vidas";
           var entries0 = uploadEntries(user, u);
           var multiMonth = scaleMonths(entries0.map(function (r) { return r.date; })).length > 1;
           if (u.mesReferencia && !multiMonth) {
@@ -3530,7 +3536,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            mostra a notificação é o service worker
            (registration.showNotification). Agora o app registra o service
            worker (sw.js na raiz do site; se não estiver lá, usa
-           data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjkiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK) e mostra os avisos por ele, com o construtor só
+           data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjExIjsKdmFyIEFQUF9TSEVMTCA9IFsiLi8iLCAiLi9pbmRleC5odG1sIiwgIi4vbWFuaWZlc3Qud2VibWFuaWZlc3QiLCAiLi9pY29uLTE5Mi5wbmciLCAiLi9pY29uLTUxMi5wbmciXTsKCmZ1bmN0aW9uIGFwcFVybCgpIHsKICB2YXIgc2NvcGUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKICAvKiBTZSBvIHNlcnZpY2Ugd29ya2VyIGVzdGl2ZXIgZW0gYXNzZXRzLyAocmVzZXJ2YSksIG8gYXBwIGZpY2EgdW0gbsOtdmVsIGFjaW1hLiAqLwogIGlmICgvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpKSByZXR1cm4gc2NvcGUuc2xpY2UoMCwgLSJhc3NldHMvIi5sZW5ndGgpOwogIHJldHVybiBzY29wZTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpCiAgICAgIC50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyByZXR1cm4gY2FjaGUuYWRkQWxsKEFQUF9TSEVMTCkuY2F0Y2goZnVuY3Rpb24gKCkge30pOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBjaGVja0R1ZUFsZXJ0cygpOyB9KQogICk7Cn0pOwoKLyogUMOhZ2luYTogcmVkZSBwcmltZWlybyAocGFyYSBudW5jYSBhYnJpciB1bWEgdmVyc8OjbyB2ZWxoYSBkbyBhcHApLAogICBndWFyZGFuZG8gdW1hIGPDs3BpYSBwYXJhIGFicmlyIHNlbSBpbnRlcm5ldC4gQXJxdWl2b3MgZG8gYXBwOgogICBjw7NwaWEgZ3VhcmRhZGEgcHJpbWVpcm8sIHJlZGUgY29tbyByZXNlcnZhLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIikudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7CgovKiAtLS0tLS0tLS0tIGF2aXNvcyBkZSBwbGFudMOjbyBlbSBzZWd1bmRvIHBsYW5vIC0tLS0tLS0tLS0gKi8KZnVuY3Rpb24gaWRiT3BlbigpIHsKICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgIHRyeSB7CiAgICAgIHZhciByZXEgPSBpbmRleGVkREIub3BlbigiZWd2LWFsZXJ0YXMiLCAxKTsKICAgICAgcmVxLm9udXBncmFkZW5lZWRlZCA9IGZ1bmN0aW9uICgpIHsgcmVxLnJlc3VsdC5jcmVhdGVPYmplY3RTdG9yZSgia3YiKTsgfTsKICAgICAgcmVxLm9uc3VjY2VzcyA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShyZXEucmVzdWx0KTsgfTsKICAgICAgcmVxLm9uZXJyb3IgPSBmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH07CiAgICB9IGNhdGNoIChlKSB7IHJlc29sdmUobnVsbCk7IH0KICB9KTsKfQpmdW5jdGlvbiBpZGJHZXRBbGVydHMoKSB7CiAgcmV0dXJuIGlkYk9wZW4oKS50aGVuKGZ1bmN0aW9uIChkYikgewogICAgaWYgKCFkYikgcmV0dXJuIFtdOwogICAgcmV0dXJuIG5ldyBQcm9taXNlKGZ1bmN0aW9uIChyZXNvbHZlKSB7CiAgICAgIHRyeSB7CiAgICAgICAgdmFyIHJlcSA9IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkb25seSIpLm9iamVjdFN0b3JlKCJrdiIpLmdldCgiYWxlcnRzIik7CiAgICAgICAgcmVxLm9uc3VjY2VzcyA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShBcnJheS5pc0FycmF5KHJlcS5yZXN1bHQpID8gcmVxLnJlc3VsdCA6IFtdKTsgfTsKICAgICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShbXSk7IH07CiAgICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShbXSk7IH0KICAgIH0pOwogIH0pOwp9CmZ1bmN0aW9uIGlkYlB1dEFsZXJ0cyhhbGVydHMpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm47CiAgICB0cnkgeyBkYi50cmFuc2FjdGlvbigia3YiLCAicmVhZHdyaXRlIikub2JqZWN0U3RvcmUoImt2IikucHV0KGFsZXJ0cywgImFsZXJ0cyIpOyB9IGNhdGNoIChlKSB7fQogIH0pOwp9CgovKiBNb3N0cmEgb3MgYXZpc29zIHZlbmNpZG9zIGUgYWluZGEgdsOhbGlkb3MgKHbDqXNwZXJhIDE3aCwgZGlhIDZoKSBlCiAgIG1hcmNhIGNhZGEgdW0gY29tbyBtb3N0cmFkbyBzw7MgZGVwb2lzIGRlIGFwYXJlY2VyIGRlIHZlcmRhZGUuICovCmZ1bmN0aW9uIGNoZWNrRHVlQWxlcnRzKCkgewogIGlmICghc2VsZi5yZWdpc3RyYXRpb24gfHwgdHlwZW9mIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24gIT09ICJmdW5jdGlvbiIpIHsKICAgIHJldHVybiBQcm9taXNlLnJlc29sdmUoKTsKICB9CiAgcmV0dXJuIGlkYkdldEFsZXJ0cygpLnRoZW4oZnVuY3Rpb24gKGFsZXJ0cykgewogICAgdmFyIG5vdyA9IERhdGUubm93KCk7CiAgICB2YXIgZHVlID0gYWxlcnRzLmZpbHRlcihmdW5jdGlvbiAoYSkgewogICAgICByZXR1cm4gYSAmJiAhYS5zaG93biAmJiBhLmF0IDw9IG5vdyAmJiBub3cgPD0gYS52YWxpZFVudGlsOwogICAgfSk7CiAgICBpZiAoIWR1ZS5sZW5ndGgpIHJldHVybjsKICAgIHZhciBjaGFpbiA9IFByb21pc2UucmVzb2x2ZSgpOwogICAgZHVlLmZvckVhY2goZnVuY3Rpb24gKGEpIHsKICAgICAgY2hhaW4gPSBjaGFpbi50aGVuKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbihhLnRpdGxlLCB7CiAgICAgICAgICBib2R5OiBhLmJvZHksCiAgICAgICAgICB0YWc6IGEua2V5LAogICAgICAgICAgaWNvbjogImljb24tMTkyLnBuZyIsCiAgICAgICAgICBiYWRnZTogImljb24tMTkyLnBuZyIsCiAgICAgICAgICBkYXRhOiB7IHVybDogYXBwVXJsKCkgfQogICAgICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyBhLnNob3duID0gdHJ1ZTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICB9KTsKICAgIH0pOwogICAgcmV0dXJuIGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gaWRiUHV0QWxlcnRzKGFsZXJ0cyk7IH0pOwogIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwZXJpb2RpY3N5bmMiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQudGFnID09PSAiZWd2LWFsZXJ0YXMiKSBldmVudC53YWl0VW50aWwoY2hlY2tEdWVBbGVydHMoKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJtZXNzYWdlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiZWd2LWNoZWNrLWFsZXJ0cyIpIHsKICAgIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKICB9Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJub3RpZmljYXRpb25jbGljayIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fCBhcHBVcmwoKTsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAid2luZG93IiwgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgY2xpZW50cy5sZW5ndGg7IGkrKykgewogICAgICAgIGlmICgiZm9jdXMiIGluIGNsaWVudHNbaV0pIHJldHVybiBjbGllbnRzW2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==) e mostra os avisos por ele, com o construtor só
            como reserva para computador. E um aviso só é marcado como
            enviado depois que ele realmente aparece — antes, a falha
            silenciosa marcava como enviado e ele nunca tentava de novo.
@@ -3572,7 +3578,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           if (swPromise) return swPromise;
           if (!("serviceWorker" in navigator)) { swPromise = Promise.resolve(null); return swPromise; }
           swPromise = navigator.serviceWorker.register("sw.js")
-            .catch(function () { return navigator.serviceWorker.register("data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjkiOwp2YXIgQVBQX1NIRUxMID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwoKZnVuY3Rpb24gYXBwVXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIC8qIFNlIG8gc2VydmljZSB3b3JrZXIgZXN0aXZlciBlbSBhc3NldHMvIChyZXNlcnZhKSwgbyBhcHAgZmljYSB1bSBuw612ZWwgYWNpbWEuICovCiAgaWYgKC9cL2Fzc2V0c1wvJC8udGVzdChzY29wZSkpIHJldHVybiBzY29wZS5zbGljZSgwLCAtImFzc2V0cy8iLmxlbmd0aCk7CiAgcmV0dXJuIHNjb3BlOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoQVBQX1NIRUxMKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNoZWNrRHVlQWxlcnRzKCk7IH0pCiAgKTsKfSk7CgovKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChwYXJhIG51bmNhIGFicmlyIHVtYSB2ZXJzw6NvIHZlbGhhIGRvIGFwcCksCiAgIGd1YXJkYW5kbyB1bWEgY8OzcGlhIHBhcmEgYWJyaXIgc2VtIGludGVybmV0LiBBcnF1aXZvcyBkbyBhcHA6CiAgIGPDs3BpYSBndWFyZGFkYSBwcmltZWlybywgcmVkZSBjb21vIHJlc2VydmEuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuL2luZGV4Lmh0bWwiKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsKCi8qIC0tLS0tLS0tLS0gYXZpc29zIGRlIHBsYW50w6NvIGVtIHNlZ3VuZG8gcGxhbm8gLS0tLS0tLS0tLSAqLwpmdW5jdGlvbiBpZGJPcGVuKCkgewogIHJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgdHJ5IHsKICAgICAgdmFyIHJlcSA9IGluZGV4ZWREQi5vcGVuKCJlZ3YtYWxlcnRhcyIsIDEpOwogICAgICByZXEub251cGdyYWRlbmVlZGVkID0gZnVuY3Rpb24gKCkgeyByZXEucmVzdWx0LmNyZWF0ZU9iamVjdFN0b3JlKCJrdiIpOyB9OwogICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKHJlcS5yZXN1bHQpOyB9OwogICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfTsKICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShudWxsKTsgfQogIH0pOwp9CmZ1bmN0aW9uIGlkYkdldEFsZXJ0cygpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm4gW107CiAgICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgcmVxID0gZGIudHJhbnNhY3Rpb24oImt2IiwgInJlYWRvbmx5Iikub2JqZWN0U3RvcmUoImt2IikuZ2V0KCJhbGVydHMiKTsKICAgICAgICByZXEub25zdWNjZXNzID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKEFycmF5LmlzQXJyYXkocmVxLnJlc3VsdCkgPyByZXEucmVzdWx0IDogW10pOyB9OwogICAgICAgIHJlcS5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyByZXNvbHZlKFtdKTsgfTsKICAgICAgfSBjYXRjaCAoZSkgeyByZXNvbHZlKFtdKTsgfQogICAgfSk7CiAgfSk7Cn0KZnVuY3Rpb24gaWRiUHV0QWxlcnRzKGFsZXJ0cykgewogIHJldHVybiBpZGJPcGVuKCkudGhlbihmdW5jdGlvbiAoZGIpIHsKICAgIGlmICghZGIpIHJldHVybjsKICAgIHRyeSB7IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkd3JpdGUiKS5vYmplY3RTdG9yZSgia3YiKS5wdXQoYWxlcnRzLCAiYWxlcnRzIik7IH0gY2F0Y2ggKGUpIHt9CiAgfSk7Cn0KCi8qIE1vc3RyYSBvcyBhdmlzb3MgdmVuY2lkb3MgZSBhaW5kYSB2w6FsaWRvcyAodsOpc3BlcmEgMTdoLCBkaWEgNmgpIGUKICAgbWFyY2EgY2FkYSB1bSBjb21vIG1vc3RyYWRvIHPDsyBkZXBvaXMgZGUgYXBhcmVjZXIgZGUgdmVyZGFkZS4gKi8KZnVuY3Rpb24gY2hlY2tEdWVBbGVydHMoKSB7CiAgaWYgKCFzZWxmLnJlZ2lzdHJhdGlvbiB8fCB0eXBlb2Ygc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbiAhPT0gImZ1bmN0aW9uIikgewogICAgcmV0dXJuIFByb21pc2UucmVzb2x2ZSgpOwogIH0KICByZXR1cm4gaWRiR2V0QWxlcnRzKCkudGhlbihmdW5jdGlvbiAoYWxlcnRzKSB7CiAgICB2YXIgbm93ID0gRGF0ZS5ub3coKTsKICAgIHZhciBkdWUgPSBhbGVydHMuZmlsdGVyKGZ1bmN0aW9uIChhKSB7CiAgICAgIHJldHVybiBhICYmICFhLnNob3duICYmIGEuYXQgPD0gbm93ICYmIG5vdyA8PSBhLnZhbGlkVW50aWw7CiAgICB9KTsKICAgIGlmICghZHVlLmxlbmd0aCkgcmV0dXJuOwogICAgdmFyIGNoYWluID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgICBkdWUuZm9yRWFjaChmdW5jdGlvbiAoYSkgewogICAgICBjaGFpbiA9IGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKGEudGl0bGUsIHsKICAgICAgICAgIGJvZHk6IGEuYm9keSwKICAgICAgICAgIHRhZzogYS5rZXksCiAgICAgICAgICBpY29uOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGJhZGdlOiAiaWNvbi0xOTIucG5nIiwKICAgICAgICAgIGRhdGE6IHsgdXJsOiBhcHBVcmwoKSB9CiAgICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IGEuc2hvd24gPSB0cnVlOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gY2hhaW4udGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBpZGJQdXRBbGVydHMoYWxlcnRzKTsgfSk7CiAgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInBlcmlvZGljc3luYyIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC50YWcgPT09ICJlZ3YtYWxlcnRhcyIpIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJlZ3YtY2hlY2stYWxlcnRzIikgewogICAgZXZlbnQud2FpdFVudGlsKGNoZWNrRHVlQWxlcnRzKCkpOwogIH0KfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8IGFwcFVybCgpOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKCJmb2N1cyIgaW4gY2xpZW50c1tpXSkgcmV0dXJuIGNsaWVudHNbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK"); })
+            .catch(function () { return navigator.serviceWorker.register("data:application/javascript;base64,LyogRXNjYWxhIEd1YXJkYS1WaWRhcyDigJQgc2VydmljZSB3b3JrZXIuCiAgIFB1YmxpY2HDp8OjbzogZXN0ZSBhcnF1aXZvIHZhaSBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbAogICAoc3cuanMpLCBqdW50byBkZSBtYW5pZmVzdC53ZWJtYW5pZmVzdCwgaWNvbi0xOTIucG5nIGUgaWNvbi01MTIucG5nLgogICBFbGUgZmF6IHRyw6pzIGNvaXNhczoKICAgMS4gTW9zdHJhIGFzIG5vdGlmaWNhw6fDtWVzIGRlIHBsYW50w6NvIChubyBBbmRyb2lkLCBzw7MgbyBzZXJ2aWNlIHdvcmtlcgogICAgICBjb25zZWd1ZSBtb3N0cmFyIG5vdGlmaWNhw6fDo28g4oCUIGVyYSBwb3IgaXNzbyBxdWUgb3MgYXZpc29zIG7Do28KICAgICAgY2hlZ2F2YW0gbWVzbW8gY29tIGEgcGVybWlzc8OjbyBhY2VpdGEpLgogICAyLiBEZWl4YSBhIHDDoWdpbmEgaW5zdGFsw6F2ZWwgY29tbyBhcGxpY2F0aXZvIGUgYWJyaW5kbyBzZW0gaW50ZXJuZXQuCiAgIDMuIFF1YW5kbyBvIG5hdmVnYWRvciByb2RhIGEgdGFyZWZhIHBlcmnDs2RpY2EgZW0gc2VndW5kbyBwbGFubywKICAgICAgY29uZmVyZSBhIGxpc3RhIGRlIGF2aXNvcyBndWFyZGFkYSBwZWxvIGFwcCAoSW5kZXhlZERCKSBlIGF2aXNhCiAgICAgIGRvcyBwbGFudMO1ZXMgbWVzbW8gY29tIG8gYXBwIGZlY2hhZG8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJlZ3YtY2FjaGUtdjExIjsKdmFyIEFQUF9TSEVMTCA9IFsiLi8iLCAiLi9pbmRleC5odG1sIiwgIi4vbWFuaWZlc3Qud2VibWFuaWZlc3QiLCAiLi9pY29uLTE5Mi5wbmciLCAiLi9pY29uLTUxMi5wbmciXTsKCmZ1bmN0aW9uIGFwcFVybCgpIHsKICB2YXIgc2NvcGUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKICAvKiBTZSBvIHNlcnZpY2Ugd29ya2VyIGVzdGl2ZXIgZW0gYXNzZXRzLyAocmVzZXJ2YSksIG8gYXBwIGZpY2EgdW0gbsOtdmVsIGFjaW1hLiAqLwogIGlmICgvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpKSByZXR1cm4gc2NvcGUuc2xpY2UoMCwgLSJhc3NldHMvIi5sZW5ndGgpOwogIHJldHVybiBzY29wZTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpCiAgICAgIC50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyByZXR1cm4gY2FjaGUuYWRkQWxsKEFQUF9TSEVMTCkuY2F0Y2goZnVuY3Rpb24gKCkge30pOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBjaGVja0R1ZUFsZXJ0cygpOyB9KQogICk7Cn0pOwoKLyogUMOhZ2luYTogcmVkZSBwcmltZWlybyAocGFyYSBudW5jYSBhYnJpciB1bWEgdmVyc8OjbyB2ZWxoYSBkbyBhcHApLAogICBndWFyZGFuZG8gdW1hIGPDs3BpYSBwYXJhIGFicmlyIHNlbSBpbnRlcm5ldC4gQXJxdWl2b3MgZG8gYXBwOgogICBjw7NwaWEgZ3VhcmRhZGEgcHJpbWVpcm8sIHJlZGUgY29tbyByZXNlcnZhLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIikudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7CgovKiAtLS0tLS0tLS0tIGF2aXNvcyBkZSBwbGFudMOjbyBlbSBzZWd1bmRvIHBsYW5vIC0tLS0tLS0tLS0gKi8KZnVuY3Rpb24gaWRiT3BlbigpIHsKICByZXR1cm4gbmV3IFByb21pc2UoZnVuY3Rpb24gKHJlc29sdmUpIHsKICAgIHRyeSB7CiAgICAgIHZhciByZXEgPSBpbmRleGVkREIub3BlbigiZWd2LWFsZXJ0YXMiLCAxKTsKICAgICAgcmVxLm9udXBncmFkZW5lZWRlZCA9IGZ1bmN0aW9uICgpIHsgcmVxLnJlc3VsdC5jcmVhdGVPYmplY3RTdG9yZSgia3YiKTsgfTsKICAgICAgcmVxLm9uc3VjY2VzcyA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShyZXEucmVzdWx0KTsgfTsKICAgICAgcmVxLm9uZXJyb3IgPSBmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH07CiAgICB9IGNhdGNoIChlKSB7IHJlc29sdmUobnVsbCk7IH0KICB9KTsKfQpmdW5jdGlvbiBpZGJHZXRBbGVydHMoKSB7CiAgcmV0dXJuIGlkYk9wZW4oKS50aGVuKGZ1bmN0aW9uIChkYikgewogICAgaWYgKCFkYikgcmV0dXJuIFtdOwogICAgcmV0dXJuIG5ldyBQcm9taXNlKGZ1bmN0aW9uIChyZXNvbHZlKSB7CiAgICAgIHRyeSB7CiAgICAgICAgdmFyIHJlcSA9IGRiLnRyYW5zYWN0aW9uKCJrdiIsICJyZWFkb25seSIpLm9iamVjdFN0b3JlKCJrdiIpLmdldCgiYWxlcnRzIik7CiAgICAgICAgcmVxLm9uc3VjY2VzcyA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShBcnJheS5pc0FycmF5KHJlcS5yZXN1bHQpID8gcmVxLnJlc3VsdCA6IFtdKTsgfTsKICAgICAgICByZXEub25lcnJvciA9IGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShbXSk7IH07CiAgICAgIH0gY2F0Y2ggKGUpIHsgcmVzb2x2ZShbXSk7IH0KICAgIH0pOwogIH0pOwp9CmZ1bmN0aW9uIGlkYlB1dEFsZXJ0cyhhbGVydHMpIHsKICByZXR1cm4gaWRiT3BlbigpLnRoZW4oZnVuY3Rpb24gKGRiKSB7CiAgICBpZiAoIWRiKSByZXR1cm47CiAgICB0cnkgeyBkYi50cmFuc2FjdGlvbigia3YiLCAicmVhZHdyaXRlIikub2JqZWN0U3RvcmUoImt2IikucHV0KGFsZXJ0cywgImFsZXJ0cyIpOyB9IGNhdGNoIChlKSB7fQogIH0pOwp9CgovKiBNb3N0cmEgb3MgYXZpc29zIHZlbmNpZG9zIGUgYWluZGEgdsOhbGlkb3MgKHbDqXNwZXJhIDE3aCwgZGlhIDZoKSBlCiAgIG1hcmNhIGNhZGEgdW0gY29tbyBtb3N0cmFkbyBzw7MgZGVwb2lzIGRlIGFwYXJlY2VyIGRlIHZlcmRhZGUuICovCmZ1bmN0aW9uIGNoZWNrRHVlQWxlcnRzKCkgewogIGlmICghc2VsZi5yZWdpc3RyYXRpb24gfHwgdHlwZW9mIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24gIT09ICJmdW5jdGlvbiIpIHsKICAgIHJldHVybiBQcm9taXNlLnJlc29sdmUoKTsKICB9CiAgcmV0dXJuIGlkYkdldEFsZXJ0cygpLnRoZW4oZnVuY3Rpb24gKGFsZXJ0cykgewogICAgdmFyIG5vdyA9IERhdGUubm93KCk7CiAgICB2YXIgZHVlID0gYWxlcnRzLmZpbHRlcihmdW5jdGlvbiAoYSkgewogICAgICByZXR1cm4gYSAmJiAhYS5zaG93biAmJiBhLmF0IDw9IG5vdyAmJiBub3cgPD0gYS52YWxpZFVudGlsOwogICAgfSk7CiAgICBpZiAoIWR1ZS5sZW5ndGgpIHJldHVybjsKICAgIHZhciBjaGFpbiA9IFByb21pc2UucmVzb2x2ZSgpOwogICAgZHVlLmZvckVhY2goZnVuY3Rpb24gKGEpIHsKICAgICAgY2hhaW4gPSBjaGFpbi50aGVuKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbihhLnRpdGxlLCB7CiAgICAgICAgICBib2R5OiBhLmJvZHksCiAgICAgICAgICB0YWc6IGEua2V5LAogICAgICAgICAgaWNvbjogImljb24tMTkyLnBuZyIsCiAgICAgICAgICBiYWRnZTogImljb24tMTkyLnBuZyIsCiAgICAgICAgICBkYXRhOiB7IHVybDogYXBwVXJsKCkgfQogICAgICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyBhLnNob3duID0gdHJ1ZTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICB9KTsKICAgIH0pOwogICAgcmV0dXJuIGNoYWluLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gaWRiUHV0QWxlcnRzKGFsZXJ0cyk7IH0pOwogIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwZXJpb2RpY3N5bmMiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQudGFnID09PSAiZWd2LWFsZXJ0YXMiKSBldmVudC53YWl0VW50aWwoY2hlY2tEdWVBbGVydHMoKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJtZXNzYWdlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiZWd2LWNoZWNrLWFsZXJ0cyIpIHsKICAgIGV2ZW50LndhaXRVbnRpbChjaGVja0R1ZUFsZXJ0cygpKTsKICB9Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJub3RpZmljYXRpb25jbGljayIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fCBhcHBVcmwoKTsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAid2luZG93IiwgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgY2xpZW50cy5sZW5ndGg7IGkrKykgewogICAgICAgIGlmICgiZm9jdXMiIGluIGNsaWVudHNbaV0pIHJldHVybiBjbGllbnRzW2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg=="); })
             .then(function (reg) { return reg || null; })
             .catch(function () { return null; });
           return swPromise;
@@ -3640,8 +3646,8 @@ window.parsePerguntaEscala = parsePerguntaEscala;
         function alertBody(s, when) {
           if (shiftTipo(s) === "bc") {
             return (when === "hoje"
-              ? "Hoje você trabalha como bombeiro comunitário, turno "
-              : "Amanhã você trabalha como bombeiro comunitário, turno ") + turnoNome(s.turno) + ".";
+              ? "Hoje você trabalha como bombeiro civil, turno "
+              : "Amanhã você trabalha como bombeiro civil, turno ") + turnoNome(s.turno) + ".";
           }
           return (when === "hoje" ? "Hoje você trabalha no " : "Amanhã você trabalha no ") + postoLabel(s.posto) + ".";
         }
@@ -3875,7 +3881,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           window.scrollTo(0, 0);
         }
         /* Passando de página em página, igual aplicativo: Início,
-           Plantões, Bombeiro e Perfil na barra de baixo. */
+           Plantões, Bombeiro Civil e Perfil na barra de baixo. */
         function showPage(page) {
           currentPage = page || "inicio";
           var pages = { inicio: "pageInicio", plantoes: "pagePlantoes", bombeiro: "pageBombeiro", perfil: "pagePerfil", escala: "pageEscala" };
@@ -3912,7 +3918,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("bcUploadPanel").classList.toggle("hidden", uploadType !== "bc");
         }
         /* Página de carregar escala: nome na escala + escolha entre
-           guarda-vidas e bombeiro. */
+           guarda-vidas e bombeiro civil. */
         function openSetup(type) {
           $("authView").classList.add("hidden");
           $("appView").classList.add("hidden");
@@ -4499,7 +4505,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           }
         }
         /* Relê um arquivo guardado com o leitor atual (mesmos caminhos da
-           carga manual: PDF ou planilha, guarda-vidas ou bombeiro). */
+           carga manual: PDF ou planilha, guarda-vidas ou bombeiro civil). */
         function parseStoredFile(rec, user) {
           var file = storedFileAsFile(rec);
           if (!file) return Promise.resolve(null);
@@ -5387,7 +5393,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                   : (h.mesReferencia || "");
                 return '<li><span class="finfo"><span class="fname">' +
                   esc(h.fileName) + " · versão " + h.version + '</span>' +
-                  '<span class="fmeta">' + (h.tipo === "bc" ? "Bombeiro" : "Guarda-vidas") +
+                  '<span class="fmeta">' + (h.tipo === "bc" ? "Bombeiro Civil" : "Guarda-vidas") +
                   " · " + esc(periodo) + " · publicado em " + fmtDataHora(h.publishedAt) +
                   " por " + esc(h.publishedByName || "") + "</span></span></li>";
               }).join("") + "</ul>";
@@ -5502,8 +5508,24 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           $("respCityInput").addEventListener("input", function () { respCityTouched = true; });
           $("respCityInput").addEventListener("change", function () { respCityTouched = true; render(); });
         }
-        $("respTipoGvBtn").addEventListener("click", function () { respTipo = "gv"; render(); });
-        $("respTipoBcBtn").addEventListener("click", function () { respTipo = "bc"; render(); });
+        function setRespTipo(tipo) {
+          if (respTipo === tipo) { render(); return; }
+          respTipo = tipo;
+          /* Arquivo ja lido como outro tipo nao pode publicar com o tipo
+             trocado: descarta o resumo e pede escolher o arquivo de novo. */
+          if (respPending && respPending.tipo !== tipo) {
+            respPending = null;
+            $("respConfirmBtn").classList.add("hidden");
+            $("respPublishResult").innerHTML = '<p class="upload-warn">Você trocou o tipo para ' +
+              (tipo === "bc" ? "Bombeiro Civil" : "Guarda-vidas") +
+              ". Escolha o arquivo de novo para o app ler como " +
+              (tipo === "bc" ? "escala de bombeiro civil" : "escala de guarda-vidas") +
+              " — nada foi publicado.</p>";
+          }
+          render();
+        }
+        $("respTipoGvBtn").addEventListener("click", function () { setRespTipo("gv"); });
+        $("respTipoBcBtn").addEventListener("click", function () { setRespTipo("bc"); });
         $("respPublishBtn").addEventListener("click", function () { $("respFileInput").click(); });
         $("respFileInput").addEventListener("change", function (e) {
           var file = e.target.files && e.target.files[0];
@@ -5529,7 +5551,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               : (result.mesReferencia || "período não identificado");
             out.innerHTML = '<div class="upload-ok"><p><strong>Pronto para publicar para ' +
               esc(cidadePub) + ":</strong> " +
-              (respTipo === "bc" ? "escala de bombeiro" : "escala de guarda-vidas") +
+              (respTipo === "bc" ? "escala de bombeiro civil" : "escala de guarda-vidas") +
               ", " + esc(periodo) + ". Reconheci " + resumo.pessoas +
               (resumo.pessoas === 1 ? " pessoa" : " pessoas") + " em " + resumo.dias +
               (resumo.dias === 1 ? " dia" : " dias") + ".</p>" +
@@ -5720,7 +5742,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var btn = $(isBc ? "bcUploadBtn" : "uploadBtn");
           var setResult = isBc ? setBcUploadResult : setUploadResult;
           var btnLabel = isBc
-            ? "Enviar PDF ou planilha da escala de bombeiro"
+            ? "Enviar PDF ou planilha da escala de bombeiro civil"
             : "Enviar PDF ou planilha da escala";
           if (!user.scheduleName) {
             setResult('<p class="upload-warn">Preencha primeiro o seu nome como está na escala, no passo 1 aqui em cima, e toque em Salvar. É esse nome que o app procura na planilha.</p>');
@@ -5742,7 +5764,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             }, sheetPatternHint(user, tipo));
             if (!result.hasGrid) {
               setResult('<p class="upload-warn">Não consegui reconhecer a estrutura dessa planilha (dias do mês, postos e nomes). Confira se é o arquivo da escala' +
-                (isBc ? " de bombeiro" : "") +
+                (isBc ? " de bombeiro civil" : "") +
                 ' e tente de novo — ou adicione seus dias manualmente na página Plantões.</p>');
               return;
             }
@@ -5801,7 +5823,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           saveSheetPattern(result, "bc");
             mergeBcRoster(result);
             if (result.shifts.length === 0) {
-              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(loadData().scheduleName) + '” nessa escala de bombeiro. Na escala de bombeiro o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está na escala. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro em cada dia.</p>');
+              setBcUploadResult('<p class="upload-warn">Não encontrei “' + esc(loadData().scheduleName) + '” nessa escala de bombeiro civil. Na escala de bombeiro civil o nome pode estar escrito de outro jeito (só o primeiro nome e um sobrenome, por exemplo) — confira no passo 1 aqui em cima se o nome bate com o que está na escala. A escala foi guardada mesmo assim: você já pode perguntar na página inicial quem está de bombeiro civil em cada dia.</p>');
               var range0 = uploadRange((result.roster || []).map(function (r) { return r.date; }));
               recordUpload(file.name, result.mesReferencia, 0, "bc", range0);
               storeScheduleFile(file, "bc", result, range0);
@@ -5820,11 +5842,11 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               return "<li>" + dt.getDate() + "/" + pad2(dt.getMonth() + 1) + " · Turno " + turnoNome(s.turno) + " · " + esc(fmtBRL(bcTurnoCents(s.turno))) + "</li>";
             }).join("");
             setBcUploadResult(
-              '<div class="upload-ok"><p>Escala de bombeiro lida! ' + added +
+              '<div class="upload-ok"><p>Escala de bombeiro civil lida! ' + added +
               (added === 1 ? " plantão adicionado" : " plantões adicionados") +
               (existing > 0 ? " · " + existing + " já estavam no mês" : "") +
               '.</p><ul class="chips">' + chips + "</ul>" +
-              '<p style="margin-top:0.5rem;">Guardei a escala inteira: na página inicial você pode perguntar quem está de bombeiro em qualquer dia dela.</p></div>'
+              '<p style="margin-top:0.5rem;">Guardei a escala inteira: na página inicial você pode perguntar quem está de bombeiro civil em qualquer dia dela.</p></div>'
             );
             if (result.mesReferencia) {
               var mp = result.mesReferencia.split("-").map(Number);
@@ -5833,7 +5855,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             render();
             checkAlerts();
             showApp("inicio");
-            toast("Escala de bombeiro carregada! " + added +
+            toast("Escala de bombeiro civil carregada! " + added +
               (added === 1 ? " plantão adicionado." : " plantões adicionados."));
         }
 
@@ -5902,7 +5924,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           });
         }
 
-        /* ---------- PDF da escala de bombeiro comunitário ---------- */
+        /* ---------- PDF da escala de bombeiro civil ---------- */
         function handleBcPdf(file) {
           var user = loadData();
           if (!user.scheduleName) {
@@ -5918,7 +5940,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
 
           function fail(msg) {
             btn.disabled = false;
-            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro";
+            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro civil";
             setBcUploadResult('<p class="upload-err">' + esc(msg) + "</p>");
           }
 
@@ -5929,11 +5951,11 @@ window.parsePerguntaEscala = parsePerguntaEscala;
 
           extractPdfPages(file).then(function (extracted) {
             btn.disabled = false;
-            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro";
+            btn.textContent = "Enviar PDF ou planilha da escala de bombeiro civil";
             var pages = extracted.pages;
             var totalItems = pages.reduce(function (acc, pg) { return acc + pg.length; }, 0);
             if (totalItems === 0) {
-              setBcUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala de bombeiro.</p>');
+              setBcUploadResult('<p class="upload-warn">Esse PDF não tem texto legível — parece ser uma foto ou escala escaneada. Peça o PDF original da escala de bombeiro civil.</p>');
               return;
             }
             var nowD = new Date();
@@ -5943,12 +5965,12 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               month: nowD.getMonth() + 1
             });
             if (!result.hasGrid) {
-              setBcUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala de bombeiro (nomes nas linhas, os dias do mês nas colunas e as letras D, N ou I). Confira se é o arquivo da escala de bombeiro comunitário e tente de novo.</p>');
+              setBcUploadResult('<p class="upload-warn">Não consegui reconhecer a tabela dessa escala de bombeiro civil (nomes nas linhas, os dias do mês nas colunas e as letras D, N ou I). Confira se é o arquivo da escala de bombeiro civil e tente de novo.</p>');
               return;
             }
             applyBcResult(file, result);
           }).catch(function () {
-            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala de bombeiro e tente de novo.");
+            fail("Não consegui processar esse PDF. Confira se é o arquivo da escala de bombeiro civil e tente de novo.");
           });
         }
 
@@ -6024,7 +6046,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var uploads = (user.uploads || []).filter(function (u) {
             return kind === "bc" ? u.tipo === "bc" : u.tipo !== "bc";
           });
-          var what = kind === "bc" ? "escala de bombeiro" : "escala";
+          var what = kind === "bc" ? "escala de bombeiro civil" : "escala";
           if (roster.length > 0) {
             return "Não tenho a " + what + " de " + dayLabel(iso) + " guardada aqui. As que tenho vão " +
               dateRangeText(roster.map(function (r) { return r.date; })) +
@@ -6042,16 +6064,16 @@ window.parsePerguntaEscala = parsePerguntaEscala;
           var bcRoster = (user.bcRoster || []).length > 0;
           var gvUpload = (user.uploads || []).some(function (u) { return u.tipo !== "bc"; });
           var bcUpload = (user.uploads || []).some(function (u) { return u.tipo === "bc"; });
-          var exemplos = "Escreva com suas palavras: “quem está no posto dez hoje?” (posto dez, P10 ou posto 10, o app entende do mesmo jeito), “quem está de bombeiro hoje?”, “quem está no turno da noite amanhã?”, “quem trabalha comigo hoje?” e “onde eu trabalho amanhã?” — para qualquer posto, turno e dia das escalas carregadas.";
+          var exemplos = "Escreva com suas palavras: “quem está no posto dez hoje?” (posto dez, P10 ou posto 10, o app entende do mesmo jeito), “quem está de bombeiro civil hoje?”, “quem está no turno da noite amanhã?”, “quem trabalha comigo hoje?” e “onde eu trabalho amanhã?” — para qualquer posto, turno e dia das escalas carregadas.";
           if (gvRoster && bcRoster) {
             el.textContent = exemplos;
           } else if (gvRoster && bcUpload) {
-            el.innerHTML = exemplos + " <strong>Para as perguntas de bombeiro funcionarem, falta um passo:</strong> sua escala de bombeiro foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Toque em “Carregar escala” no topo da página e envie o PDF da escala de bombeiro de novo, uma vez só — aí ele guarda os nomes de todos os bombeiros e responde também.";
+            el.innerHTML = exemplos + " <strong>Para as perguntas de bombeiro civil funcionarem, falta um passo:</strong> sua escala de bombeiro civil foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Toque em “Carregar escala” no topo da página e envie o PDF da escala de bombeiro civil de novo, uma vez só — aí ele guarda os nomes de todos os bombeiros civis e responde também.";
           } else if (bcRoster && gvUpload) {
             el.innerHTML = exemplos + " <strong>Para as perguntas de posto funcionarem, falta um passo:</strong> sua escala de guarda-vidas foi carregada antes desta novidade, então o app guardou só os seus plantões dela. Toque em “Carregar escala” no topo da página e envie o PDF da escala de guarda-vidas de novo, uma vez só — aí ele guarda os nomes de todos os postos e responde também.";
           } else if (gvRoster || bcRoster) {
             el.textContent = exemplos + (gvRoster
-              ? " Carregando também o PDF da escala de bombeiro (botão “Carregar escala” no topo da página), as perguntas de bombeiro passam a responder do mesmo jeito."
+              ? " Carregando também o PDF da escala de bombeiro civil (botão “Carregar escala” no topo da página), as perguntas de bombeiro civil passam a responder do mesmo jeito."
               : " Carregando também o PDF da escala de guarda-vidas (botão “Carregar escala” no topo da página), as perguntas de posto passam a responder do mesmo jeito.");
           } else if (gvUpload || bcUpload) {
             el.innerHTML = exemplos + " <strong>Antes, um passo:</strong> " +
@@ -6060,7 +6082,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 : "sua escala foi carregada antes desta novidade, então o app guardou só os seus plantões. Envie o PDF dela de novo, uma vez só,") +
               " para ele guardar os nomes de todo mundo — aí é só perguntar.";
           } else {
-            el.textContent = "Toque em “Carregar escala” no topo da página, carregue o PDF da escala de guarda-vidas e/ou o da escala de bombeiro e depois pergunte com suas palavras: “quem está no posto dez hoje?”, “quem está de bombeiro hoje?”, “quem trabalha comigo amanhã?” — para qualquer posto, turno e dia da escala carregada.";
+            el.textContent = "Toque em “Carregar escala” no topo da página, carregue o PDF da escala de guarda-vidas e/ou o da escala de bombeiro civil e depois pergunte com suas palavras: “quem está no posto dez hoje?”, “quem está de bombeiro civil hoje?”, “quem trabalha comigo amanhã?” — para qualquer posto, turno e dia da escala carregada.";
           }
         }
         function namesListHtml(user, nomes) {
@@ -6077,9 +6099,9 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             if (d.getDate() === q.diaSolto) candidates.push(isoOf(d));
           });
           /* “Dia 15” sem mês: vale o mês da escala sobre a qual se perguntou.
-             Pergunta de bombeiro procura primeiro na escala de bombeiro —
-             senão, com guarda-vidas de dezembro e bombeiro de novembro
-             carregados, “quem está de bombeiro dia 15?” caía em dezembro e
+             Pergunta de bombeiro civil procura primeiro na escala de bombeiro civil —
+             senão, com guarda-vidas de dezembro e bombeiro civil de novembro
+             carregados, “quem está de bombeiro civil dia 15?” caía em dezembro e
              não achava ninguém. */
           var checks;
           if (q.tipo === "bombeiro" || (q.tipo === "comigo" && q.mencionaBombeiro)) {
@@ -6171,15 +6193,15 @@ window.parsePerguntaEscala = parsePerguntaEscala;
 
           if (q.tipo === "comigo") {
             /* Vale para as duas escalas: companheiros do posto, se o dia é de
-               guarda-vidas, e companheiros do turno, se o dia é de bombeiro
+               guarda-vidas, e companheiros do turno, se o dia é de bombeiro civil
                (quem está de inteira trabalha com o turno do dia e com o da
                noite). Se tiver os dois plantões no dia, mostra os dois. */
             var ownGv = shiftsOn(user, iso).filter(function (s) { return shiftTipo(s) === "gv"; });
             var ownBc = shiftsOn(user, iso).filter(function (s) { return shiftTipo(s) === "bc"; });
             if (ownGv.length === 0 && ownBc.length === 0) {
               return head(askDateLabel(iso)) +
-                "<p>Você não tem plantão nesse dia, nas escalas carregadas — nem de guarda-vidas, nem de bombeiro.</p>" +
-                note("Para ver quem está escalado nesse dia, pergunte “quem está de plantão " + (iso === todayISO() ? "hoje" : "nesse dia") + "?” ou “quem está de bombeiro " + (iso === todayISO() ? "hoje" : "nesse dia") + "?”.");
+                "<p>Você não tem plantão nesse dia, nas escalas carregadas — nem de guarda-vidas, nem de bombeiro civil.</p>" +
+                note("Para ver quem está escalado nesse dia, pergunte “quem está de plantão " + (iso === todayISO() ? "hoje" : "nesse dia") + "?” ou “quem está de bombeiro civil " + (iso === todayISO() ? "hoje" : "nesse dia") + "?”.");
             }
             var html = head(askDateLabel(iso) + " · com você");
             if (!q.mencionaBombeiro) {
@@ -6201,10 +6223,10 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 }
               });
             } else if (ownBc.length === 0 && ownGv.length > 0) {
-              html += "<p>Nesse dia você não está de bombeiro: você está no <strong>" + esc(postoDisplay(ownGv[0].posto)) + "</strong>, de guarda-vidas.</p>";
+              html += "<p>Nesse dia você não está de bombeiro civil: você está no <strong>" + esc(postoDisplay(ownGv[0].posto)) + "</strong>, de guarda-vidas.</p>";
             }
             ownBc.forEach(function (s) {
-              html += '<p class="ask-posto">Você está de bombeiro comunitário, turno ' + esc(turnoNome(s.turno)) + " (" + esc(s.turno) + ").</p>";
+              html += '<p class="ask-posto">Você está de bombeiro civil, turno ' + esc(turnoNome(s.turno)) + " (" + esc(s.turno) + ").</p>";
               var overlaps = function (t) {
                 return s.turno === "I" || t === "I" || t === s.turno;
               };
@@ -6216,7 +6238,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                   return "<li><strong>" + esc(titleName(r.nome)) + "</strong> — turno " + esc(turnoNome(r.turno)) + " (" + esc(r.turno) + ")</li>";
                 }).join("") + "</ul>";
               } else if (bcRosterOn(user, iso).length > 0) {
-                html += "<p>Na escala de bombeiro carregada, não tem mais ninguém no seu turno nesse dia — só você.</p>";
+                html += "<p>Na escala de bombeiro civil carregada, não tem mais ninguém no seu turno nesse dia — só você.</p>";
               } else {
                 html += note(noRosterNote(user, iso, "bc"));
               }
@@ -6243,7 +6265,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               return !q.turno || r.turno === q.turno || (q.turno !== "I" && r.turno === "I");
             });
             if (bc.length > 0) {
-              var bhtml = head(askDateLabel(iso) + " · Bombeiro comunitário");
+              var bhtml = head(askDateLabel(iso) + " · Bombeiro Civil");
               ["D", "N", "I"].forEach(function (t) {
                 var names = bc.filter(function (r) { return r.turno === t; }).map(function (r) { return r.nome; });
                 if (names.length > 0) {
@@ -6253,22 +6275,22 @@ window.parsePerguntaEscala = parsePerguntaEscala;
               return bhtml;
             }
             if (bcRosterOn(user, iso).length > 0) {
-              return head(askDateLabel(iso) + " · Bombeiro comunitário") +
+              return head(askDateLabel(iso) + " · Bombeiro Civil") +
                 "<p>Não tem ninguém escalado no turno " + esc(turnoNome(q.turno)) + " nesse dia, na escala carregada.</p>";
             }
             var ownBcHere = shiftsOn(user, iso).filter(function (s) { return shiftTipo(s) === "bc"; });
             if (ownBcHere.length > 0) {
-              return head(askDateLabel(iso) + " · Bombeiro comunitário") +
-                "<p><strong>Você</strong> está de bombeiro nesse dia, turno " + esc(turnoNome(ownBcHere[0].turno)) + " (" + esc(ownBcHere[0].turno) + ").</p>" +
+              return head(askDateLabel(iso) + " · Bombeiro Civil") +
+                "<p><strong>Você</strong> está de bombeiro civil nesse dia, turno " + esc(turnoNome(ownBcHere[0].turno)) + " (" + esc(ownBcHere[0].turno) + ").</p>" +
                 note(noRosterNote(user, iso, "bc"));
             }
-            return head(askDateLabel(iso) + " · Bombeiro comunitário") +
+            return head(askDateLabel(iso) + " · Bombeiro Civil") +
               "<p>" + esc(noRosterNote(user, iso, "bc")) + "</p>";
           }
 
           if (q.tipo === "todos") {
             /* “Quem está de plantão hoje?”: as duas escalas juntas — postos de
-               guarda-vidas e turnos de bombeiro do dia. */
+               guarda-vidas e turnos de bombeiro civil do dia. */
             var all = rosterOn(user, iso);
             var allBc = bcRosterOn(user, iso);
             if (all.length > 0 || allBc.length > 0) {
@@ -6289,7 +6311,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 ["D", "N", "I"].forEach(function (t) {
                   var names = allBc.filter(function (r) { return r.turno === t; }).map(function (r) { return r.nome; });
                   if (names.length > 0) {
-                    thtml += '<p class="ask-posto">Bombeiro comunitário · turno ' + esc(turnoNome(t)) + " (" + t + "):</p>" + namesListHtml(user, names);
+                    thtml += '<p class="ask-posto">Bombeiro Civil · turno ' + esc(turnoNome(t)) + " (" + t + "):</p>" + namesListHtml(user, names);
                   }
                 });
               }
@@ -6297,7 +6319,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
                 thtml += note("Não tenho a escala de guarda-vidas desse dia guardada aqui.");
               }
               if (allBc.length === 0 && (user.bcRoster || []).length > 0) {
-                thtml += note("Não tenho a escala de bombeiro desse dia guardada aqui.");
+                thtml += note("Não tenho a escala de bombeiro civil desse dia guardada aqui.");
               }
               return thtml;
             }
@@ -6318,7 +6340,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
             "<li>“Quem está no P10 amanhã?”</li>" +
             "<li>“Quem trabalha comigo hoje?”</li>" +
             "<li>“Onde eu trabalho amanhã?”</li>" +
-            "<li>“Quem está de bombeiro hoje?”</li>" +
+            "<li>“Quem está de bombeiro civil hoje?”</li>" +
             "<li>“Quem está no turno da noite amanhã?”</li>" +
             "<li>“Quem está de plantão hoje?”</li></ul>" +
             note("O posto pode ser qualquer um, o turno pode ser dia, noite ou inteira, e o dia pode ser hoje, amanhã, ontem, um dia da semana, “dia 15” ou 15/12.");
