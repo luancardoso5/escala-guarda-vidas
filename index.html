@@ -1093,7 +1093,45 @@ function buildGrid(items, doc, today) {
     else
       clusters.push([x]);
   }
-  const starts = clusters.length === columns.length ? clusters.map((c) => c.reduce((a, b) => a + b, 0) / c.length) : null;
+  /* Início real de cada coluna de dia: o texto das células é alinhado à
+     esquerda, então quase todo item começa no mesmo x (borda esquerda da
+     célula + respiro). Itens centrados (ex.: "⚠ ENQUETE ⚠") começam um
+     pouco à direita e formam aglomerados extras — por isso não basta
+     contar aglomerados. Para cada coluna, vale o aglomerado mais perto
+     da borda esquerda estimada pelo cabeçalho. Sem isso, quando a
+     coluna do dia é mais larga/estreita que as vizinhas, o meio do
+     caminho entre os centros das datas cai em cima do início da célula
+     e a coluna inteira escorrega para o dia anterior (foi o que
+     aconteceu com 06/01 e 12/01/2027 em Itapoá). */
+  const clusterMeans = clusters.map((c) => c.reduce((a, b) => a + b, 0) / c.length);
+  let starts = null;
+  if (clusterMeans.length >= columns.length) {
+    const picked = [];
+    const used = new Set;
+    let ok = true;
+    for (const col of columns) {
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < clusterMeans.length; i++) {
+        if (used.has(i))
+          continue;
+        const dist = Math.abs(clusterMeans[i] - col.left);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      const pitch = col.right - col.left;
+      if (bestIdx < 0 || bestDist > pitch * 0.35) {
+        ok = false;
+        break;
+      }
+      used.add(bestIdx);
+      picked.push(clusterMeans[bestIdx]);
+    }
+    if (ok && picked.every((v, i) => i === 0 || v > picked[i - 1]))
+      starts = picked;
+  }
   return { headerY, columns, labels, starts, dataItems };
 }
 function pitchFor(grid, item) {
@@ -1285,16 +1323,40 @@ function readPage(grid, dict, target) {
      seguinte (Rafael, do P12, aparecia no P13) e a fronteira no rótulo
      puxava as linhas de cima do posto seguinte (Dana/Alex, do P14,
      apareciam como colegas do P13). */
+  /* Passo vertical das linhas de nomes (distância entre linhas
+     vizinhas), estimado das próprias linhas da página. */
+  const rowYs = [...new Set(grid.dataItems.map((it) => Math.round(it.y)))].sort((a, b) => b - a);
+  const rowGaps = [];
+  for (let i = 0;i + 1 < rowYs.length; i++) {
+    const gap = rowYs[i] - rowYs[i + 1];
+    if (gap >= 4 && gap <= 15)
+      rowGaps.push(gap);
+  }
+  rowGaps.sort((a, b) => a - b);
+  const rowPitch = rowGaps.length ? rowGaps[Math.floor(rowGaps.length / 2)] : 10;
+  /* Fronteira entre dois postos vizinhos: em geral o meio do caminho
+     entre os rótulos. Mas quando os rótulos estão longe um do outro
+     (mais de 4 passos de linha), o bloco de baixo é alto e o rótulo
+     dele desce junto com a linha separadora incluída na célula
+     mesclada — o meio do caminho cai então abaixo da primeira linha
+     do posto de baixo e puxa essa linha para o posto de cima (foi o
+     que aconteceu com a primeira linha do P10, que caía no P09, nas
+     escalas de Itapoá). Nesses casos a fronteira sobe um pouco, no
+     máximo 0,6 passo, o suficiente para a primeira linha ficar no
+     posto dela sem roubar a última linha do posto de cima. */
+  const boundaries = [];
+  for (let i = 0;i + 1 < grid.labels.length; i++) {
+    const upper = grid.labels[i].y;
+    const lower = grid.labels[i + 1].y;
+    const excess = (upper - lower) - 4 * rowPitch;
+    const shift = excess > 0 ? Math.min(excess, 0.6 * rowPitch) : 0;
+    boundaries.push((upper + lower) / 2 + shift);
+  }
   const rowFor = (y) => {
-    let bestIdx = -1;
-    let bestDist = Infinity;
-    for (let i = 0;i < grid.labels.length; i++) {
-      const dist = Math.abs(grid.labels[i].y - y);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestIdx = i;
-      }
-    }
+    let bestIdx = 0;
+    while (bestIdx < boundaries.length && y < boundaries[bestIdx])
+      bestIdx++;
+    const bestDist = Math.abs(grid.labels[bestIdx].y - y);
     /* Teto de distância: linha longe de qualquer rótulo (rodapé, legenda)
        não é nome de posto nenhum. O teto acompanha o espaçamento dos
        rótulos da página, para bloco alto não ficar de fora. */
@@ -2475,7 +2537,7 @@ window.parsePerguntaEscala = parsePerguntaEscala;
            escala guardados no aparelho (IndexedDB) que foram lidos com
            versão antiga e atualiza plantões/colegas sem a pessoa precisar
            carregar nada de novo. */
-        var PARSER_VERSION = 2;
+        var PARSER_VERSION = 3;
 
         /* ---------- helpers básicos ---------- */
         function $(id) { return document.getElementById(id); }
